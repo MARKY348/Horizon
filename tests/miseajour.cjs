@@ -13,23 +13,21 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch();
   const ouvrir = async () => { const p = await (await b.newContext()).newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; }); await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); await p.route(/googleapis|gstatic/, r => r.abort()); return p; };
   const ver = p => p.textContent('.ver'), operations = p => p.evaluate(() => JSON.stringify(JSON.parse(localStorage['mon-budget-v1'] || '{}').tx || null));
-  // Sans compte : l'opération inscrite dans l'ancienne version est encore là
-  page = ancienne; const p = await ouvrir(); await p.goto(url); await p.waitForTimeout(500); const avant = await ver(p);
-  await p.evaluate(() => { localStorage['mon-budget-v1'] = JSON.stringify({tx: {t1: {type: 'dep', montant: 4242, cat: 'epicerie', date: new Date().toISOString().slice(0, 10), note: 'Essai', cree: new Date().toISOString()}}}); });
-  await p.reload(); await p.click('#auLocal'); await p.waitForTimeout(300); const o1 = await operations(p);
-  page = actuelle; await p.reload(); await p.waitForTimeout(500); if (await p.isVisible('#auLocal')) await p.click('#auLocal'); await p.waitForTimeout(400);
-  v(await ver(p) !== avant, `passe de ${avant} à ${await ver(p)}`);
-  v(o1 && o1 === await operations(p), 'sans compte : les données sont intactes');
-  await p.evaluate(() => { location.hash = 'mois'; }); await p.waitForTimeout(300);
-  v(/42,42/.test(await p.textContent('#v-mois')), "sans compte : l'opération s'affiche encore");
-  // Avec compte : la session reste ouverte et la connexion marche avec le même mot de passe
-  // L'avis « Mettre à jour » mène à la nouvelle version, qui le confirme une seule fois
-  const m = await ouvrir(); await m.setViewportSize({width: 390, height: 844}); page = ancienne; await m.goto(url); await m.click('#auLocal'); await m.waitForSelector('#maj:not([hidden])');
-  page = actuelle; await m.click('#majGo'); await m.waitForSelector('#toast.on');
+  // Données saisies sans compte dans une ancienne version : gardées, puis proposées après la connexion
+  const p = await ouvrir(); await p.setViewportSize({width: 390, height: 844}); await p.goto(url); await p.waitForTimeout(500); const avant = await ver(p);
+  await p.evaluate(() => { localStorage['mon-budget-v1'] = JSON.stringify({tx: {t1: {type: 'dep', montant: 4242, cat: 'epicerie', date: new Date().toISOString().slice(0, 10), note: 'Essai', cree: new Date().toISOString()}}}); localStorage['boussole-sans-compte'] = '1'; localStorage.faux = JSON.stringify({u: {'a@x.ca': {p: 'motdepasse1', c: true}}, s: null}); });
+  await p.reload(); await p.waitForTimeout(400); const o1 = await operations(p);
+  await p.waitForSelector('#maj:not([hidden])', {state: 'attached'});
+  page = actuelle; await p.evaluate(() => document.getElementById('majGo').click()); await p.waitForSelector('#toast.on');
   const actu = JSON.parse(fs.readFileSync(path.join(RACINE, 'version.json'))).version;
-  v((await m.textContent('#tMsg')).includes(actu), 'téléphone : le bouton « Mettre à jour » installe la version ' + actu); if (process.env.PHOTO) await m.screenshot({path: process.env.PHOTO});
-  v(await m.textContent('#verNo') === actu, 'le numéro de version est dans les réglages');
-  await m.reload(); await m.waitForTimeout(500); v(!await m.isVisible('#toast.on'), 'le message ne revient pas');
+  v(await ver(p) !== avant && (await p.textContent('#tMsg')).includes(actu), `« Mettre à jour » passe de ${avant} à ${await ver(p)}`);
+  v(await p.isVisible('#auth') && await p.isVisible('#auIci'), 'données sans compte : la connexion est demandée et le dit');
+  v(o1 !== 'null' && o1 === await operations(p), 'données sans compte : intactes'); await p.waitForTimeout(400); if (process.env.PHOTO) await p.screenshot({path: process.env.PHOTO});
+  await p.fill('#auMail', 'a@x.ca'); await p.fill('#auMdp', 'motdepasse1'); await p.click('#auGo'); await p.waitForTimeout(800);
+  v(o1 === await operations(p) && await p.isVisible('#locGo'), "données sans compte : proposées sur l'accueil après la connexion"); if (process.env.PHOTO2) await p.screenshot({path: process.env.PHOTO2});
+  v(await p.textContent('#verNo') === actu, 'le numéro de version est dans les réglages');
+  await p.reload(); await p.waitForTimeout(500); v(!await p.isVisible('#toast.on'), 'le message de mise à jour ne revient pas');
+  // Avec compte : la session reste ouverte et la connexion marche avec le même mot de passe
   page = ancienne; const q = await ouvrir(); await q.goto(url); await q.evaluate(() => { localStorage.faux = JSON.stringify({u: {'a@x.ca': {p: 'motdepasse1', c: true}}, s: null}); }); await q.reload(); await q.waitForTimeout(400);
   await q.fill('#auMail', 'a@x.ca'); await q.fill('#auMdp', 'motdepasse1'); await q.click('#auGo'); await q.waitForTimeout(400);
   page = actuelle; await q.reload(); await q.waitForTimeout(600);

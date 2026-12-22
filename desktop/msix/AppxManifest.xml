@@ -5,7 +5,7 @@
   IgnorableNamespaces="uap rescap">
   <Identity Name="__NOM__" Publisher="__EDITEUR__" Version="__VERSION__" ProcessorArchitecture="x64"/>
   <Properties>
-    <DisplayName>Horizon</DisplayName>
+    <DisplayName>__TITRE__</DisplayName>
     <PublisherDisplayName>__AFFICHE__</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
   </Properties>
@@ -15,7 +15,7 @@
   <Resources><Resource Language="fr-CA"/></Resources>
   <Applications>
     <Application Id="Horizon" Executable="Horizon.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="Horizon" Description="Budget et épargne" BackgroundColor="#0d0f11"
+      <uap:VisualElements DisplayName="__TITRE__" Description="Budget et épargne" BackgroundColor="#0d0f11"
         Square150x150Logo="Assets\Square150x150Logo.png" Square44x44Logo="Assets\Square44x44Logo.png"/>
     </Application>
   </Applications>

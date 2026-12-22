@@ -5,7 +5,7 @@ on:
     branches: ['claude/**']
     paths: ['desktop/**', '!desktop/livraison/**', '!desktop/android/**', '.github/workflows/windows.yml']
 permissions:
-  contents: read
+  contents: write
 jobs:
   windows:
     runs-on: windows-latest
@@ -70,3 +70,13 @@ jobs:
           [IO.File]::AppendAllText($env:GITHUB_ENV, "HORIZON_AUMID=$($p.PackageFamilyName)!Horizon`n")
       - name: Vérifier le paquet installé
         run: node test-windows.mjs
+      - name: Déposer le paquet du Store sur la branche
+        if: contains(github.event.head_commit.message, '[livrer windows]')
+        run: |
+          v=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          d=$(node -p "new Date().toLocaleDateString('sv',{timeZone:'America/Toronto'}).replaceAll('-','')")
+          mkdir -p livraison && rm -f livraison/*.msix
+          cp "msix/sortie/Horizon_V$v.msix" "livraison/Horizon_${d}_V$v.msix"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add livraison && git commit -m "Paquet Microsoft Store $v" && git pull --rebase && git push

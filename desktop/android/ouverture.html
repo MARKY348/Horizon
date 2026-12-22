@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizon</title>
+<style>
+:root{color-scheme:light dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;text-align:center;font:17px/1.5 system-ui,sans-serif;color:light-dark(#0d0f11,#f3f5f6);background:light-dark(#fff,#24272a)}
+main{padding:24px;max-width:340px}img{width:88px;height:88px;border-radius:20px}h1{font-size:22px;margin:20px 0 6px}p{margin:0 0 20px}
+button{font:inherit;font-weight:600;padding:12px 22px;border:0;border-radius:10px;color:light-dark(#fff,#0d0f11);background:light-dark(#0d0f11,#fff)}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt="">
+  <div id="panne" hidden>
+    <h1>Pas de connexion</h1>
+    <p>Horizon a besoin d'Internet pour s'ouvrir. Tes données sont en sécurité.</p>
+    <button id="encore" type="button">Réessayer</button>
+  </div>
+</main>
+<script>
+// L'application affiche la version en ligne : elle suit donc ses mises à jour toute seule.
+const SITE = 'https://marky348.github.io/Horizon/';
+// Des données gardées sans compte par la version 1.13.0 ne sont visibles que d'ici : on ouvre alors la copie intégrée.
+function donneesLocales() {
+  try {
+    const o = JSON.parse(localStorage.getItem('mon-budget-v1') || '{}');
+    return Object.values(o).some(v => v && typeof v === 'object' && Object.keys(v).length);
+  } catch (e) { return true; }
+}
+async function ouvrir() {
+  if (donneesLocales()) { location.replace('appli.html'); return; }
+  document.getElementById('panne').hidden = true;
+  const arret = new AbortController(), t = setTimeout(() => arret.abort(), 15000);
+  try {
+    await fetch(SITE + 'version.json?t=' + Date.now(), {mode: 'no-cors', cache: 'no-store', signal: arret.signal});
+    location.replace(SITE);
+  } catch (e) { document.getElementById('panne').hidden = false; }
+  clearTimeout(t);
+}
+document.getElementById('encore').onclick = ouvrir;
+ouvrir();
+</script>
+</body>
+</html>

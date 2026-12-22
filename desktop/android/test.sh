@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dans l'émulateur : installe, ouvre, choisit « Continuer sans compte », ferme, rouvre.
+# Dans l'émulateur : installe, vérifie l'avis sans Internet, ouvre la version en ligne, choisit « Continuer sans compte », ferme, rouvre.
 set -e
 # Touche l'élément dont le texte ou la description commence par $1, en faisant défiler au besoin.
 toucher() {
@@ -23,7 +23,11 @@ ouvrir() { adb shell am start -W -n io.github.marky348.horizon/.MainActivity >/d
 fermer_alerte() { if grep -q "Launcher isn't responding\|System UI isn't responding" /tmp/v.xml; then adb shell input keyevent KEYCODE_BACK; fi; }
 adb shell settings put global hide_error_dialogs 1
 adb install -r "$1"
-ouvrir; attendre 'Connexion à Horizon' "l'écran de connexion s'affiche"; photo connexion
+adb shell cmd connectivity airplane-mode enable; sleep 5
+ouvrir; attendre 'Pas de connexion' "sans Internet, un avis s'affiche"; photo horsligne
+adb shell cmd connectivity airplane-mode disable; sleep 15
+toucher 'Réessayer'
+attendre 'Connexion à Horizon' "la version en ligne s'affiche"; photo connexion
 toucher 'Continuer sans compte'
 attendre 'Disponible en' "l'accueil s'ouvre sans compte"; photo accueil
 toucher 'Ouvrir le menu'; sleep 1; toucher 'Réglages'; sleep 1; toucher 'Appareils et données'; sleep 1

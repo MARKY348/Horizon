@@ -1,0 +1,8 @@
+{
+  "identifier": "en-ligne",
+  "description": "Android : la version en ligne d'Horizon peut enregistrer une sauvegarde ou un rapport à l'endroit choisi par la personne",
+  "platforms": ["android"],
+  "windows": ["main"],
+  "remote": {"urls": ["https://marky348.github.io/Horizon/*"]},
+  "permissions": ["dialog:allow-save", "fs:allow-write-file"]
+}

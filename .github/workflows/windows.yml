@@ -70,6 +70,9 @@ jobs:
           [IO.File]::AppendAllText($env:GITHUB_ENV, "HORIZON_AUMID=$($p.PackageFamilyName)!Horizon`n")
       - name: Vérifier le paquet installé
         run: node test-windows.mjs
+      - name: Vérifier que l'antivirus accepte le paquet
+        shell: pwsh
+        run: ./msix/antivirus.ps1 -Fichiers (Get-ChildItem msix/sortie/*.msix).FullName
       - name: Déposer le paquet du Store sur la branche
         if: contains(github.event.head_commit.message, '[livrer windows]')
         run: |

@@ -16,7 +16,8 @@ tauri = { version = "2", features = [] }
 tauri-plugin-dialog = "2"
 tauri-plugin-fs = "2"
 
+# Réglages ordinaires : un exécutable compacté et sans symboles ressemble trop à un logiciel malveillant pour certains antivirus
 [profile.release]
-opt-level = "s"
-lto = true
-strip = true
+opt-level = 3
+lto = false
+strip = false

@@ -268,6 +268,14 @@ h2{letter-spacing:-.01em}
 .impmap select,#impTab select{width:100%;font-size:16px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:40px}
 #impTab td{vertical-align:middle;padding:6px}
 #impTab tr.dbl{opacity:.55}
+#impGo:disabled{opacity:.45;cursor:not-allowed}
+#impTab .impD{width:100%;min-width:180px;font:inherit;font-size:16px;color:inherit;min-height:40px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);box-sizing:border-box}
+#impCols{margin:14px 0 4px}#impCols summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:600}#impCols summary::before{content:"▸";margin-right:8px}#impCols[open] summary::before{content:"▾"}
+@media(max-width:640px){
+ #impTab,#impTab tbody{display:block;width:100%}#impTab thead{display:none}
+ #impTab tr{display:grid;grid-template-columns:34px 1fr auto;column-gap:6px;padding:10px 0;border-bottom:1px solid var(--line)}
+ #impTab td{border:0;padding:4px 0;align-self:center;text-align:left}#impTab td:nth-child(1){grid-area:1/1}#impTab td:nth-child(2){grid-area:1/2}#impTab td:nth-child(4){grid-area:1/3;text-align:right}#impTab td:nth-child(3){grid-area:2/1/2/4}#impTab td:nth-child(5){grid-area:3/1/3/4}
+}
 #impTab input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
 claude-share{--claude-radius:8px;--claude-font-family:Inter,sans-serif}
 body.commun header{border-bottom:3px solid var(--red)}
@@ -506,7 +514,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.14.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.15.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -876,11 +884,15 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     </div>
     <div class="grp" data-sp="import">
       <h2>Importer un relevé bancaire</h2>
-      <p class="cap">Télécharge le relevé de ton compte en format CSV depuis le site de ta banque, puis choisis-le ici. Horizon propose une catégorie pour chaque ligne et met de côté celles déjà inscrites. Rien n'est ajouté avant que tu confirmes.</p>
-      <label class="btn2" style="display:inline-flex;align-items:center;cursor:pointer">Choisir un fichier CSV<input type="file" id="impFile" accept=".csv,.txt,text/csv" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+      <p class="cap">Télécharge le relevé de ton compte ou de ta carte depuis le site de ta banque, en PDF ou en CSV, puis choisis-le ici. Horizon propose une catégorie pour chaque ligne et met de côté celles déjà inscrites. Rien n'est ajouté avant que tu confirmes.</p>
+      <p class="cap"><b>Le fichier reste sur ton appareil.</b> Horizon ne retient que la date, la description et le montant des opérations. Ton nom, ton adresse et tes numéros de compte dans l'en-tête sont ignorés. Une description peut contenir un nom, par exemple celui d'un virement : tu peux la modifier dans la liste.</p>
+      <label class="btn2" style="display:inline-flex;align-items:center;cursor:pointer"><span id="impFileT">Choisir un relevé (PDF ou CSV)</span><input type="file" id="impFile" accept=".pdf,.csv,.txt,application/pdf,text/csv" style="position:absolute;opacity:0;width:1px;height:1px"></label>
       <div id="impBox" hidden>
-        <div class="impmap" id="impMap"></div>
-        <label class="chk"><input type="checkbox" id="impInv"> Mes dépenses sont des montants positifs dans ce fichier</label>
+        <details id="impCols"><summary>Colonnes du relevé</summary>
+          <div class="impmap" id="impMap"></div>
+          <label class="chk"><input type="checkbox" id="impInv"> Mes dépenses sont des montants positifs dans ce fichier</label>
+        </details>
+        <div class="boite" id="impConf" hidden style="margin:12px 0"><p style="margin-top:0"><b>Je ne suis pas certain de bien lire ce relevé.</b> Compare la liste avec ton relevé. Au besoin, change les colonnes ci-dessus, puis confirme.</p><button type="button" class="btn2" id="impConfGo">Les colonnes sont bonnes</button></div>
         <div id="impCptL" hidden style="margin:8px 0;max-width:360px"><label class="lab" for="impCpt">Compte de ce relevé</label><select id="impCpt" style="width:100%"></select></div>
         <p class="cap" id="impCap"></p>
         <div class="acts" style="margin:4px 0 10px"><button class="btn2" id="impIA" hidden></button></div>
@@ -906,6 +918,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.15.0 · 22 décembre 2026</h3>
+    <ul><li>Les relevés PDF de ta banque s'importent directement (Réglages, Importer), en plus des fichiers CSV.</li><li>Le fichier est lu sur ton appareil et n'est envoyé nulle part. Horizon ne garde que la date, la description et le montant de chaque opération. Les numéros de carte, de téléphone et de référence sont retirés des descriptions.</li><li>Tu peux corriger la description et la catégorie de chaque ligne avant d'importer. Si la mise en page est inconnue, Horizon te demande de confirmer les colonnes.</li><li>Les paiements de carte de crédit sont décochés pour ne pas compter la même dépense deux fois.</li></ul>
     <h3>Version 1.14.0 · 22 décembre 2026</h3>
     <ul><li>Un compte est maintenant obligatoire pour ouvrir Horizon.</li><li>Les données déjà saisies sans compte restent sur ton appareil. Après ta connexion, l'accueil te propose de les ajouter à ton compte.</li></ul>
     <h3>Version 1.13.3 · 22 décembre 2026</h3>
@@ -1070,7 +1084,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.14.0';
+const VERSION='1.15.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
@@ -2839,11 +2853,17 @@ function suggerer(desc,type){
   const d=norm(desc);
   const vu=[...st.tx.values()].find(t=>t.type===type&&t.note&&norm(t.note)===d);if(vu&&catDe(vu.cat))return vu.cat;
   const ap=categorieApprise(desc,type);if(ap)return ap;
-  if(type==='rev')return /paie|salaire|payroll|depot direct/.test(d)?'salaire':(st.cats.find(c=>c.type==='rev'&&c.id!=='salaire')||st.cats.find(c=>c.type==='rev'))?.id;
+  if(type==='rev')return /\bpaie\b|salaire|payroll|depot direct/.test(d)?'salaire':(st.cats.find(c=>c.type==='rev'&&c.id!=='salaire')||st.cats.find(c=>c.type==='rev'))?.id;
   if(type==='epa')return st.cats.find(c=>c.type==='epa')?.id;
   for(const [re,c] of MOTS)if(re.test(d)&&catDe(c))return c;
   return catDe('autre')?'autre':st.cats.find(c=>c.type==='dep')?.id;
 }
+/* retire d'une description ce qui peut identifier un compte ou une personne : carte, téléphone, courriel, numéros longs */
+function nettoieDesc(s){
+  return String(s||'').replace(/\S+@\S+\.\S+/g,' ').replace(/(?:\d[\d -]*)?[*•]{2,}[\d*• -]*/g,' ').replace(/\b\d*[xX]{4,}(?:[ -]?[\dxX]{2,4})*\b/g,' ').replace(/(?:\+?1[ .-]?)?\(?\b\d{3}\)?[ .-]?\d{3}[ .-]\d{4}\b/g,' ').replace(/\d(?:[ -]?\d){6,}/g,' ').replace(/\b(?=(?:[a-z]*\d){5})[a-z\d]{10,}\b/gi,' ').replace(/\s+/g,' ').replace(/^[\s\-–:#,]+|[\s\-–:#,]+$/g,'');
+}
+/* un paiement de carte n'est ni un revenu (relevé de la carte) ni une dépense de plus (relevé du compte) */
+function estPaieCarte(desc,type,carte){const d=norm(desc);return carte?type==='rev'&&/\b(paiement|payment)\b/.test(d):type==='dep'&&/\b(paiement|payment|pmt|pymt)\b.*\b(visa|mastercard|master card|amex|american express|carte de credit|credit card)\b|\b(visa|mastercard|amex)\b.*\b(paiement|payment|pmt)\b/.test(d)&&!/\bdebit\b/.test(d)}
 function devinerCols(h){
   const f=re=>h.findIndex(x=>re.test(norm(x)));
   const m={d:Math.max(0,f(/date/)),l:f(/desc|libelle|detail|transaction|marchand|beneficiaire|memo|nom/),m:f(/^montant|amount|^somme|^cad|^\$$/),deb:f(/debit|retrait|withdraw/),cre:f(/credit|depot|deposit/)};
@@ -2853,16 +2873,16 @@ function devinerCols(h){
 function construireImp(){
   const {rows,head,map}=imp,inv=$('impInv').checked;
   moisDabord=rows.some(r=>{const m=String(r[map.d]||'').match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.]\d{4}/);return m&&+m[2]>12&&+m[1]<=12});
-  const exist=new Set([...st.tx.values()].map(t=>t.date+'|'+t.montant+'|'+t.type));
+  const exist=new Set([...st.tx.values(),...(imp.autres||[])].map(t=>t.date+'|'+t.montant+'|'+t.type));
   imp.items=rows.map(r=>{
     const date=lireDate(r[map.d]);let m=null;
     if(map.m>=0)m=lireMontant(r[map.m]);
     else{const db=map.deb>=0?lireMontant(r[map.deb]):null,cr=map.cre>=0?lireMontant(r[map.cre]):null;if(db)m=-Math.abs(db);else if(cr)m=Math.abs(cr)}
     if(m!=null&&inv)m=-m;
-    const desc=[map.l>=0?r[map.l]:'',map.l2>=0?r[map.l2]:''].filter(Boolean).join(' ').trim();
+    const desc=nettoieDesc([map.l>=0?r[map.l]:'',map.l2>=0?r[map.l2]:''].filter(Boolean).join(' '));
     if(!date||!m)return null;
-    const type=m<0?'dep':'rev',montant=Math.abs(m),dbl=exist.has(date+'|'+montant+'|'+type);
-    return {date,desc,type,montant,cat:suggerer(desc,type),sur:estSure(desc,type),dbl,ok:!dbl};
+    const type=m<0?'dep':'rev',montant=Math.abs(m),dbl=exist.has(date+'|'+montant+'|'+type),paie=estPaieCarte(desc,type,imp.pdf?imp.pdf.carte:inv);
+    return {date,desc,type,montant,cat:suggerer(desc,type),sur:estSure(desc,type),dbl,paie,ok:!dbl&&!paie};
   }).filter(Boolean);
   if(imp.forc)imp.items.forEach((x,i)=>{const c=imp.forc[i];if(c&&catDe(c)?.type===x.type){x.cat=c;x.ia=true;x.sur=true}});
 }
@@ -2870,17 +2890,44 @@ function rendreImp(){
   const {head,map}=imp,opt=(k,lab,vide)=>`<div><label for="im-${k}">${lab}</label><select id="im-${k}" data-k="${k}">${vide?'<option value="-1">Aucune</option>':''}${head.map((h,i)=>`<option value="${i}"${map[k]===i?' selected':''}>${esc(h||'Colonne '+(i+1))}</option>`).join('')}</select></div>`;
   $('impMap').innerHTML=opt('d','Colonne de date')+opt('l','Description',1)+opt('m','Montant',1)+opt('deb','Ou débit',1)+opt('cre','Ou crédit',1);
   construireImp();
-  const it=imp.items,n=it.filter(x=>x.ok).length,nd=it.filter(x=>x.dbl).length;
-  $('impCap').textContent=it.length?`${it.length} lignes lues, ${n} cochées pour l'import${nd?`, ${nd} déjà inscrites (décochées)`:''}. Vérifie les catégories avant d'importer. Les dates comme 03/04/2026 sont lues ${moisDabord?'mois/jour':'jour/mois'}.`:'Aucune ligne lisible. Vérifie les colonnes de date et de montant ci-dessus.';
-  const catOpts=ty=>st.cats.filter(c=>c.type===ty);
-  $('impTab').innerHTML=it.length?`<thead><tr><th></th><th>Date</th><th>Description</th><th class="n">Montant</th><th>Catégorie</th></tr></thead><tbody>${it.slice(0,300).map((x,i)=>`<tr class="${x.dbl?'dbl':''}"><td><input type="checkbox" data-ok="${i}" ${x.ok?'checked':''} aria-label="Importer cette ligne"></td><td style="white-space:nowrap">${esc(x.date)}</td><td>${esc(x.desc)}${x.dbl?' <span class="cap">(déjà inscrite)</span>':x.ia?' <span class="cap">(classée par l\'IA)</span>':!x.sur?' <span class="cap">(à vérifier)</span>':''}</td><td class="n">${x.type==='rev'?'+ ':'− '}${$$(x.montant)}</td><td><select data-c="${i}" aria-label="Catégorie">${catOpts(x.type).concat(catOpts(x.type==='dep'?'epa':'rev').filter(c=>x.type==='dep')).map(c=>`<option value="${esc(c.id)}"${c.id===x.cat?' selected':''}>${esc(c.nom)}</option>`).join('')}</select></td></tr>`).join('')}</tbody>`:'';
-  $('impGo').textContent=`Importer ${n} opération${n>1?'s':''}`;$('impGo').disabled=!n;
+  const it=imp.items,n=it.filter(x=>x.ok).length,nd=it.filter(x=>x.dbl).length,np=it.filter(x=>x.paie&&!x.dbl).length;
+  $('impCap').textContent=it.length?`${it.length} lignes lues, ${n} cochées pour l'import${nd?`, ${nd} déjà inscrites (décochées)`:''}${np?`, ${np} paiement${np>1?'s':''} de carte (décoché${np>1?'s':''})`:''}. Vérifie les catégories avant d'importer. ${imp.pdf?'':`Les dates comme 03/04/2026 sont lues ${moisDabord?'mois/jour':'jour/mois'}.`}`:'Aucune ligne lisible. Vérifie les colonnes de date et de montant ci-dessus.';
+  const catOpts=(cat)=>[['dep','Dépenses'],['epa','Épargne'],['rev','Revenus']].map(([ty,lab])=>`<optgroup label="${lab}">${st.cats.filter(c=>c.type===ty).map(c=>`<option value="${esc(c.id)}"${c.id===cat?' selected':''}>${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
+  const marque=x=>x.dbl?'déjà inscrite':x.paie?(imp.pdf?imp.pdf.carte:$('impInv').checked)?'paiement de ta carte, pas un revenu':'paiement de carte : les achats sont sur le relevé de la carte':x.ia?'classée par l\'IA':!x.sur?'à vérifier':'';
+  $('impTab').innerHTML=it.length?`<thead><tr><th></th><th>Date</th><th>Description</th><th class="n">Montant</th><th>Catégorie</th></tr></thead><tbody>${it.slice(0,1500).map((x,i)=>`<tr class="${x.dbl||x.paie?'dbl':''}"><td><input type="checkbox" data-ok="${i}" ${x.ok?'checked':''} aria-label="Importer cette ligne"></td><td style="white-space:nowrap">${esc(x.date)}</td><td><input type="text" class="impD" data-t="${i}" maxlength="120" value="${esc(x.desc)}" aria-label="Description">${marque(x)?`<span class="cap">${marque(x)}</span>`:''}</td><td class="n" data-m="${i}">${x.type==='rev'?'+ ':'− '}${$$(x.montant)}</td><td><select data-c="${i}" aria-label="Catégorie">${catOpts(x.cat)}</select></td></tr>`).join('')}</tbody>`:'';
+  majImpGo();$('impConf').hidden=!imp.aConf;
+  if(imp.pdf&&it.length){const s=ty=>$$(it.filter(x=>x.type===ty).reduce((a,x)=>a+x.montant,0));
+    $('impCap').textContent+=` Total lu : ${s('dep')} de ${imp.pdf.carte?'dépenses':'sorties'} et ${s('rev')} ${imp.pdf.carte?'de paiements et remboursements':'d\'entrées'}. ${imp.pdf.verifie?'Les montants concordent avec les soldes du relevé.':imp.pdf.douteux?'Attention : les montants ne concordent pas avec les soldes du relevé.':'Compare ces totaux avec ceux de ton relevé.'}${imp.pdf.annee?'':' L\'année n\'est pas écrite sur le relevé : vérifie les dates.'}`}
   if(imp.connu)$('impCap').textContent='Format reconnu : les réglages de ton dernier import de ce relevé sont appliqués. '+$('impCap').textContent;
   rendreImpIA();$('impIACap').hidden=!samp;
   $('impCptL').hidden=!st.cpts.length;if(st.cpts.length){const v=$('impCpt').value;$('impCpt').innerHTML='<option value="">Aucun compte</option>'+st.cpts.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');$('impCpt').value=cptDe(v)?v:''}
 }
+function majImpGo(){const n=imp.items.filter(x=>x.ok).length;$('impGo').textContent=`Importer ${n} opération${n>1?'s':''}`;$('impGo').disabled=!n||!!imp.aConf}
+/* opérations déjà inscrites dans les autres années que couvre le relevé (celle affichée est dans st.tx) */
+async function autresAnnees(){
+  const moi=imp;if(st.mode!=='nuage'||!moi)return;
+  const ans=[...new Set(moi.rows.map(r=>(lireDate(r[moi.map.d])||'').slice(0,4)).filter(a=>a&&+a!==+st.an))].slice(0,6);if(!ans.length)return;
+  const l=await Promise.all(ans.map(a=>new Promise(ok=>{let u=null,fini=false;const fin=v=>{if(fini)return;fini=true;ok(v);setTimeout(()=>u&&u(),0)};setTimeout(()=>fin(null),6000);u=col.where('date','>=',a+'-01-01').where('date','<=',a+'-12-31').onSnapshot(s=>fin(s.docs.map(d=>d.data())),()=>fin(null))})));
+  if(l.includes(null))toast('Impossible de vérifier les opérations déjà inscrites d\'une autre année. Vérifie les doublons.');
+  moi.autres=l.flatMap(x=>x||[]);
+}
+/* relevé PDF (1.15) : lu par pdf/releve.js dans le navigateur, seules les opérations reviennent ici */
+async function lirePDF(f){
+  $('impFileT').textContent='Lecture du relevé…';
+  try{
+    const m=await import(new URL('pdf/releve.js?v='+VERSION,location.href).href),r=m.analyser(await m.extraire(new Uint8Array(await f.arrayBuffer())));
+    if(!r.rows.length){toast(r.raison==='image'?'Ce PDF est une image numérisée : le texte ne peut pas être lu. Télécharge le relevé depuis le site de ta banque.':'Aucune opération trouvée dans ce PDF. Essaie le format CSV de ta banque.');return}
+    const fm=lireFormats()[r.sig],connu=!!(fm&&fm.map&&Math.max(...Object.values(fm.map))<r.head.length);
+    const dl=r.map.l;imp={rows:r.rows.map(x=>x.map((c,i)=>i===dl?nettoieDesc(c):c)),head:r.head,map:connu?{...r.map,...fm.map}:r.map,sig:r.sig,connu,aConf:!r.sur&&(!connu||r.douteux),pdf:{carte:r.carte,verifie:r.verifie,douteux:r.douteux,annee:r.annee}};
+    $('impInv').checked=connu?!!fm.inv:r.inverse;$('impCols').open=imp.aConf;
+    const moi=imp;await autresAnnees();if(imp!==moi)return;$('impBox').hidden=false;rendreImp();
+  }catch(e){console.warn(e?.name||'PDF');toast(e?.name==='PasswordException'?'Ce PDF est protégé par un mot de passe. Enregistre une copie sans mot de passe, puis réessaie.':e?.name==='InvalidPDFException'?'Ce fichier PDF est abîmé ou illisible.':'La lecture du PDF n\'a pas pu démarrer. Vérifie ta connexion et réessaie.')}
+  finally{$('impFileT').textContent='Choisir un relevé (PDF ou CSV)'}
+}
 $('impFile').addEventListener('change',async e=>{
   const f=e.target.files?.[0];if(!f)return;
+  imp=null;$('impBox').hidden=true;
+  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){await lirePDF(f);e.target.value='';return}
   let txt=await f.text();if(/\ufffd/.test(txt)){try{txt=new TextDecoder('windows-1252').decode(await f.arrayBuffer())}catch(err){}}
   const rows=lireCSV(txt);if(!rows.length){toast('Fichier vide ou illisible.');return}
   const aEntete=!rows[0].some(c=>lireDate(c));
@@ -2889,14 +2936,16 @@ $('impFile').addEventListener('change',async e=>{
   const data=aEntete?rows.slice(1):rows;
   if(!aEntete||(map.m<0&&map.deb<0&&map.cre<0))map={...map,...deduireCols(data,aEntete?map:null)};
   if(map.m<0&&map.deb<0&&map.cre<0)map.m=head.findIndex((_,i)=>i!==map.d&&i!==map.l);
+  $('impInv').checked=false;
   const sig=signature(head,data,aEntete),fm=lireFormats()[sig];let connu=false;
   if(fm&&fm.map&&Math.max(...Object.values(fm.map))<head.length){map={...map,...fm.map};$('impInv').checked=!!fm.inv;connu=true}
-  imp={rows:data,head,map,sig,connu};$('impBox').hidden=false;rendreImp();e.target.value='';
+  imp={rows:data,head,map,sig,connu};$('impCols').open=true;const moi=imp;await autresAnnees();e.target.value='';if(imp!==moi)return;$('impBox').hidden=false;rendreImp();
 });
 $('impMap').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;imp.forc=null;imp.map[k]=+e.target.value;if(k==='m'&&+e.target.value>=0){imp.map.deb=-1;imp.map.cre=-1}rendreImp()});
 $('impInv').addEventListener('change',()=>imp&&rendreImp());
 $('impIA').onclick=()=>imp&&classerIA();
-$('impTab').addEventListener('change',e=>{const o=e.target.dataset.ok,c=e.target.dataset.c;if(o!=null){imp.items[+o].ok=e.target.checked;const n=imp.items.filter(x=>x.ok).length;$('impGo').textContent=`Importer ${n} opération${n>1?'s':''}`;$('impGo').disabled=!n}if(c!=null){const x=imp.items[+c];x.cat=e.target.value;const cc=catDe(x.cat);if(cc)x.type=cc.type}});
+$('impTab').addEventListener('change',e=>{const {ok:o,c,t}=e.target.dataset;if(o!=null){imp.items[+o].ok=e.target.checked;majImpGo()}if(t!=null)imp.items[+t].desc=e.target.value.trim();if(c!=null){const x=imp.items[+c];x.cat=e.target.value;const cc=catDe(x.cat);if(cc)x.type=cc.type;const m=$('impTab').querySelector(`[data-m="${+c}"]`);if(m)m.textContent=(x.type==='rev'?'+ ':'− ')+$$(x.montant)}});
+$('impConfGo').onclick=()=>{if(!imp)return;imp.aConf=false;$('impConf').hidden=true;$('impCols').open=false;majImpGo()};
 $('impAnn').onclick=()=>{imp=null;$('impBox').hidden=true};
 /* formats de relevé reconnus (1.3) */
 function lireFormats(){try{return JSON.parse(localStorage.getItem('boussole-imp-formats')||'{}')}catch(e){return {}}}

@@ -1,0 +1,6 @@
+{
+  "identifier": "principale",
+  "description": "Enregistrer une sauvegarde ou un rapport à l'endroit choisi par la personne",
+  "windows": ["main"],
+  "permissions": ["dialog:allow-save", "fs:allow-write-file"]
+}

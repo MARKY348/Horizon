@@ -1,0 +1,22 @@
+[package]
+name = "horizon"
+version = "1.13.2"
+description = "Horizon, budget et épargne"
+edition = "2021"
+
+[lib]
+name = "horizon_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

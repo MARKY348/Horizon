@@ -1,0 +1,17 @@
+name: Analyse antivirus
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-uhgfmz]
+    paths: ['.github/workflows/antivirus.yml', 'desktop/livraison/*.msix', 'desktop/msix/antivirus.ps1']
+permissions:
+  contents: read
+jobs:
+  defender:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Analyser comme après un téléchargement
+        shell: pwsh
+        run: ./desktop/msix/antivirus.ps1 -Fichiers (Get-ChildItem desktop/livraison/*.msix).FullName

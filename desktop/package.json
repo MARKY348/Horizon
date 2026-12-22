@@ -1,0 +1,17 @@
+{
+  "name": "horizon-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tauri": "tauri",
+    "prepare-web": "node prepare.mjs",
+    "icons": "tauri icon ../icon-512.png",
+    "build": "npm run prepare-web && npm run icons && tauri build",
+    "android": "npm run prepare-web && npm run icons && tauri android init --ci && node android/preparer.mjs && tauri android build --apk --aab --ci --target aarch64 armv7 x86_64"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "playwright-core": "^1.56.0"
+  }
+}

@@ -15,17 +15,3 @@ jobs:
       - name: Analyser comme après un téléchargement
         shell: pwsh
         run: ./desktop/msix/antivirus.ps1 -Fichiers (Get-ChildItem desktop/livraison/*.msix).FullName
-      - name: Comparer les formats acceptés par le Centre partenaires
-        if: always()
-        shell: pwsh
-        run: |
-          $o = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/makeappx.exe' | Sort-Object FullName | Select-Object -Last 1
-          $s = "$env:RUNNER_TEMP\formats"; New-Item -ItemType Directory "$s\b" | Out-Null
-          $m = Get-ChildItem desktop/livraison/*.msix | Select-Object -Last 1
-          Copy-Item $m "$s\b"
-          & $o.FullName bundle /o /d "$s\b" /p "$s\Horizon.msixbundle" | Select-Object -Last 1
-          Compress-Archive "$s\Horizon.msixbundle" "$s\u.zip"; Rename-Item "$s\u.zip" Horizon.msixupload
-          foreach ($f in "$s\Horizon.msixbundle", "$s\Horizon.msixupload") {
-            try { ./desktop/msix/antivirus.ps1 -Fichiers $f } catch { "$f : $_" }
-          }
-          exit 0

@@ -70,7 +70,10 @@ jobs:
           [IO.File]::AppendAllText($env:GITHUB_ENV, "HORIZON_AUMID=$($p.PackageFamilyName)!Horizon`n")
       - name: Vérifier le paquet installé
         run: node test-windows.mjs
+      # Un fichier tout neuf peut être bloqué quelques minutes, le temps que Microsoft l'analyse :
+      # l'alerte n'arrête pas la fabrication. Refaire le contrôle avec antivirus.yml avant de livrer.
       - name: Vérifier que l'antivirus accepte le paquet
+        continue-on-error: true
         shell: pwsh
         run: ./msix/antivirus.ps1 -Fichiers (Get-ChildItem msix/sortie/*.msix).FullName
       - name: Déposer le paquet du Store sur la branche

@@ -506,7 +506,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.13.1</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.13.2</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -906,10 +906,12 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.13.2 · 22 décembre 2026</h3>
+    <ul><li>La connexion accepte le code ou le lien du courriel.</li></ul>
     <h3>Version 1.13.1 · 22 décembre 2026</h3>
     <ul><li>Les gros montants des pages Mois, Année et Rapports ne sont plus coupés.</li></ul>
     <h3>Version 1.13.0 · 21 décembre 2026</h3>
-    <ul><li>Connexion complète : un code à 6 chiffres reçu par courriel confirme ton adresse ou te permet de changer ton mot de passe, sans quitter Horizon.</li><li>Tu peux afficher ton mot de passe en l'écrivant et demander un nouveau code.</li><li>Sans compte, Horizon s'ouvre directement. Tu peux te créer un compte plus tard dans Réglages, Appareils et données.</li><li>Tu peux supprimer ton compte et tes données dans Réglages, Appareils et données.</li></ul>
+    <ul><li>Connexion complète : un code ou un lien reçu par courriel confirme ton adresse ou te permet de changer ton mot de passe, sans quitter Horizon.</li><li>Tu peux afficher ton mot de passe en l'écrivant et demander un nouveau code.</li><li>Sans compte, Horizon s'ouvre directement. Tu peux te créer un compte plus tard dans Réglages, Appareils et données.</li><li>Tu peux supprimer ton compte et tes données dans Réglages, Appareils et données.</li></ul>
     <h3>Version 1.12.0 · 21 décembre 2026</h3>
     <ul><li>Mises à jour pour tout le monde : quand une nouvelle version d'Horizon sort, un avis apparaît dans l'appli. Touche « Mettre à jour » pour l'avoir tout de suite. Tes données ne bougent pas.</li><li>Installer Horizon en un clic sur Windows et Android : Réglages, Appareils et données, « Installer Horizon » (Edge et Chrome).</li></ul>
     <h3>Version 1.11.0 · 22 décembre 2026</h3>
@@ -1064,7 +1066,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.13.1';
+const VERSION='1.13.2';
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
 let SB=null,sbPerso=null,sbDouce=true,sbMailU='',sbEspL=[];
@@ -1191,9 +1193,9 @@ async function dlObtenir(){const d=await window.claude?.use?.('downloads');retur
 let auM='login',auCodePour=null;
 const AUT={
   login:['Connexion à Horizon','Se connecter','Tes données sont gardées dans ton compte sécurisé et te suivent sur ton téléphone et ton ordinateur.'],
-  signup:['Créer ton compte Horizon','Créer mon compte','Choisis un mot de passe d\'au moins 8 caractères. Tu recevras un code par courriel pour confirmer ton adresse.'],
+  signup:['Créer ton compte Horizon','Créer mon compte','Choisis un mot de passe d\'au moins 8 caractères. Tu recevras un courriel pour confirmer ton adresse.'],
   code:['Entre ton code','Continuer',''],
-  oubli:['Mot de passe oublié','Recevoir un code','Entre ton courriel : tu recevras un code pour choisir un nouveau mot de passe.'],
+  oubli:['Mot de passe oublié','Recevoir un courriel','Entre ton adresse : tu recevras un courriel pour choisir un nouveau mot de passe.'],
   nouveau:['Nouveau mot de passe','Enregistrer','Choisis ton nouveau mot de passe (8 caractères ou plus).']
 };
 function authMode(m){
@@ -1204,7 +1206,7 @@ function authMode(m){
   $('auBascule').textContent=m==='signup'?'Déjà un compte ? Se connecter':m==='code'||m==='oubli'?'Retour à la connexion':'Pas encore de compte ? Créer un compte';
   $('auBascule').hidden=$('auOubli').hidden=$('auLocal').hidden=m==='nouveau';$('auOubli').hidden=m!=='login';
 }
-const sbMsg=e=>{const m=String(e?.message||'');return /invalid login|invalid credentials/i.test(m)?'Courriel ou mot de passe incorrect.':/not confirmed/i.test(m)?'Ton adresse n\'est pas encore confirmée : entre le code reçu par courriel.':/code incomplet/.test(m)?'Entre les 6 chiffres du code.':/token.*(expired|invalid)|otp/i.test(m)?'Ce code est incorrect ou expiré. Demande-en un nouveau.':/already (been )?registered|already exists/i.test(m)?'Un compte existe déjà avec ce courriel. Connecte-toi.':/rate limit|security purposes|too many/i.test(m)?'Trop d\'essais. Attends une minute et réessaie.':/weak|pwned|at least/i.test(m)?'Ce mot de passe est trop faible. Choisis-en un plus long.':/email.*invalid|invalid.*email/i.test(m)?'Ce courriel ne semble pas valide.':/fetch|network/i.test(m)?'Pas de connexion Internet.':'Impossible pour le moment. Réessaie.'};
+const sbMsg=e=>{const m=String(e?.message||'');return /invalid login|invalid credentials/i.test(m)?'Courriel ou mot de passe incorrect.':/not confirmed/i.test(m)?'Ton adresse n\'est pas encore confirmée : entre le code du courriel ou touche son lien.':/code incomplet/.test(m)?'Entre les 6 chiffres du code.':/token.*(expired|invalid)|otp/i.test(m)?'Ce code est incorrect ou expiré. Demande-en un nouveau.':/already (been )?registered|already exists/i.test(m)?'Un compte existe déjà avec ce courriel. Connecte-toi.':/rate limit|security purposes|too many/i.test(m)?'Trop d\'essais. Attends une minute et réessaie.':/weak|pwned|at least/i.test(m)?'Ce mot de passe est trop faible. Choisis-en un plus long.':/email.*invalid|invalid.*email/i.test(m)?'Ce courriel ne semble pas valide.':/fetch|network/i.test(m)?'Pas de connexion Internet.':'Impossible pour le moment. Réessaie.'};
 async function sbEntrer(u){
   if(!u)return;if(uid===u.id){if(auM!=='nouveau')$('auth').hidden=true;return}
   etat('Chargement de tes données…');
@@ -1230,12 +1232,12 @@ async function sbDemarrer(){
   else if(sansCompte()&&auM!=='nouveau')entrerLocal();
   else{if(auM!=='nouveau')authMode('login');$('auth').hidden=false;etat('')}
 }
-function demanderCode(mail,type){auCodePour={mail,type};authMode('code');$('auCode').value='';$('auTxt').textContent=(type==='recovery'?'Si un compte existe pour '+mail+', un code vient de partir.':'Un code vient de partir à '+mail+'.')+' Regarde aussi dans les courriels indésirables.';$('auCode').focus()}
+function demanderCode(mail,type){auCodePour={mail,type};authMode('code');$('auCode').value='';$('auTxt').textContent=(type==='recovery'?'Si un compte existe pour '+mail+', un courriel vient de partir.':'Un courriel vient de partir à '+mail+'.')+' Entre son code à 6 chiffres, ou touche son lien. Regarde aussi dans les courriels indésirables.';$('auCode').focus()}
 $('auBascule').onclick=()=>authMode(auM==='login'?'signup':'login');
 $('auVoir').onchange=()=>{$('auMdp').type=$('auVoir').checked?'text':'password'};
 $('auRenvoi').onclick=async()=>{
   if(!auCodePour)return;const {mail,type}=auCodePour,b=$('auRenvoi'),ret=location.origin+location.pathname;b.disabled=true;$('auErr').textContent='';
-  try{const {error}=type==='recovery'?await SB.auth.resetPasswordForEmail(mail,{redirectTo:ret}):await SB.auth.resend({type:'signup',email:mail,options:{emailRedirectTo:ret}});if(error)throw error;$('auTxt').textContent='Un nouveau code vient de partir à '+mail+'.'}catch(e){$('auErr').textContent=sbMsg(e)}
+  try{const {error}=type==='recovery'?await SB.auth.resetPasswordForEmail(mail,{redirectTo:ret}):await SB.auth.resend({type:'signup',email:mail,options:{emailRedirectTo:ret}});if(error)throw error;$('auTxt').textContent='Un nouveau courriel vient de partir à '+mail+'. Entre son code, ou touche son lien.'}catch(e){$('auErr').textContent=sbMsg(e)}
   b.disabled=false;
 };
 $('auOubli').onclick=()=>authMode('oubli');
@@ -1258,7 +1260,7 @@ $('auForm').addEventListener('submit',async e=>{
   if(auM!=='oubli'&&auM!=='code'&&mdp.length<8){$('auErr').textContent='Le mot de passe doit compter au moins 8 caractères.';return}
   b.disabled=true;const ret=location.origin+location.pathname;
   try{
-    if(auM==='login'){const {data,error}=await SB.auth.signInWithPassword({email:mail,password:mdp});if(error&&/not confirmed/i.test(error.message)){demanderCode(mail,'signup');$('auTxt').textContent='Ton adresse n\'est pas encore confirmée. Entre le code reçu à '+mail+', ou demandes-en un nouveau.';b.disabled=false;return}if(error)throw error;$('auMdp').value='';await sbEntrer(data.user)}
+    if(auM==='login'){const {data,error}=await SB.auth.signInWithPassword({email:mail,password:mdp});if(error&&/not confirmed/i.test(error.message)){demanderCode(mail,'signup');$('auTxt').textContent='Ton adresse n\'est pas encore confirmée. Entre le code reçu à '+mail+', touche le lien du courriel, ou demandes-en un nouveau.';b.disabled=false;return}if(error)throw error;$('auMdp').value='';await sbEntrer(data.user)}
     else if(auM==='signup'){
       const {data,error}=await SB.auth.signUp({email:mail,password:mdp,options:{emailRedirectTo:ret}});if(error)throw error;$('auMdp').value='';
       if(data.session)await sbEntrer(data.user);

@@ -64,6 +64,7 @@ jobs:
           disable-animations: true
           script: bash desktop/android/test.sh /tmp/essai.apk
       - name: Déposer l'application sur la branche
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[livrer]')
         run: |
           v=$(node -p "require('./src-tauri/tauri.conf.json').version")
           mkdir -p livraison && rm -f livraison/*-non-signee.apk

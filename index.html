@@ -117,9 +117,10 @@ header{position:sticky;top:0;z-index:8;background:var(--bg)}
 .meter i{display:block;height:100%}
 .meter .d{background:var(--ink)}.meter .s{background:var(--sav)}.meter .o{background:var(--alerte)}
 .cap{font-size:14px;color:var(--mute);margin-top:8px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden;container-type:inline-size}
 .trio div{background:var(--bg);padding:12px 14px}
-.trio .num{font-size:clamp(18px,3vw,26px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trio .num{font-size:clamp(18px,4cqi,26px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+@container(max-width:440px){.trio>div{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:28px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .row .bar{grid-column:1/-1;height:8px;background:var(--soft);border-radius:4px;overflow:hidden;margin-top:4px}
@@ -505,7 +506,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.13.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.13.1</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -905,6 +906,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.13.1 · 22 décembre 2026</h3>
+    <ul><li>Les gros montants des pages Mois, Année et Rapports ne sont plus coupés.</li></ul>
     <h3>Version 1.13.0 · 21 décembre 2026</h3>
     <ul><li>Connexion complète : un code à 6 chiffres reçu par courriel confirme ton adresse ou te permet de changer ton mot de passe, sans quitter Horizon.</li><li>Tu peux afficher ton mot de passe en l'écrivant et demander un nouveau code.</li><li>Sans compte, Horizon s'ouvre directement. Tu peux te créer un compte plus tard dans Réglages, Appareils et données.</li><li>Tu peux supprimer ton compte et tes données dans Réglages, Appareils et données.</li></ul>
     <h3>Version 1.12.0 · 21 décembre 2026</h3>
@@ -1061,7 +1064,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.13.0';
+const VERSION='1.13.1';
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
 let SB=null,sbPerso=null,sbDouce=true,sbMailU='',sbEspL=[];

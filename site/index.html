@@ -57,8 +57,8 @@ nav{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;p
 .duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px 72px}
 .tel{width:100%;max-width:280px;margin:0 auto;padding:8px;border-radius:40px;background:var(--encre);border:1px solid #3c4349}
 .tel img{width:100%;height:auto;border-radius:32px}
-dl{margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px}
-dl div{border-top:2px solid var(--encre);padding-top:16px}
+dl{margin:40px 0 0;display:flex;flex-wrap:wrap;gap:32px 48px}
+dl div{flex:1 1 300px;border-top:2px solid var(--encre);padding-top:16px}
 dt{font-weight:600;font-size:19px}
 dd{margin:6px 0 0;font-size:17px;color:var(--gris)}
 .app{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:36px 64px}
@@ -114,7 +114,6 @@ footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
   <dl>
     <div><dt>Suivi des comptes</dt><dd>Compte chèque, épargne, CELI ou carte de crédit : les soldes sont calculés à partir des opérations inscrites.</dd></div>
     <div><dt>Détection des abonnements</dt><dd>Horizon repère les paiements récurrents et signale les hausses de prix.</dd></div>
-    <div><dt>Importation de relevés</dt><dd>Importez un fichier CSV de votre banque et vérifiez les opérations avant de les enregistrer.</dd></div>
     <div><dt>Bilan annuel</dt><dd>Comparez les mois et les années, puis produisez un rapport en PDF.</dd></div>
     <div><dt>Placements</dt><dd>Suivez vos cotisations CELI, REER et CELIAPP et consultez une projection de votre épargne.</dd></div>
     <div><dt>Affichage personnalisé</dt><dd>Choisissez un thème clair ou sombre et les éléments affichés à l’accueil.</dd></div>

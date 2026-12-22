@@ -38,6 +38,7 @@ jobs:
           npm run android
           find src-tauri/gen/android/app/build/outputs -name '*.apk' -o -name '*.aab' | xargs ls -la
       - uses: actions/cache/save@v4
+        if: always()
         with:
           path: |
             ~/.cargo/registry

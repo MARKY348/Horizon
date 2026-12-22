@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "tauri": "tauri",
     "prepare-web": "node prepare.mjs",
     "icons": "tauri icon ../icon-512.png",
     "build": "npm run prepare-web && npm run icons && tauri build",

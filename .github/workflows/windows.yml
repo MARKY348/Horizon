@@ -51,14 +51,15 @@ jobs:
         shell: pwsh
         run: ./msix/paquet.ps1
       - name: Installer le paquet avec une signature de test
-        shell: pwsh
+        shell: powershell
         run: |
           Remove-Item "$env:LOCALAPPDATA/io.github.marky348.horizon" -Recurse -Force
           Remove-Item "$env:USERPROFILE/Downloads/Horizon_*"
-          $id = Get-Content msix/identite.json -Raw | ConvertFrom-Json
+          $id = Get-Content msix/identite.json -Raw -Encoding utf8 | ConvertFrom-Json
           $c = New-SelfSignedCertificate -Type Custom -Subject $id.editeur -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
-          Export-Certificate $c -FilePath essai.cer | Out-Null
-          Import-Certificate essai.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          $ErrorActionPreference = 'Stop'
+          Export-Certificate -Cert $c -FilePath essai.cer | Out-Null
+          Import-Certificate -FilePath essai.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
           Copy-Item msix/sortie/*.msix essai.msix
           $s = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/signtool.exe' | Sort-Object FullName | Select-Object -Last 1
           & $s.FullName sign /fd SHA256 /sha1 $c.Thumbprint essai.msix
@@ -66,6 +67,6 @@ jobs:
           Add-AppxPackage essai.msix
           $p = Get-AppxPackage $id.nom
           Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments' -Name "$($p.PackageFamilyName)!Horizon" -Value '--remote-debugging-port=9222'
-          "HORIZON_AUMID=$($p.PackageFamilyName)!Horizon" >> $env:GITHUB_ENV
+          [IO.File]::AppendAllText($env:GITHUB_ENV, "HORIZON_AUMID=$($p.PackageFamilyName)!Horizon`n")
       - name: Vérifier le paquet installé
         run: node test-windows.mjs

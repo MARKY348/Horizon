@@ -1,0 +1,43 @@
+name: Analyse antivirus
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/project-thread-uhgfmz]
+    paths: ['.github/workflows/antivirus.yml', 'desktop/livraison/*.msix']
+permissions:
+  contents: read
+jobs:
+  defender:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Préparer Defender
+        shell: pwsh
+        run: |
+          Get-MpPreference | Format-List DisableRealtimeMonitoring,MAPSReporting,SubmitSamplesConsent,CloudBlockLevel,PUAProtection,ExclusionPath,DisableArchiveScanning
+          foreach ($p in (Get-MpPreference).ExclusionPath) { Remove-MpPreference -ExclusionPath $p }
+          Set-MpPreference -DisableRealtimeMonitoring $false -DisableIOAVProtection $false -MAPSReporting Advanced -SubmitSamplesConsent NeverSend -CloudBlockLevel High -PUAProtection Enabled -DisableArchiveScanning $false
+          & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -SignatureUpdate
+          & "$env:ProgramFiles\Windows Defender\MpCmdRun.exe" -ValidateMapsConnection
+          Get-MpComputerStatus | Format-List AMServiceEnabled,AntivirusEnabled,RealTimeProtectionEnabled,IoavProtectionEnabled,AntivirusSignatureVersion,AntivirusSignatureLastUpdated
+      - name: Analyser
+        shell: pwsh
+        run: |
+          $mp = "$env:ProgramFiles\Windows Defender\MpCmdRun.exe"
+          $d = "$env:RUNNER_TEMP\analyse"; New-Item -ItemType Directory $d | Out-Null
+          $alerte = $false
+          foreach ($f in Get-ChildItem desktop/livraison/*.msix) {
+            Copy-Item $f $d
+            Expand-Archive $f "$d\$($f.BaseName)" -Force
+          }
+          # Marque « vient d'Internet », comme après un téléchargement
+          foreach ($f in Get-ChildItem $d -Recurse -File) {
+            Set-Content -LiteralPath $f.FullName -Stream Zone.Identifier -Value "[ZoneTransfer]`r`nZoneId=3" -ErrorAction Continue
+            "== $($f.Name)  $((Get-FileHash -LiteralPath $f.FullName).Hash)"
+            & $mp -Scan -ScanType 3 -File $f.FullName -DisableRemediation
+            if ($LASTEXITCODE -ne 0) { $alerte = $true }
+          }
+          Get-MpThreatDetection | Format-List ThreatID,Resources,InitialDetectionTime
+          Get-MpThreat | Format-List ThreatName,SeverityID,Resources
+          if ($alerte) { throw "Defender signale au moins un fichier." }

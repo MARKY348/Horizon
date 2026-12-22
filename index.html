@@ -1387,7 +1387,7 @@ function modeLocal(){
   if(Array.isArray(o.objs))st.objs=o.objs;
   if(o.plc&&typeof o.plc==='object')st.plc=o.plc;
   if(Array.isArray(o.cpts))st.cpts=o.cpts.map(x=>({...x,genre:TYPCPT[x.type]?TYPCPT[x.type][1]:(x.genre==='dette'?'dette':'actif')}));
-  etat('Hors connexion : tes données sont gardées dans ce navigateur seulement.',true);
+  etat('Sans compte : tes données sont gardées sur cet appareil seulement.',true);
   restaurerBrouillons();rendre();
 }
 function abonner(){

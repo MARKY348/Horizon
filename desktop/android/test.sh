@@ -8,7 +8,7 @@ toucher() {
     B=$(grep -oP "(text|content-desc)=\"$1[^>]*?bounds=\"\K[^\"]+" /tmp/v.xml | tail -1 | tr '][' ',,')
     if [ -n "$B" ]; then
       IFS=, read -r _ x1 y1 _ x2 y2 _ <<< "$B"
-      if [ $((y2-y1)) -gt 20 ] && [ "$y2" -lt 2250 ]; then adb shell input tap $(((x1+x2)/2)) $(((y1+y2)/2)); return; fi
+      if [ $((y2-y1)) -gt 20 ] && [ "$y2" -lt 2350 ]; then adb shell input tap $(((x1+x2)/2)) $(((y1+y2)/2)); return; fi
     fi
     if [ $((i%3)) = 0 ]; then adb shell input swipe 400 1700 400 900 400; fi
     sleep 1

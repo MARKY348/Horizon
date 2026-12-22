@@ -27,7 +27,7 @@ async function ouvrir() {
     try {
       const b = await chromium.connectOverCDP('http://127.0.0.1:9222');
       const page = b.contexts()[0].pages()[0];
-      if (page) { await page.waitForFunction(() => { const a = document.getElementById('auth'), e = document.getElementById('etat'); return a && (!a.hidden || /navigateur seulement/.test(e.textContent)); }, null, {timeout: 20000}); return {p, b, page}; }
+      if (page) { await page.waitForFunction(() => { const a = document.getElementById('auth'), e = document.getElementById('etat'); return a && (!a.hidden || /appareil seulement/.test(e.textContent)); }, null, {timeout: 20000}); return {p, b, page}; }
       await b.close();
     } catch (e) { if (p.exitCode !== null) throw new Error('L\'appli s\'est fermée toute seule, code ' + p.exitCode); if (i === 29) { console.log(execSync('powershell -c "Get-CimInstance Win32_Process | ? { $_.Name -match \'horizon|webview2\' } | select Name,CommandLine | fl"').toString()); throw e; } }
   }

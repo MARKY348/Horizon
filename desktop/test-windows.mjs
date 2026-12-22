@@ -4,19 +4,30 @@ import {spawn, execSync} from 'node:child_process';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
 const exe = process.env.HORIZON_EXE || join(process.env.LOCALAPPDATA, 'Horizon', 'horizon.exe');
-if (!existsSync(exe)) throw new Error('Appli introuvable : ' + exe);
+const aumid = process.env.HORIZON_AUMID; // paquet MSIX installé
+if (!aumid && !existsSync(exe)) throw new Error('Appli introuvable : ' + exe);
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 const verifier = (ok, texte) => { if (!ok) throw new Error('ÉCHEC : ' + texte); console.log('OK :', texte); };
+const pidMsix = () => +(execSync('tasklist /FI "IMAGENAME eq Horizon.exe" /FO CSV /NH').toString().match(/^"Horizon\.exe","(\d+)"/im)?.[1] || 0);
 async function ouvrir() {
-  const p = spawn(exe, {env: {...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222'}});
-  p.stderr.on('data', d => console.log('Appli :', String(d).trim()));
-  p.on('exit', c => console.log('Appli fermée, code', c));
+  let p;
+  if (aumid) {
+    spawn('explorer.exe', ['shell:AppsFolder\\' + aumid]);
+    await attendre(4000);
+    const pid = pidMsix();
+    if (!pid) throw new Error('Le paquet MSIX ne démarre pas');
+    p = {pid, get exitCode() { return pidMsix() ? null : 0; }};
+  } else {
+    p = spawn(exe, {env: {...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222'}});
+    p.stderr.on('data', d => console.log('Appli :', String(d).trim()));
+    p.on('exit', c => console.log('Appli fermée, code', c));
+  }
   for (let i = 0; i < 30; i++) {
     await attendre(1000);
     try {
       const b = await chromium.connectOverCDP('http://127.0.0.1:9222');
       const page = b.contexts()[0].pages()[0];
-      if (page) { await page.waitForSelector('#auLocal', {state: 'visible', timeout: 20000}); return {p, b, page}; }
+      if (page) { await page.waitForFunction(() => { const a = document.getElementById('auth'), e = document.getElementById('etat'); return a && (!a.hidden || /navigateur seulement/.test(e.textContent)); }, null, {timeout: 20000}); return {p, b, page}; }
       await b.close();
     } catch (e) { if (p.exitCode !== null) throw new Error('L\'appli s\'est fermée toute seule, code ' + p.exitCode); if (i === 29) { console.log(execSync('powershell -c "Get-CimInstance Win32_Process | ? { $_.Name -match \'horizon|webview2\' } | select Name,CommandLine | fl"').toString()); throw e; } }
   }
@@ -54,7 +65,7 @@ verifier(dl.some(f => /\.json$/i.test(f)), 'la sauvegarde se télécharge (' + d
 await fermer(h);
 
 h = await ouvrir();
-await h.page.click('#auLocal');
+verifier(!await h.page.isVisible('#auth'), 'sans compte, Horizon s\'ouvre directement la fois suivante');
 verifier(await nbOps(h.page) === 1, 'la dépense est encore là après avoir fermé et rouvert');
 await h.page.evaluate(() => { location.hash = 'accueil'; });
 await attendre(1000);

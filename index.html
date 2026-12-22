@@ -1175,6 +1175,11 @@ async function sbRejoindre(code){
 }
 const sbUsr={id:async()=>uid,profiles:async ids=>{const {data}=await SB.from('profils').select('id,nom').in('id',ids);const o={};for(const r of data||[])o[r.id]={name:r.nom};return o}};
 const dlWeb={save:async({filename,data})=>{
+  const T=window.__TAURI__;
+  if(T?.dialog&&/Android/.test(navigator.userAgent)){ // la vue web d'Android ne sait pas télécharger un Blob
+    const ou=await T.dialog.save({defaultPath:filename});if(!ou)throw Object.assign(new Error('annulé'),{name:'AbortError'});
+    await T.fs.writeFile(ou,data instanceof Uint8Array?data:new Uint8Array(await new Blob([data]).arrayBuffer()));return;
+  }
   const b=data instanceof Blob?data:new Blob([data],{type:/\.pdf$/i.test(filename)?'application/pdf':/\.csv$/i.test(filename)?'text/csv;charset=utf-8':'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;document.body.appendChild(a);a.click();
   setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},5000);

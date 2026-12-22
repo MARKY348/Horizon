@@ -3,9 +3,9 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['desktop/**', '!desktop/livraison/**', '.github/workflows/windows.yml']
+    paths: ['desktop/**', '!desktop/livraison/**', '!desktop/android/**', '.github/workflows/windows.yml']
 permissions:
-  contents: write
+  contents: read
 jobs:
   windows:
     runs-on: windows-latest
@@ -47,12 +47,25 @@ jobs:
           Set-ItemProperty $k -Name 'horizon.exe' -Value '--remote-debugging-port=9222'
       - name: Vérifier l'appli installée
         run: node test-windows.mjs
-      - name: Déposer l'installateur sur la branche
+      - name: Fabriquer le paquet du Microsoft Store
+        shell: pwsh
+        run: ./msix/paquet.ps1
+      - name: Installer le paquet avec une signature de test
+        shell: pwsh
         run: |
-          v=$(node -p "require('./src-tauri/tauri.conf.json').version")
-          mkdir -p livraison && rm -f livraison/*.exe
-          d=$(node -p "new Date().toLocaleDateString('sv',{timeZone:'America/Toronto'}).replaceAll('-','')")
-          cp src-tauri/target/release/bundle/nsis/*.exe "livraison/Horizon_${d}_V$v.exe"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add livraison && git commit -m "Installateur Windows $v" && git push
+          Remove-Item "$env:LOCALAPPDATA/io.github.marky348.horizon" -Recurse -Force
+          Remove-Item "$env:USERPROFILE/Downloads/Horizon_*"
+          $id = Get-Content msix/identite.json -Raw | ConvertFrom-Json
+          $c = New-SelfSignedCertificate -Type Custom -Subject $id.editeur -KeyUsage DigitalSignature -CertStoreLocation Cert:\CurrentUser\My -TextExtension @('2.5.29.37={text}1.3.6.1.5.5.7.3.3', '2.5.29.19={text}')
+          Export-Certificate $c -FilePath essai.cer | Out-Null
+          Import-Certificate essai.cer -CertStoreLocation Cert:\LocalMachine\TrustedPeople | Out-Null
+          Copy-Item msix/sortie/*.msix essai.msix
+          $s = Get-ChildItem 'C:/Program Files (x86)/Windows Kits/10/bin/*/x64/signtool.exe' | Sort-Object FullName | Select-Object -Last 1
+          & $s.FullName sign /fd SHA256 /sha1 $c.Thumbprint essai.msix
+          if ($LASTEXITCODE) { throw 'signature de test' }
+          Add-AppxPackage essai.msix
+          $p = Get-AppxPackage $id.nom
+          Set-ItemProperty 'HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments' -Name "$($p.PackageFamilyName)!Horizon" -Value '--remote-debugging-port=9222'
+          "HORIZON_AUMID=$($p.PackageFamilyName)!Horizon" >> $env:GITHUB_ENV
+      - name: Vérifier le paquet installé
+        run: node test-windows.mjs

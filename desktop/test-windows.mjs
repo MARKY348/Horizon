@@ -1,9 +1,9 @@
 // Vérifie l'appli installée : ouverture, mode sans compte, sauvegarde, données gardées après fermeture.
 import {chromium} from 'playwright-core';
 import {spawn, execSync} from 'node:child_process';
-import {existsSync, readdirSync} from 'node:fs';
+import {existsSync, readdirSync, readFileSync} from 'node:fs';
 import {join} from 'node:path';
-const exe = join(process.env.LOCALAPPDATA, 'Horizon', 'horizon.exe');
+const exe = process.env.HORIZON_EXE || join(process.env.LOCALAPPDATA, 'Horizon', 'horizon.exe');
 if (!existsSync(exe)) throw new Error('Appli introuvable : ' + exe);
 const attendre = ms => new Promise(r => setTimeout(r, ms));
 const verifier = (ok, texte) => { if (!ok) throw new Error('ÉCHEC : ' + texte); console.log('OK :', texte); };
@@ -22,17 +22,29 @@ async function ouvrir() {
   }
   throw new Error('Fenêtre introuvable');
 }
-async function fermer({p, b}) { await b.close(); execSync(`taskkill /PID ${p.pid} /T`); await attendre(4000); }
+async function fermer({p, b}) {
+  await b.close();
+  execSync(`taskkill /PID ${p.pid}`); // demande de fermeture normale, comme le X de la fenêtre
+  for (let i = 0; i < 15 && p.exitCode === null; i++) await attendre(1000);
+  verifier(p.exitCode !== null, 'l\'appli se ferme normalement');
+  await attendre(2000);
+}
 
 process.on('uncaughtException', e => { console.error(e.message); process.exit(1); });
 let h = await ouvrir();
 console.log('Adresse interne :', h.page.url());
-const auth = await h.page.evaluate(async () => (await fetch(SB_URL + '/auth/v1/health', {headers: {apikey: SB_KEY}})).status);
+const [, url, cle] = readFileSync('../index.html', 'utf8').match(/SB_URL='([^']+)',SB_KEY='([^']+)'/);
+const auth = await h.page.evaluate(async ([u, k]) => (await fetch(u + '/auth/v1/health', {headers: {apikey: k}})).status, [url, cle]);
 verifier(auth === 200, 'le service de comptes répond depuis l\'appli');
+const nbOps = page => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mon-budget-v1') || '{}').tx || {}).length);
 await h.page.click('#auLocal');
-await h.page.evaluate(() => ajouterTout({tx: {essai1: {type: 'dep', montant: 4250, cat: 'epicerie', date: auj(), note: 'Essai', cree: new Date().toISOString()}}}));
-verifier(await h.page.evaluate(() => st.tx.size) === 1, 'une dépense s\'ajoute sans compte');
+const jour = new Date().toISOString().slice(0, 10);
+await h.page.setInputFiles('#svgFile', {name: 'essai.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({app: 'Horizon', format: 1, docs: {essai1: {type: 'dep', montant: 4250, cat: 'epicerie', date: jour, note: 'Essai', cree: jour + 'T12:00:00Z'}}}))});
 await h.page.evaluate(() => { location.hash = 'categories'; });
+await h.page.waitForFunction(() => !document.getElementById('svgBox').hidden);
+await h.page.evaluate(() => document.getElementById('svgGo').click());
+await attendre(1500);
+verifier(await nbOps(h.page) === 1, 'une dépense s\'ajoute sans compte');
 await h.page.evaluate(() => document.getElementById('svgExp').click());
 await attendre(5000);
 const dl = readdirSync(join(process.env.USERPROFILE, 'Downloads'));
@@ -41,7 +53,7 @@ await fermer(h);
 
 h = await ouvrir();
 await h.page.click('#auLocal');
-verifier(await h.page.evaluate(() => st.tx.size) === 1, 'la dépense est encore là après avoir fermé et rouvert');
+verifier(await nbOps(h.page) === 1, 'la dépense est encore là après avoir fermé et rouvert');
 await h.page.evaluate(() => { location.hash = 'accueil'; });
 await attendre(1000);
 console.log('CAPTURE:' + (await h.page.screenshot({type: 'jpeg', quality: 45})).toString('base64'));

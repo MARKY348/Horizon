@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: {node-version: 22}
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
         with:
           path: |
             ~/.cargo/registry
@@ -27,6 +27,12 @@ jobs:
           restore-keys: windows-${{ hashFiles('desktop/src-tauri/Cargo.lock') }}-
       - run: npm ci
       - run: npm run build
+      - uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            desktop/src-tauri/target
+          key: windows-${{ hashFiles('desktop/src-tauri/Cargo.lock') }}-${{ github.sha }}
       - name: Installer
         shell: pwsh
         run: |

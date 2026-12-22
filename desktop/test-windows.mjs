@@ -45,8 +45,10 @@ await h.page.waitForFunction(() => !document.getElementById('svgBox').hidden);
 await h.page.evaluate(() => document.getElementById('svgGo').click());
 await attendre(1500);
 verifier(await nbOps(h.page) === 1, 'une dépense s\'ajoute sans compte');
-await h.page.evaluate(() => document.getElementById('svgExp').click());
-await attendre(5000);
+// Playwright détourne les téléchargements tant qu'il est branché : on se débranche avant le clic.
+await h.page.evaluate(() => { setTimeout(() => document.getElementById('svgExp').click(), 4000); });
+await h.b.close();
+await attendre(10000);
 const dl = readdirSync(join(process.env.USERPROFILE, 'Downloads'));
 verifier(dl.some(f => /\.json$/i.test(f)), 'la sauvegarde se télécharge (' + dl.join(', ') + ')');
 await fermer(h);

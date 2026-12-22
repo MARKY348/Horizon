@@ -70,9 +70,10 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   if (process.env.CAPTURE2) await p.screenshot({path: process.env.CAPTURE2});
   await p.fill('#supMot', 'supprimer'); await p.click('#supGo'); await p.waitForSelector('#auMail');
   v(await p.evaluate(() => !Object.keys(JSON.parse(localStorage.faux).u).length), 'compte supprimé, retour à la connexion');
-  await p.click('#auLocal'); await ouvrir(); await pause();
-  v(!await vis('#auth'), 'sans compte : s\'ouvre directement la fois suivante');
-  await p.evaluate(() => { location.hash = 'categories'; }); await p.click('[data-sp=donnees]'); await p.click('#sbIn'); await p.waitForSelector('#auMail');
-  v(true, 'sans compte : peut se connecter plus tard');
+  v(!await p.locator('#auLocal').count() && await vis('#auth'), 'compte obligatoire : aucune entrée sans compte');
+  await p.evaluate(() => { localStorage['boussole-sans-compte'] = '1'; }); await ouvrir(); await pause();
+  v(await vis('#auth'), "l'ancien choix « sans compte » n'ouvre plus Horizon");
+  const q = await (await b.newContext()).newPage(); await q.route(/jsdelivr|googleapis|gstatic/, r => r.abort()); await q.goto(url); await q.waitForTimeout(500);
+  v(await q.isVisible('#auth') && /Pas de connexion/.test(await q.textContent('#auTitre')), 'service injoignable : avis, Horizon reste fermé');
   await b.close(); srv.close(); console.log(rates ? rates + ' échec(s)' : 'Tout passe'); process.exit(rates ? 1 : 0);
 })().catch(e => { console.error(e.message); process.exit(1); });

@@ -506,7 +506,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.13.3</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.14.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -514,6 +514,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <div id="auth" hidden><div class="authBox" role="dialog" aria-labelledby="auTitre">
   <h2 id="auTitre">Connexion à Horizon</h2>
   <p class="cap" id="auTxt"></p>
+  <p class="cap" id="auIci" hidden><b>Des données saisies sans compte sont gardées sur cet appareil.</b> Connecte-toi : tu pourras ensuite les ajouter à ton compte depuis l'accueil.</p>
   <form id="auForm" novalidate>
     <div id="auMailL"><label class="lab" for="auMail">Courriel</label><input type="email" id="auMail" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false"></div>
     <div id="auCodeL" hidden><label class="lab" for="auCode">Code à 6 chiffres</label><input type="text" id="auCode" inputmode="numeric" autocomplete="one-time-code" maxlength="10"></div>
@@ -525,7 +526,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     <button class="lien" id="auBascule" type="button">Pas encore de compte ? Créer un compte</button>
     <button class="lien" id="auRenvoi" type="button" hidden>Envoyer un nouveau code</button>
     <button class="lien" id="auOubli" type="button">Mot de passe oublié</button>
-    <button class="lien" id="auLocal" type="button">Continuer sans compte (données sur cet appareil seulement)</button>
   </div>
 </div></div>
 <nav id="menu" aria-label="Pages" hidden>
@@ -868,7 +868,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     <div class="grp" data-sp="donnees">
       <div id="compteBox" hidden style="margin-bottom:26px"><h2>Ton compte</h2><p class="cap">Connecté avec <b id="sbMail"></b>. Tes données sont gardées dans ta base sécurisée (Supabase, Montréal) et te suivent sur tous tes appareils.</p><div class="acts"><button class="btn2" id="sbOut" type="button">Se déconnecter</button><button class="lien" id="sbSup" type="button">Supprimer mon compte</button></div>
         <div id="supBox" class="boite" hidden style="margin-top:12px"><p><b>Supprimer ton compte pour toujours ?</b></p><p>Ton budget personnel et ses données seront effacés, sans retour possible. Un budget partagé reste aux autres membres. Télécharge d'abord une sauvegarde (plus bas) si tu veux garder une copie.</p><label class="lab" for="supMot">Écris SUPPRIMER pour confirmer</label><input type="text" id="supMot" autocomplete="off" autocapitalize="characters" style="display:block;width:100%;max-width:280px;min-height:44px;margin:6px 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><div class="acts"><button class="btn" id="supGo" type="button" disabled>Supprimer mon compte</button><button class="btn2" id="supAnn" type="button">Annuler</button></div></div></div>
-      <div id="sansCompteBox" hidden style="margin-bottom:26px"><h2>Ton compte</h2><p class="cap">Tu utilises Horizon sans compte : tes données sont seulement sur cet appareil. Avec un compte, elles te suivent partout, et tu pourras y ajouter celles d'ici.</p><div class="acts"><button class="btn" id="sbIn" type="button">Se connecter ou créer un compte</button></div></div>
       <h2>Horizon sur tes appareils</h2>
       <p class="cap">Version d'Horizon : <b id="verNo"></b>. <a href="#nouveautes">Voir les nouveautés</a></p>
       <div id="instBox" hidden><p class="cap">Installe Horizon comme une appli, avec son icône et sa propre fenêtre.</p><div class="acts"><button class="btn2" id="inst">Installer l'appli de bureau</button></div></div>
@@ -907,6 +906,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.14.0 · 22 décembre 2026</h3>
+    <ul><li>Un compte est maintenant obligatoire pour ouvrir Horizon.</li><li>Les données déjà saisies sans compte restent sur ton appareil. Après ta connexion, l'accueil te propose de les ajouter à ton compte.</li></ul>
     <h3>Version 1.13.3 · 22 décembre 2026</h3>
     <ul><li>Un message confirme chaque mise à jour, et le numéro de version s'affiche dans Réglages, Appareils et données.</li></ul>
     <h3>Version 1.13.2 · 22 décembre 2026</h3>
@@ -1069,7 +1070,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.13.3';
+const VERSION='1.14.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
@@ -1208,7 +1209,7 @@ function authMode(m){
   $('auVoir').checked=false;$('auMdp').type='password';
   $('auMdp').autocomplete=m==='login'?'current-password':'new-password';
   $('auBascule').textContent=m==='signup'?'Déjà un compte ? Se connecter':m==='code'||m==='oubli'?'Retour à la connexion':'Pas encore de compte ? Créer un compte';
-  $('auBascule').hidden=$('auOubli').hidden=$('auLocal').hidden=m==='nouveau';$('auOubli').hidden=m!=='login';
+  $('auBascule').hidden=$('auOubli').hidden=m==='nouveau';$('auOubli').hidden=m!=='login';
 }
 const sbMsg=e=>{const m=String(e?.message||'');return /invalid login|invalid credentials/i.test(m)?'Courriel ou mot de passe incorrect.':/not confirmed/i.test(m)?'Ton adresse n\'est pas encore confirmée : entre le code du courriel ou touche son lien.':/code incomplet/.test(m)?'Entre les 6 chiffres du code.':/token.*(expired|invalid)|otp/i.test(m)?'Ce code est incorrect ou expiré. Demande-en un nouveau.':/already (been )?registered|already exists/i.test(m)?'Un compte existe déjà avec ce courriel. Connecte-toi.':/rate limit|security purposes|too many/i.test(m)?'Trop d\'essais. Attends une minute et réessaie.':/weak|pwned|at least/i.test(m)?'Ce mot de passe est trop faible. Choisis-en un plus long.':/email.*invalid|invalid.*email/i.test(m)?'Ce courriel ne semble pas valide.':/fetch|network/i.test(m)?'Pas de connexion Internet.':'Impossible pour le moment. Réessaie.'};
 async function sbEntrer(u){
@@ -1223,7 +1224,6 @@ async function sbEntrer(u){
   $('invSteps').innerHTML='<li>La personne ouvre Horizon à la même adresse et se crée un compte.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle va dans Réglages, Partage, et entre le code.</li>';
   abonnerEspaces();ouvrirEspace();
 }
-const sansCompte=()=>{try{return localStorage.getItem('boussole-sans-compte')==='1'}catch(e){return false}};
 async function sbDemarrer(){
   etat('Connexion…');
   SB.auth.onAuthStateChange((ev,s)=>{
@@ -1233,8 +1233,7 @@ async function sbDemarrer(){
   let session=null;try{session=(await SB.auth.getSession()).data.session}catch(e){}
   if(location.hash.includes('access_token')||location.hash.includes('error_description')){const h=location.hash;history.replaceState(null,'',location.pathname);if(/error_description/.test(h))toast('Ce lien a expiré. Demande-en un nouveau.')}
   if(session)await sbEntrer(session.user);
-  else if(sansCompte()&&auM!=='nouveau')entrerLocal();
-  else{if(auM!=='nouveau')authMode('login');$('auth').hidden=false;etat('')}
+  else{if(auM!=='nouveau')authMode('login');$('auIci').hidden=!donneesIci();$('auth').hidden=false;etat('')}
 }
 function demanderCode(mail,type){auCodePour={mail,type};authMode('code');$('auCode').value='';$('auTxt').textContent=(type==='recovery'?'Si un compte existe pour '+mail+', un courriel vient de partir.':'Un courriel vient de partir à '+mail+'.')+' Entre son code à 6 chiffres, ou touche son lien. Regarde aussi dans les courriels indésirables.';$('auCode').focus()}
 $('auBascule').onclick=()=>authMode(auM==='login'?'signup':'login');
@@ -1245,9 +1244,8 @@ $('auRenvoi').onclick=async()=>{
   b.disabled=false;
 };
 $('auOubli').onclick=()=>authMode('oubli');
-$('auLocal').onclick=()=>{try{localStorage.setItem('boussole-sans-compte','1')}catch(e){}$('auth').hidden=true;entrerLocal()};
-function entrerLocal(){modeLocal();$('sansCompteBox').hidden=false}
-$('sbIn').onclick=()=>{try{localStorage.removeItem('boussole-sans-compte')}catch(e){}try{garderBrouillons()}catch(e){}location.reload()};
+// Données de l'ancien mode sans compte : jamais effacées, proposées sur l'accueil après la connexion (localEnAttente).
+const donneesIci=()=>{const o=lsLire();return Object.keys(o.tx||{}).length>0||['recs','anns','objs','cpts'].some(k=>Array.isArray(o[k])&&o[k].length)};
 $('sbSup').onclick=()=>{$('supBox').hidden=false;$('supMot').value='';$('supGo').disabled=true;$('supMot').focus()};
 $('supAnn').onclick=()=>{$('supBox').hidden=true};
 $('supMot').oninput=()=>{$('supGo').disabled=$('supMot').value.trim().toUpperCase()!=='SUPPRIMER'};
@@ -1259,7 +1257,7 @@ $('supGo').onclick=async()=>{
 };
 $('sbOut').onclick=async()=>{try{garderBrouillons()}catch(e){}try{await SB.auth.signOut()}catch(e){}location.reload()};
 $('auForm').addEventListener('submit',async e=>{
-  e.preventDefault();const mail=$('auMail').value.trim(),mdp=$('auMdp').value,b=$('auGo');$('auErr').textContent='';
+  e.preventDefault();if(!SB){location.reload();return}const mail=$('auMail').value.trim(),mdp=$('auMdp').value,b=$('auGo');$('auErr').textContent='';
   if(auM!=='nouveau'&&auM!=='code'&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)){$('auErr').textContent='Entre ton adresse courriel.';return}
   if(auM!=='oubli'&&auM!=='code'&&mdp.length<8){$('auErr').textContent='Le mot de passe doit compter au moins 8 caractères.';return}
   b.disabled=true;const ret=location.origin+location.pathname;
@@ -1301,8 +1299,11 @@ async function demarrer(){
     const id=u?await u.id():null;
     if(d&&id){db=d;uid=id;usr=u;st.mode='nuage';try{const e=localStorage.getItem('boussole-espace');espace=e&&/^[A-Z0-9]{16}$/.test(e)?e:'perso'}catch(e){}abonnerEspaces();ouvrirEspace();return}
   }catch(e){}
-  if(!window.claude?.use&&sbClient()){sbDemarrer();return}
-  modeLocal();
+  if(window.claude?.use){modeLocal();return}
+  if(sbClient()){sbDemarrer();return}
+  // Service de connexion injoignable : un compte est obligatoire, donc on n'ouvre pas Horizon.
+  authMode('login');for(const i of ['auMailL','auMdpL','auBascule','auOubli'])$(i).hidden=true;
+  $('auTitre').textContent='Pas de connexion';$('auTxt').textContent='Horizon n\'arrive pas à joindre le service de connexion. Vérifie ton Internet, puis réessaie. Tes données sont en sécurité.';$('auGo').textContent='Réessayer';$('auth').hidden=false;etat('');
 }
 let charge={};
 function pret(n){if(st.mode==='nuage'&&!charge[n]){toast('Tes données finissent de charger. Réessaie dans un instant.');throw new Error('pas pret')}}
@@ -1762,7 +1763,7 @@ function majAlertes(){
   const h=[];
   if(brRecup.length)h.push(`<div class="boite"><p><b>Modifications récupérées.</b> Tu avais commencé à modifier tes ${brRecup.join(', ')} sans enregistrer. Elles ont été gardées : ouvre la page et touche Enregistrer pour les garder, ou Annuler pour les laisser tomber.</p></div>`);
   const loc=localEnAttente();
-  if(loc)h.push(`<div class="boite"><p><b>Des données sont restées dans ce navigateur.</b> ${loc.n?loc.n+' opération'+(loc.n>1?'s':''):''}${loc.n&&loc.li?' et ':''}${loc.li?loc.li+' élément'+(loc.li>1?'s':'')+' de réglages':''} ont été inscrits pendant que ton compte n'était pas accessible. Ajoute-les à ton compte pour ne pas les perdre.</p><div class="acts"><button class="btn" id="locGo">Les ajouter à mon compte</button></div></div>`);
+  if(loc)h.push(`<div class="boite"><p><b>Des données sont restées sur cet appareil.</b> ${loc.n?loc.n+' opération'+(loc.n>1?'s':''):''}${loc.n&&loc.li?' et ':''}${loc.li?loc.li+' élément'+(loc.li>1?'s':'')+' de réglages':''} : saisie sans compte. Ajoute-les à ton compte pour les retrouver partout.</p><div class="acts"><button class="btn" id="locGo">Les ajouter à mon compte</button></div></div>`);
   for(const x of alertesComptes()){const dt=new Date(+x.date.slice(0,4),+x.date.slice(5,7)-1,+x.date.slice(8,10));h.push(`<div class="boite"><p><b>Attention : ${esc(x.compte.nom)}</b> passerait à ${$$(x.solde)} le ${dt.getDate()} ${MOIS[dt.getMonth()]} avec ${esc(x.op.ann?x.op.note:nomCat(x.op.cat))} (${$$(x.op.montant)}) prévu ce jour-là. Prévois un virement ou ajuste le montant.</p><div class="acts"><a class="btn2" href="#calendrier" style="display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)">Voir le calendrier</a></div></div>`)}
   $('accAlerte').innerHTML=h.join('');
 }

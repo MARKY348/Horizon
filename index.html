@@ -506,7 +506,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.13.2</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.13.3</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -870,6 +870,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
         <div id="supBox" class="boite" hidden style="margin-top:12px"><p><b>Supprimer ton compte pour toujours ?</b></p><p>Ton budget personnel et ses données seront effacés, sans retour possible. Un budget partagé reste aux autres membres. Télécharge d'abord une sauvegarde (plus bas) si tu veux garder une copie.</p><label class="lab" for="supMot">Écris SUPPRIMER pour confirmer</label><input type="text" id="supMot" autocomplete="off" autocapitalize="characters" style="display:block;width:100%;max-width:280px;min-height:44px;margin:6px 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><div class="acts"><button class="btn" id="supGo" type="button" disabled>Supprimer mon compte</button><button class="btn2" id="supAnn" type="button">Annuler</button></div></div></div>
       <div id="sansCompteBox" hidden style="margin-bottom:26px"><h2>Ton compte</h2><p class="cap">Tu utilises Horizon sans compte : tes données sont seulement sur cet appareil. Avec un compte, elles te suivent partout, et tu pourras y ajouter celles d'ici.</p><div class="acts"><button class="btn" id="sbIn" type="button">Se connecter ou créer un compte</button></div></div>
       <h2>Horizon sur tes appareils</h2>
+      <p class="cap">Version d'Horizon : <b id="verNo"></b>. <a href="#nouveautes">Voir les nouveautés</a></p>
       <div id="instBox" hidden><p class="cap">Installe Horizon comme une appli, avec son icône et sa propre fenêtre.</p><div class="acts"><button class="btn2" id="inst">Installer l'appli de bureau</button></div></div>
       <p class="cap">Sur ton téléphone, ajoute une icône sur l'écran d'accueil :</p>
       <ul class="steps cap"><li><b>iPhone :</b> ouvre le lien de Horizon dans Safari, touche Partager, puis « Sur l'écran d'accueil ».</li><li><b>Android :</b> ouvre le lien dans Chrome, touche ⋮, puis « Ajouter à l'écran d'accueil ».</li></ul>
@@ -906,6 +907,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.13.3 · 22 décembre 2026</h3>
+    <ul><li>Un message confirme chaque mise à jour, et le numéro de version s'affiche dans Réglages, Appareils et données.</li></ul>
     <h3>Version 1.13.2 · 22 décembre 2026</h3>
     <ul><li>La connexion accepte le code ou le lien du courriel.</li></ul>
     <h3>Version 1.13.1 · 22 décembre 2026</h3>
@@ -1066,7 +1069,8 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.13.2';
+const VERSION='1.13.3';
+const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
 let SB=null,sbPerso=null,sbDouce=true,sbMailU='',sbEspL=[];
@@ -2756,6 +2760,15 @@ async function verifierMaj(){
 }
 $('majGo').onclick=async()=>{$('majGo').disabled=true;try{garderBrouillons()}catch(e){}try{await fetch(location.pathname,{cache:'reload'})}catch(e){}location.reload()};
 verifierMaj();setInterval(verifierMaj,15*60000);
+$('verNo').textContent=VERSION;
+(()=>{ // confirme la mise à jour à la première ouverture d'une nouvelle version
+  if(window.claude?.use)return;
+  try{
+    const avant=localStorage.getItem('boussole-version');
+    if(avant===VERSION)return;localStorage.setItem('boussole-version',VERSION);
+    if(DEJA_VENU){toast('Horizon est à jour : version '+VERSION+'.');clearTimeout(tTimer);tTimer=setTimeout(()=>$('toast').classList.remove('on'),10000)}
+  }catch(e){}
+})();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifierMaj()});
 window.addEventListener('beforeinstallprompt',e=>{
   if(window.claude?.use)return;e.preventDefault();$('inst').textContent='Installer Horizon';$('instBox').hidden=false;

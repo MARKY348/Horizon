@@ -1,5 +1,5 @@
 #!/bin/bash
-# Dans l'émulateur : installe, vérifie l'avis sans Internet, ouvre la version en ligne, choisit « Continuer sans compte », ferme, rouvre.
+# Dans l'émulateur : installe, vérifie l'avis sans Internet, ouvre la version en ligne, ferme, rouvre.
 set -e
 # Touche l'élément dont le texte ou la description commence par $1, en faisant défiler au besoin.
 toucher() {
@@ -28,14 +28,8 @@ ouvrir; attendre 'Pas de connexion' "sans Internet, un avis s'affiche"; photo ho
 adb shell cmd connectivity airplane-mode disable; sleep 15
 toucher 'Réessayer'
 attendre 'Connexion à Horizon' "la version en ligne s'affiche"; photo connexion
-toucher 'Continuer sans compte'
-attendre 'Disponible en' "l'accueil s'ouvre sans compte"; photo accueil
-toucher 'Ouvrir le menu'; sleep 1; toucher 'Réglages'; sleep 1; toucher 'Appareils et données'; sleep 1
-toucher 'Télécharger une sauvegarde'
-attendre '(SAVE|Save|Enregistrer|ENREGISTRER)"' "Android demande où enregistrer la sauvegarde"; photo sauvegarde
-toucher '(SAVE|Save|Enregistrer|ENREGISTRER)"'; sleep 4
-F=$(adb shell find /sdcard/Download /sdcard/Documents -name "'Horizon_sauvegarde*'" 2>/dev/null | tr -d '\r' | head -1)
-if [ -n "$F" ] && adb shell cat "'$F'" | grep -q '"app": "Horizon"'; then echo "OK : la sauvegarde est écrite ($F)"; else echo "ÉCHEC : la sauvegarde n'est pas écrite ($F)"; photo echec; exit 1; fi
+# Un compte est obligatoire : la suite (sauvegarde, budgets) demande un vrai compte et se vérifie à la main.
+textes > /tmp/v.xml; if grep -q 'Continuer sans compte' /tmp/v.xml; then echo "ÉCHEC : entrée sans compte possible"; exit 1; fi
 adb shell am force-stop io.github.marky348.horizon; sleep 2
-ouvrir; attendre 'Disponible en' "le choix est gardé après avoir fermé et rouvert"
+ouvrir; attendre 'Connexion à Horizon' "Horizon se rouvre après avoir été fermé"
 adb shell pidof io.github.marky348.horizon >/dev/null && echo "OK : l'appli tourne toujours"

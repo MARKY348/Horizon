@@ -1,4 +1,4 @@
-// Vérifie l'appli installée : ouverture, mode sans compte, sauvegarde, données gardées après fermeture.
+// Vérifie l'appli installée : ouverture, compte obligatoire, sauvegarde, données de l'appareil gardées après fermeture.
 import {chromium} from 'playwright-core';
 import {spawn, execSync} from 'node:child_process';
 import {existsSync, readdirSync, readFileSync} from 'node:fs';
@@ -48,14 +48,9 @@ const [, url, cle] = readFileSync('../index.html', 'utf8').match(/SB_URL='([^']+
 const auth = await h.page.evaluate(async ([u, k]) => (await fetch(u + '/auth/v1/health', {headers: {apikey: k}})).status, [url, cle]);
 verifier(auth === 200, 'le service de comptes répond depuis l\'appli');
 const nbOps = page => page.evaluate(() => Object.keys(JSON.parse(localStorage.getItem('mon-budget-v1') || '{}').tx || {}).length);
-await h.page.click('#auLocal');
+verifier(await h.page.isVisible('#auMail') && !await h.page.locator('#auLocal').count(), 'un compte est obligatoire');
 const jour = new Date().toISOString().slice(0, 10);
-await h.page.setInputFiles('#svgFile', {name: 'essai.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({app: 'Horizon', format: 1, docs: {essai1: {type: 'dep', montant: 4250, cat: 'epicerie', date: jour, note: 'Essai', cree: jour + 'T12:00:00Z'}}}))});
-await h.page.evaluate(() => { location.hash = 'categories'; });
-await h.page.waitForFunction(() => !document.getElementById('svgBox').hidden);
-await h.page.evaluate(() => document.getElementById('svgGo').click());
-await attendre(1500);
-verifier(await nbOps(h.page) === 1, 'une dépense s\'ajoute sans compte');
+await h.page.evaluate(j => localStorage.setItem('mon-budget-v1', JSON.stringify({tx: {essai1: {type: 'dep', montant: 4250, cat: 'epicerie', date: j, note: 'Essai', cree: j + 'T12:00:00Z'}}})), jour);
 // Playwright détourne les téléchargements tant qu'il est branché : on se débranche avant le clic.
 await h.page.evaluate(() => { setTimeout(() => document.getElementById('svgExp').click(), 4000); });
 await h.b.close();
@@ -65,9 +60,7 @@ verifier(dl.some(f => /\.json$/i.test(f)), 'la sauvegarde se télécharge (' + d
 await fermer(h);
 
 h = await ouvrir();
-verifier(!await h.page.isVisible('#auth'), 'sans compte, Horizon s\'ouvre directement la fois suivante');
-verifier(await nbOps(h.page) === 1, 'la dépense est encore là après avoir fermé et rouvert');
-await h.page.evaluate(() => { location.hash = 'accueil'; });
-await attendre(1000);
+verifier(await h.page.isVisible('#auIci'), 'les données saisies sans compte sont annoncées à la connexion');
+verifier(await nbOps(h.page) === 1, 'les données de l\'appareil sont encore là après avoir fermé et rouvert');
 console.log('CAPTURE:' + (await h.page.screenshot({type: 'jpeg', quality: 45})).toString('base64'));
 await fermer(h);

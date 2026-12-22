@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: ['claude/**']
-    paths: ['desktop/src-tauri/**', 'desktop/android/**', 'desktop/package.json', '.github/workflows/android.yml']
+    paths: ['desktop/src-tauri/**', 'desktop/android/**', 'desktop/package.json', 'desktop/prepare.mjs', '.github/workflows/android.yml']
 permissions:
   contents: write
 concurrency:

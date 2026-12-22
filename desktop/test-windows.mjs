@@ -9,19 +9,22 @@ const attendre = ms => new Promise(r => setTimeout(r, ms));
 const verifier = (ok, texte) => { if (!ok) throw new Error('ÉCHEC : ' + texte); console.log('OK :', texte); };
 async function ouvrir() {
   const p = spawn(exe, {env: {...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9222'}});
-  for (let i = 0; i < 60; i++) {
+  p.stderr.on('data', d => console.log('Appli :', String(d).trim()));
+  p.on('exit', c => console.log('Appli fermée, code', c));
+  for (let i = 0; i < 30; i++) {
     await attendre(1000);
     try {
       const b = await chromium.connectOverCDP('http://127.0.0.1:9222');
       const page = b.contexts()[0].pages()[0];
       if (page) { await page.waitForSelector('#auLocal', {state: 'visible', timeout: 20000}); return {p, b, page}; }
       await b.close();
-    } catch (e) { if (i === 59) throw e; }
+    } catch (e) { if (p.exitCode !== null) throw new Error('L\'appli s\'est fermée toute seule, code ' + p.exitCode); if (i === 29) { console.log(execSync('powershell -c "Get-CimInstance Win32_Process | ? { $_.Name -match \'horizon|webview2\' } | select Name,CommandLine | fl"').toString()); throw e; } }
   }
   throw new Error('Fenêtre introuvable');
 }
 async function fermer({p, b}) { await b.close(); execSync(`taskkill /PID ${p.pid} /T`); await attendre(4000); }
 
+process.on('uncaughtException', e => { console.error(e.message); process.exit(1); });
 let h = await ouvrir();
 console.log('Adresse interne :', h.page.url());
 const auth = await h.page.evaluate(async () => (await fetch(SB_URL + '/auth/v1/health', {headers: {apikey: SB_KEY}})).status);

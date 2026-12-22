@@ -185,6 +185,9 @@ input[type=text],input[type=date],input[inputmode]{font-size:16px;padding:10px 1
 #err{color:var(--redink);font-size:14px;min-height:1.4em;margin:6px 0 0}
 #toast{position:fixed;left:16px;bottom:30px;max-width:calc(100% - 120px)!important;background:var(--btn);color:var(--btnink);padding:8px 8px 8px 16px;border-radius:10px;display:none;align-items:center;gap:8px;z-index:20;max-width:calc(100% - 32px);font-size:15px}
 #toast.on{display:flex}
+#maj{background:var(--btn);color:var(--btnink);display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 16px;padding:8px 16px}
+#maj[hidden]{display:none}
+#maj button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--btnink);color:var(--btn);font-weight:600}
 #toast span{flex:1}#toast button{flex:none;background:none;border:0;color:inherit;font-weight:600;text-decoration:underline;min-height:40px;padding:0 10px}
 [hidden]{display:none!important}
 #recBox:empty{display:none}
@@ -497,9 +500,9 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 </head>
 <body>
-<header><div class="wrap">
+<header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.11.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.12.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -859,7 +862,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     <div class="grp" data-sp="donnees">
       <div id="compteBox" hidden style="margin-bottom:26px"><h2>Ton compte</h2><p class="cap">Connecté avec <b id="sbMail"></b>. Tes données sont gardées dans ta base sécurisée (Supabase, Montréal) et te suivent sur tous tes appareils.</p><div class="acts"><button class="btn2" id="sbOut" type="button">Se déconnecter</button></div></div>
       <h2>Horizon sur tes appareils</h2>
-      <div id="instBox" hidden><p class="cap">Installe Horizon comme une appli sur ton ordinateur, avec sa propre fenêtre.</p><div class="acts"><button class="btn2" id="inst">Installer l'appli de bureau</button></div></div>
+      <div id="instBox" hidden><p class="cap">Installe Horizon comme une appli, avec son icône et sa propre fenêtre.</p><div class="acts"><button class="btn2" id="inst">Installer l'appli de bureau</button></div></div>
       <p class="cap">Sur ton téléphone, ajoute une icône sur l'écran d'accueil :</p>
       <ul class="steps cap"><li><b>iPhone :</b> ouvre le lien de Horizon dans Safari, touche Partager, puis « Sur l'écran d'accueil ».</li><li><b>Android :</b> ouvre le lien dans Chrome, touche ⋮, puis « Ajouter à l'écran d'accueil ».</li></ul>
     </div>
@@ -895,6 +898,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.12.0 · 21 décembre 2026</h3>
+    <ul><li>Mises à jour pour tout le monde : quand une nouvelle version d'Horizon sort, un avis apparaît dans l'appli. Touche « Mettre à jour » pour l'avoir tout de suite. Tes données ne bougent pas.</li><li>Installer Horizon en un clic sur Windows et Android : Réglages, Partage, « Installer Horizon » (Edge et Chrome).</li></ul>
     <h3>Version 1.11.0 · 22 décembre 2026</h3>
     <ul><li>Horizon devient une vraie appli web : ouvre-la à son adresse, sur ton téléphone comme sur ton ordinateur, sans passer par Claude.</li><li>Connexion sécurisée par courriel et mot de passe. Tes données sont gardées dans ta propre base Supabase, hébergée à Montréal, et chaque personne ne voit que ses budgets.</li><li>Budgets partagés : la personne crée son compte Horizon, puis entre le code du budget.</li><li>Opérations supprimées gardées de côté dans la base, pour ne rien perdre par erreur.</li><li>Sauvegardes, rapports PDF et exports se téléchargent directement.</li><li>Dans l'appli Claude, Horizon fonctionne comme avant. L'assistant et la lecture de reçus restent pour l'instant réservés à la version dans Claude.</li></ul>
     <h3>Version 1.10.0 · 20 décembre 2026</h3>
@@ -1047,6 +1052,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
+const VERSION='1.12.0';
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
 let SB=null,sbPerso=null,sbDouce=true,sbMailU='',sbEspL=[];
@@ -1722,7 +1728,7 @@ function lireTout(){
 $('svgExp').onclick=async()=>{
   try{
     const docs=await lireTout();const n=Object.values(docs).filter(d=>d&&d.type&&d.date).length;
-    const j=JSON.stringify({app:'Horizon',format:1,version:'1.11.0',espace:st.mode==='nuage'?espace:'local',cree:new Date().toISOString(),docs},null,1);
+    const j=JSON.stringify({app:'Horizon',format:1,version:VERSION,espace:st.mode==='nuage'?espace:'local',cree:new Date().toISOString(),docs},null,1);
     const nom='Horizon_sauvegarde_'+auj().replace(/-/g,'')+(espace!=='perso'&&st.mode==='nuage'?'_'+norm(nomBud(espace)).replace(/[^a-z0-9]+/g,'-'):'')+'.json';
     const dl=await dlObtenir();
     if(dl){await dl.save({filename:nom,data:j});toast(`Sauvegarde prête : ${n} opération${n>1?'s':''}.`);return}
@@ -2690,6 +2696,22 @@ appliquerTheme(lireTheme());
 let tTimer=null,tFn=null;
 function toast(msg,undo){$('tMsg').textContent=msg;tFn=undo||null;$('tUndo').hidden=!undo;$('toast').classList.add('on');clearTimeout(tTimer);tTimer=setTimeout(()=>$('toast').classList.remove('on'),undo?6000:3000)}
 $('tUndo').onclick=async()=>{const f=tFn;tFn=null;$('toast').classList.remove('on');try{await f?.()}catch(e){toast('Impossible d\'annuler.')}};
+
+/* ---------- mises à jour (version web) ---------- */
+const plusRecente=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++)if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0);return false};
+let majVue=0;
+async function verifierMaj(){
+  if(window.claude?.use||!/^https?:$/.test(location.protocol)||location.hostname==='tauri.localhost'||Date.now()-majVue<60000)return;
+  majVue=Date.now();
+  try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const {version}=await r.json();if(plusRecente(version,VERSION))$('maj').hidden=false}catch(e){}
+}
+$('majGo').onclick=async()=>{$('majGo').disabled=true;try{garderBrouillons()}catch(e){}try{await fetch(location.pathname,{cache:'reload'})}catch(e){}location.reload()};
+verifierMaj();setInterval(verifierMaj,15*60000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')verifierMaj()});
+window.addEventListener('beforeinstallprompt',e=>{
+  if(window.claude?.use)return;e.preventDefault();$('inst').textContent='Installer Horizon';$('instBox').hidden=false;
+  $('inst').onclick=async()=>{e.prompt();const c=await e.userChoice;if(c.outcome==='accepted')$('instBox').hidden=true};
+});
 
 /* ---------- navigation ---------- */
 function decal(n){let m=st.mo+n,a=st.an;if(m<1){m=12;a--}if(m>12){m=1;a++}st.mo=m;st.an=a;abonnerAn();rendre()}

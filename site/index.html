@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Horizon, budget et épargne</title>
+<meta name="description" content="Une application de budget et d'épargne gratuite. Vois l'argent disponible ce mois-ci et ajoute une dépense en quelques secondes.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:title" content="Horizon, budget et épargne">
+<meta property="og:description" content="Sache ce qu'il te reste, avant de dépenser.">
+<meta property="og:url" content="https://marky348.github.io/Horizon/site/">
+<meta property="og:image" content="https://marky348.github.io/Horizon/site/img/partage.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0f11">
+<link rel="canonical" href="https://marky348.github.io/Horizon/site/">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--encre:#0d0f11;--gris:#46505a;--pale:#c6ced5;--rouge:#d92015}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--encre);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid #ff6a5f;outline-offset:3px}
+.l{max-width:1160px;margin:0 auto;padding-inline:24px}
+.sec{padding-block:clamp(56px,8vw,88px)}
+.noir{background:var(--encre);color:#fff}
+.gris{background:#eaedf0}
+h1,h2,h3,.marque{font-family:'Inter Tight',Inter,sans-serif;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h1{margin:0 auto;max-width:13em;font-size:clamp(40px,7vw,84px);line-height:1.02;letter-spacing:-.035em}
+h2{margin:0 0 16px;font-size:clamp(32px,4vw,48px);line-height:1.08}
+h3{margin:0;font-size:24px}
+p{text-wrap:pretty}
+.gros{margin:0;max-width:32em;font-size:19px;line-height:1.55;color:var(--gris)}
+.noir .gros{color:var(--pale)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;padding-block:20px}
+.marque{display:flex;align-items:center;gap:12px;min-height:44px;font-size:22px;text-decoration:none}
+.liens{display:flex;align-items:center;gap:20px}
+.liens a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none}
+.btn,.liens .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:12px;background:var(--rouge);color:#fff;font-weight:600;font-size:18px;text-decoration:none}
+.btn:hover{background:#b81910}
+.liens .btn{min-height:44px;padding:0 18px;border-radius:10px;font-size:16px;background:#fff;color:var(--encre)}
+.liens .btn:hover{background:#dfe3e6}
+.tete{text-align:center;padding-top:clamp(32px,5vw,56px)}
+.tete .gros{margin:24px auto 0;font-size:20px}
+.actions{margin-top:32px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 28px}
+.actions a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:17px;text-underline-offset:4px}
+.note{margin:14px 0 0;font-size:15px;color:#aab4bd}
+.scene{position:relative;margin-top:56px;padding:0 24px;overflow:hidden;border-bottom:6px solid #fff}
+.soleil{position:absolute;left:50%;top:0;width:min(1000px,92vw);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:#e8251a}
+.ecran{position:relative;max-width:960px;margin:0 auto;padding-top:clamp(48px,8vw,92px)}
+.ecran img{width:100%;height:auto;aspect-ratio:1180/640;object-fit:cover;object-position:top;border-radius:16px 16px 0 0}
+.duo{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:48px 72px}
+.tel{width:100%;max-width:280px;margin:0 auto;padding:8px;border-radius:40px;background:var(--encre);border:1px solid #3c4349}
+.tel img{width:100%;height:auto;border-radius:32px}
+dl{margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:32px 48px}
+dl div{border-top:2px solid var(--encre);padding-top:16px}
+dt{font-weight:600;font-size:19px}
+dd{margin:6px 0 0;font-size:17px;color:var(--gris)}
+.app{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:36px 64px}
+.app>div{border-top:1px solid #59626a;padding-top:20px}
+ol{margin:12px 0 0;padding-left:22px;font-size:17px;color:var(--pale)}
+ol li{margin:6px 0;padding-left:4px}
+ol b{color:#fff;font-weight:600}
+.conseil{margin:40px 0 32px;max-width:44em;font-size:17px;color:#fff}
+.clair{margin:0;padding-left:20px;display:grid;gap:14px;font-size:19px;color:#2b3238}
+.haut{align-items:start}
+.fin{background:var(--rouge);color:#fff}
+.fin .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:28px 48px}
+.fin h2{margin:0;flex:1 1 380px;font-size:clamp(34px,5vw,60px)}
+.fin .btn{background:var(--encre)}.fin .btn:hover{background:#2b3238}
+footer .l{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 32px;padding-block:28px;font-size:15px;color:#aab4bd}
+footer a{display:inline-flex;align-items:center;min-height:44px;color:#fff}
+@media(max-width:760px){
+  .duo{grid-template-columns:1fr}.duo .tel{order:2}
+  .liens a:not(.btn){display:none}
+  .ecran{max-width:340px}.ecran img{aspect-ratio:780/1060}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="noir">
+  <nav class="l" aria-label="Principal">
+    <a class="marque" href="./"><svg width="36" height="36" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="112" fill="#1c2024"/><circle cx="256" cy="300" r="110" fill="#e8251a"/><rect y="300" width="512" height="150" fill="#1c2024"/><rect x="96" y="318" width="320" height="22" rx="11" fill="#fff"/><rect x="146" y="364" width="220" height="18" rx="9" fill="#fff" opacity=".6"/></svg>Horizon</a>
+    <div class="liens"><a href="#installer">Installer</a><a href="#donnees">Tes données</a><a class="btn" href="https://marky348.github.io/Horizon/">Ouvrir Horizon</a></div>
+  </nav>
+  <div class="l tete">
+    <h1>Sache ce qu’il te reste, avant de dépenser.</h1>
+    <p class="gros">Horizon est une application de budget et d’épargne. Tu l’ouvres, tu vois l’argent disponible ce mois-ci, et tu ajoutes une dépense en quelques secondes.</p>
+    <div class="actions"><a class="btn" href="https://marky348.github.io/Horizon/">Ouvrir Horizon</a><a href="#installer">L’installer sur mon appareil</a></div>
+    <p class="note">Gratuit. Choisis « Continuer sans compte » pour commencer.</p>
+  </div>
+  <div class="scene">
+    <div class="soleil" aria-hidden="true"></div>
+    <div class="ecran"><picture><source media="(max-width:760px)" srcset="img/mobile-accueil.webp"><img src="img/bureau-accueil.webp" width="2360" height="1520" alt="Accueil d’Horizon : 2 112,01 $ disponibles en décembre, budget du mois et part déjà utilisée"></picture></div>
+  </div>
+</header>
+<main>
+<section class="sec"><div class="l duo">
+  <div><h2>Où va l’argent, jour par jour</h2><p class="gros">Le calendrier montre les dépenses faites et celles qui s’en viennent. Horizon calcule ce qu’il devrait te rester à la fin du mois.</p></div>
+  <div class="tel"><img src="img/mobile-calendrier.webp" width="780" height="1688" loading="lazy" alt="Calendrier de décembre avec les dépenses faites et prévues"></div>
+</div></section>
+<section class="sec gris"><div class="l duo">
+  <div class="tel"><img src="img/mobile-sombre-epargne.webp" width="780" height="1688" loading="lazy" alt="Objectif Voyage : 5 000 $ épargnés sur 6 000 $"></div>
+  <div><h2>Mets de côté pour ce qui compte</h2><p class="gros">Donne un nom, un montant et une date à ton objectif. Horizon te dit combien épargner chaque mois pour y arriver à temps.</p></div>
+</div></section>
+<section class="sec"><div class="l">
+  <h2>Aussi dans Horizon</h2>
+  <dl>
+    <div><dt>Tes comptes au même endroit</dt><dd>Compte chèque, épargne, CELI ou carte de crédit : les soldes se calculent à partir de tes opérations.</dd></div>
+    <div><dt>Les abonnements oubliés</dt><dd>Horizon repère les paiements qui reviennent et te signale quand un prix augmente.</dd></div>
+    <div><dt>L’import de relevés</dt><dd>Ajoute un fichier CSV de ta banque. Tu confirmes les lignes avant qu’elles soient enregistrées.</dd></div>
+    <div><dt>Le bilan de l’année</dt><dd>Compare tes mois et tes années, puis garde un rapport en PDF.</dd></div>
+    <div><dt>Tes placements</dt><dd>Suis tes cotisations CELI, REER et CELIAPP, et vois où ton épargne pourrait te mener.</dd></div>
+    <div><dt>Tes couleurs</dt><dd>Thème clair ou sombre, et un accueil avec les blocs que tu veux voir.</dd></div>
+  </dl>
+</div></section>
+<section class="sec noir" id="installer"><div class="l">
+  <h2>Installe-la depuis ton navigateur</h2>
+  <p class="gros">Horizon a alors son icône et s’ouvre dans sa propre fenêtre. Il n’y a aucun fichier à télécharger.</p>
+  <div class="app">
+    <div><h3>Windows</h3><ol><li>Ouvre Horizon dans Edge ou Chrome.</li><li>Clique sur l’icône d’installation, à droite dans la barre d’adresse.</li><li>Choisis <b>Installer</b>.</li></ol></div>
+    <div><h3>Android</h3><ol><li>Ouvre Horizon dans Chrome.</li><li>Touche le menu ⋮, puis <b>Ajouter à l’écran d’accueil</b>.</li><li>Choisis <b>Installer</b>.</li></ol></div>
+    <div><h3>iPhone et iPad</h3><ol><li>Ouvre Horizon dans Safari.</li><li>Touche <b>Partager</b>, puis <b>Sur l’écran d’accueil</b>.</li><li>Touche <b>Ajouter</b>.</li></ol></div>
+    <div><h3>Mac</h3><ol><li>Ouvre Horizon dans Safari.</li><li>Dans le menu Fichier, choisis <b>Ajouter au Dock</b>.</li><li>Clique sur <b>Ajouter</b>.</li></ol></div>
+  </div>
+  <p class="conseil">Installe Horizon avant d’inscrire tes dépenses : sur iPhone et Mac, l’appli installée ne reprend pas ce que tu as inscrit dans Safari.</p>
+  <a class="btn" href="https://marky348.github.io/Horizon/">Ouvrir Horizon</a>
+</div></section>
+<section class="sec" id="donnees"><div class="l duo haut">
+  <h2>Tes finances restent à toi</h2>
+  <ul class="clair">
+    <li>Sans compte, tout ce que tu inscris reste sur ton appareil. Garde une copie de temps en temps : Réglages, Appareils et données.</li>
+    <li>Horizon ne se connecte pas à ta banque et refuse les numéros de compte.</li>
+    <li>La création de comptes n’est pas encore ouverte à tous. Elle servira à retrouver ton budget sur tous tes appareils et à le partager avec un proche.</li>
+  </ul>
+</div></section>
+<section class="sec fin"><div class="l"><h2>Commence par ta prochaine dépense.</h2><a class="btn" href="https://marky348.github.io/Horizon/">Ouvrir Horizon</a></div></section>
+</main>
+<footer class="noir"><div class="l"><span>Horizon, par Evoluma Solutions. Les montants affichés sont des exemples.</span><a href="https://marky348.github.io/Horizon/confidentialite.html">Confidentialité</a></div></footer>
+</body>
+</html>

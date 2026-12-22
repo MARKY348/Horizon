@@ -1,0 +1,15 @@
+{
+  "name": "horizon-desktop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare-web": "node prepare.mjs",
+    "icons": "tauri icon ../icon-512.png",
+    "build": "npm run prepare-web && npm run icons && tauri build"
+  },
+  "devDependencies": {
+    "@supabase/supabase-js": "2.120.0",
+    "@tauri-apps/cli": "^2.13.1",
+    "playwright-core": "^1.56.0"
+  }
+}

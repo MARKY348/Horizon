@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Horizon",
+  "version": "1.11.0",
+  "identifier": "io.github.marky348.horizon",
+  "build": { "frontendDist": "../web" },
+  "app": {
+    "windows": [
+      { "title": "Horizon", "width": 1200, "height": 820, "minWidth": 380, "minHeight": 560, "center": true }
+    ],
+    "security": { "csp": null, "capabilities": [] }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Horizon",
+    "shortDescription": "Budget et épargne",
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.ico"],
+    "windows": { "nsis": { "installMode": "currentUser", "languages": ["French"] } }
+  }
+}

@@ -1,0 +1,39 @@
+name: Installateur Windows
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['desktop/**', '!desktop/livraison/**', '.github/workflows/windows.yml']
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci
+      - run: npm run build
+      - name: Installer
+        shell: pwsh
+        run: |
+          $f = Get-ChildItem src-tauri/target/release/bundle/nsis/*.exe
+          Start-Process $f.FullName -ArgumentList '/S' -Wait
+          Get-ChildItem "$env:LOCALAPPDATA/Horizon"
+      - name: Vérifier l'appli installée
+        run: node test-windows.mjs
+      - name: Déposer l'installateur sur la branche
+        run: |
+          v=$(node -p "require('./src-tauri/tauri.conf.json').version")
+          mkdir -p livraison && rm -f livraison/*.exe
+          d=$(node -p "new Date().toLocaleDateString('sv',{timeZone:'America/Toronto'}).replaceAll('-','')")
+          cp src-tauri/target/release/bundle/nsis/*.exe "livraison/Horizon_${d}_V$v.exe"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add livraison && git commit -m "Installateur Windows $v" && git push

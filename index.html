@@ -114,6 +114,16 @@ header{position:sticky;top:0;z-index:8;background:var(--bg)}
 .carte li:last-child{border-bottom:0}
 .carte li .amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .ok-ligne{display:flex;gap:8px;align-items:center;color:var(--mute);font-size:15px;margin-top:4px}
+.empc .badge{display:inline-block;font:600 12px Inter,sans-serif;border-radius:6px;padding:3px 8px;margin-left:6px;vertical-align:2px;background:var(--panel);color:var(--ink)}
+.empl{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start;margin-top:0}
+.empc details .lien{cursor:pointer;display:inline-block}
+.empt{overflow-x:auto}
+.empt table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.empt th,.empt td{text-align:right;padding:6px 0 6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.empt th:first-child,.empt td:first-child{text-align:left;padding-left:0}
+.empres{grid-column:1/-1;background:var(--soft);border-radius:10px;padding:12px 14px}
+.empres p{margin:0}
+.empres p+p:not(:empty){margin-top:6px}
 .ok-ligne::before{content:"✓";color:var(--sav);font-weight:700}
 .boite{border:2px solid var(--alerte);border-radius:12px;padding:12px 14px;margin-bottom:18px}
 .boite p{margin:0 0 8px}
@@ -533,7 +543,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.16.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.17.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -570,6 +580,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <a href="#epargne" id="n-epargne"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mt"><b>Épargne</b><span>Objectifs</span></span></a>
   <a href="#placements" id="n-placements"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="mt"><b>Placements</b><span>CELI, REER, projection</span></span></a>
   <a href="#comptes" id="n-comptes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="mt"><b>Comptes</b><span>Soldes par compte</span></span></a>
+  <a href="#emprunts" id="n-emprunts"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/></svg></span><span class="mt"><b>Emprunts</b><span>Auto, prêts, versements</span></span></a>
   <div class="mg">Horizon</div>
   <a href="#categories" id="n-categories"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mt"><b>Réglages</b><span>Budget, rappels, thèmes</span></span></a>
   <a href="#nouveautes" id="n-nouveautes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt"><b>Nouveautés</b><span>Historique des versions</span></span></a>
@@ -599,6 +610,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <div class="carte" id="cVenir"></div>
       <div class="carte" id="cObj"></div>
       <div class="carte" id="cVn"></div>
+      <div class="carte" id="cEmp"></div>
       <div class="carte" id="cAn"></div>
       <div class="carte" id="cAbo"></div>
     </div>
@@ -795,6 +807,54 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   </div>
 </section>
 
+<section id="v-emprunts" hidden>
+  <div class="band"><div class="wrap">
+    <div class="hero">
+      <div>
+        <div class="lab">Reste à rembourser</div>
+        <div class="big num" id="emSol">0 $</div>
+        <div class="cap" id="emCap"></div>
+      </div>
+      <div class="trio">
+        <div><span class="lab">Par mois</span><div class="num" id="emMois">0 $</div></div>
+        <div><span class="lab" id="emAnL">Payé cette année</span><div class="num" id="emAn">0 $</div></div>
+        <div><span class="lab" id="emIntL">Intérêts cette année</span><div class="num" id="emInt">0 $</div></div>
+      </div>
+    </div>
+  </div></div>
+  <div class="wrap" style="padding-block:24px">
+    <button type="button" class="btn" id="emNouv">+ Ajouter un emprunt</button>
+    <form id="emForm" hidden novalidate style="margin-bottom:28px">
+      <h2 id="emFT">Nouvel emprunt</h2>
+      <div class="formc" style="margin-top:0">
+        <label>Nom<input type="text" id="efNom" maxlength="40" placeholder="Ex. Prêt auto" autocomplete="off"></label>
+        <label>Type<select id="efType"></select></label>
+        <p class="cap" style="grid-column:1/-1;margin:6px 0 0">Remplis ce que tu connais, laisse le reste vide : Horizon calcule ce qui manque.</p>
+        <label>Montant emprunté ($)<input inputmode="decimal" id="efM" autocomplete="off" placeholder="Ex. 18 000"></label>
+        <label>Taux d'intérêt par année (%)<input inputmode="decimal" id="efT" autocomplete="off" placeholder="Ex. 6,99"></label>
+        <label>Versement ($)<input inputmode="decimal" id="efP" autocomplete="off" placeholder="Ex. 356,30"></label>
+        <label>Nombre de versements<input inputmode="numeric" id="efN" autocomplete="off" placeholder="Ex. 60"></label>
+        <label>Fréquence<select id="efF"><option value="mois">Chaque mois</option><option value="deux">Aux 2 semaines</option><option value="sem">Chaque semaine</option></select></label>
+        <label>Date que tu connais<select id="efQuel"><option value="debut">Premier versement</option><option value="fin">Dernier versement prévu</option></select></label>
+        <label>Date de ce versement<input type="date" id="efD"></label>
+        <label>Catégorie de dépense<select id="efCat"></select></label>
+        <label id="efCptL">Payé avec le compte<select id="efCpt"></select></label>
+        <label>Inscrire les versements passés<select id="efInscr"></select></label>
+        <label class="chk" style="grid-column:1/-1;flex-direction:row;font-size:15px;color:var(--ink)"><input type="checkbox" id="efTot" style="width:auto"> Je l'ai remboursé au complet avant la fin prévue</label>
+        <div id="efFin" hidden style="grid-column:1/-1"><div class="formc" style="margin:0">
+          <label>Date du remboursement complet<input type="date" id="efFD"></label>
+          <label>Dernier paiement ($)<input inputmode="decimal" id="efFM" autocomplete="off" placeholder="Vide : solde calculé"></label>
+        </div></div>
+        <div id="efRes" class="empres" aria-live="polite"></div>
+        <p id="efErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
+        <div class="acts"><button class="btn" id="efOk">Ajouter l'emprunt</button><button type="button" class="btn2" id="efAnn">Annuler</button></div>
+      </div>
+    </form>
+    <div id="emListe" style="margin-top:24px"></div>
+    <p class="cap" style="margin-top:20px">Chaque versement compte dans tes dépenses. Les prochains apparaissent dans le calendrier et tu les confirmes d'un geste. Pas besoin de créer un compte ; le solde d'un emprunt n'entre donc pas dans ta valeur nette. Les intérêts sont une estimation : ton contrat fait foi.</p>
+  </div>
+</section>
+
 <section id="v-comptes" hidden>
   <div id="cListe">
     <div class="band"><div class="wrap">
@@ -938,6 +998,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.17.0 · 22 décembre 2026</h3>
+    <ul><li>Nouvelle page Emprunts (menu, Avenir) pour un prêt auto, un prêt personnel, une hypothèque ou un achat financé, sans créer de compte.</li><li>Entre ce que tu connais : montant emprunté, taux d'intérêt, versement, nombre de versements. Horizon calcule ce qui manque et montre le solde, les intérêts et la date de fin.</li><li>Un emprunt déjà fini de payer s'ajoute aussi : ses versements de l'année vont dans tes dépenses. Ceux qui y sont déjà ne sont pas comptés deux fois.</li><li>Les prochains versements apparaissent dans le calendrier et dans « À confirmer ».</li></ul>
     <h3>Version 1.16.0 · 22 décembre 2026</h3>
     <ul><li>L'accueil s'ouvre toujours sur le mois actuel, même après avoir regardé un autre mois ailleurs.</li><li>Les flèches en haut de l'accueil changent de mois directement. « Mois actuel » te ramène à aujourd'hui.</li><li>Une opération ajoutée depuis l'accueil avec la date d'un autre mois ne change plus le mois affiché : le message indique dans quel mois elle est rangée.</li><li>Le bloc de l'année est plus grand et montre l'évolution : ce que tu as gardé, mois après mois, et tes revenus et dépenses. Touche un mois dans un graphique pour l'afficher.</li></ul>
     <h3>Version 1.15.0 · 22 décembre 2026</h3>
@@ -1101,15 +1163,15 @@ const DEFAUT=[
  {id:'epargne',nom:'Épargne',type:'epa',plafond:0},{id:'placements',nom:'Placements (CELI, REER)',type:'epa',plafond:0}];
 
 const hot=window.claude?.hot;
-const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,epa:new Map(),q:'',fc:'',mode:'attente',draft:null};
+const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],epa:new Map(),q:'',fc:'',mode:'attente',draft:null};
 let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.16.0';
+const VERSION='1.17.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
-const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
+const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
 let SB=null,sbPerso=null,sbDouce=true,sbMailU='',sbEspL=[];
 const sbEspCb=new Set(),sbBudgets=new Map();
 const sbClone=o=>o==null?o:JSON.parse(JSON.stringify(o));
@@ -1345,7 +1407,7 @@ let charge={};
 function pret(n){if(st.mode==='nuage'&&!charge[n]){toast('Tes données finissent de charger. Réessaie dans un instant.');throw new Error('pas pret')}}
 function ouvrirEspace(){
   for(const f of subs)try{f()}catch(e){}subs=[];charge={};unsubTx&&unsubTx();unsubTx=null;anAbonne=null;
-  prevAbonne=null;Object.assign(st,{txPrev:null,cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,epa:new Map(),ctx:new Map(),plc:{}});
+  prevAbonne=null;Object.assign(st,{txPrev:null,cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],epa:new Map(),ctx:new Map(),plc:{}});
   col=db.collection(espace==='perso'?'data/users/'+uid:'budgets/'+espace+'/donnees');
   document.body.classList.toggle('commun',espace!=='perso');
   if(espace!=='perso')subs.push(col.doc('info').onSnapshot(s=>{if(!s.exists)return;const n=String(s.data().nom||'').slice(0,40);if(n&&n!==nomBud(espace)){infos.set(espace,n);majEspace();if(espOk&&espaces.some(x=>x.id===espace&&x.nom!==n))sauverEspaces(espaces.map(x=>x.id===espace?{...x,nom:n}:x)).catch(()=>{})}},()=>{}));
@@ -1432,6 +1494,7 @@ function modeLocal(){
   if(Array.isArray(o.anns))st.anns=o.anns;
   if(Array.isArray(o.objs))st.objs=o.objs;
   if(o.plc&&typeof o.plc==='object')st.plc=o.plc;
+  if(Array.isArray(o.emps))st.emps=o.emps;
   if(Array.isArray(o.cpts))st.cpts=o.cpts.map(x=>({...x,genre:TYPCPT[x.type]?TYPCPT[x.type][1]:(x.genre==='dette'?'dette':'actif')}));
   etat('Sans compte : tes données sont gardées sur cet appareil seulement.',true);
   restaurerBrouillons();rendre();
@@ -1456,6 +1519,7 @@ function abonner(){
   subs.push(col.where('cpt','==',1).onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.ctx=m;if(st.vue==='comptes'||st.vue==='accueil'||st.vue==='epargne')rendre()},()=>{}));
   subs.push(col.where('type','==','epa').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.epa=m;if(st.vue==='epargne'||st.vue==='accueil')rendre()},()=>{}));
   subs.push(col.doc('placements').onSnapshot(s=>{charge.placements=true;st.plc=s.exists?{...s.data()}:{};if(st.vue==='placements')rendre()},()=>{}));
+  subs.push(col.doc('emprunts').onSnapshot(s=>{charge.emprunts=true;const l=s.exists?s.data().items:[];st.emps=Array.isArray(l)?l.filter(x=>x&&x.id&&FREMP[x.freq]).map(x=>({...x})):[];rendre()},()=>{}));
   subs.push(col.doc('recurrents').onSnapshot(s=>{
     charge.recurrents=true;
     if(s.exists){const l=s.data().items;st.recs=Array.isArray(l)?l.map(x=>({...x,ignores:[...(x.ignores||[])]})):[];rendre()}
@@ -1483,7 +1547,7 @@ async function supprTx(id){
   if(st.mode==='nuage'){await col.doc(id).delete()}
   else{st.tx.delete(id);sauverLocal()}
 }
-function sauverLocal(){lsEcrire({cats:st.cats,recs:st.recs,anns:st.anns,objs:st.objs,cpts:st.cpts,plc:st.plc||{},tx:Object.fromEntries(st.tx)})}
+function sauverLocal(){lsEcrire({cats:st.cats,recs:st.recs,anns:st.anns,objs:st.objs,cpts:st.cpts,plc:st.plc||{},emps:st.emps,tx:Object.fromEntries(st.tx)})}
 async function sauverCpts(l){
   pret('comptes');if(st.mode==='nuage')await col.doc('comptes').set({items:l});
   st.cpts=l.map(x=>({...x,soldes:{...x.soldes}}));
@@ -1528,7 +1592,7 @@ function totaux(l){const r={rev:0,dep:0,epa:0};for(const t of l)if(r[t.type]!=nu
 
 /* ---------- rendu ---------- */
 function rendre(){
-  for(const v of ['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','comptes','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
+  for(const v of ['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
   if(st.vue==='mois')rendreMois();
   if(st.vue==='annee')rendreAnnee();
   if(st.vue==='accueil')rendreAccueil();
@@ -1536,6 +1600,7 @@ function rendre(){
   if(st.vue==='comptes')rendreComptes();
   if(st.vue==='calendrier')rendreCal();
   if(st.vue==='placements')rendrePlacements();
+  if(st.vue==='emprunts')rendreEmprunts();
   if(st.vue==='rapports')rendreRapport();
   if(st.vue==='abonnements')rendreAbos();
   if(st.vue==='assistant')rendreAssistant();
@@ -1770,7 +1835,7 @@ function rendreAccueil(){
   const vide=!l.length&&!bud.length&&!venir.length&&!obj&&!cur.n&&!la.length;
   $('accVide').textContent=vide?'Touche + pour inscrire ton revenu du mois. D\'autres blocs apparaîtront ici quand tu ajouteras un budget par catégorie, des opérations récurrentes, un objectif d\'épargne ou tes comptes.':'';
   $('accSauve').textContent=st.mode==='nuage'?'Tes données sont enregistrées dans ton compte : elles restent d\'une mise à jour de Horizon à l\'autre.':'';
-  rendreCAbo();
+  rendreCAbo();rendreCEmp();
   majAlertes();
 }
 function menu(ouvert){
@@ -1812,7 +1877,7 @@ document.addEventListener('visibilitychange',garderBrouillons);
 addEventListener('beforeunload',garderBrouillons);
 function localEnAttente(){
   if(st.mode!=='nuage'||espace!=='perso')return null;
-  const o=lsLire(),n=Object.keys(o.tx||{}).length,li=['recs','anns','objs','cpts'].reduce((a,k)=>a+(Array.isArray(o[k])?o[k].length:0),0);
+  const o=lsLire(),n=Object.keys(o.tx||{}).length,li=['recs','anns','objs','cpts','emps'].reduce((a,k)=>a+(Array.isArray(o[k])?o[k].length:0),0);
   return n||li?{o,n,li}:null;
 }
 const fusion=(a,b)=>[...a,...(b||[]).filter(x=>x&&x.id&&!a.some(y=>y.id===x.id))];
@@ -1823,6 +1888,7 @@ async function ajouterTout(o){
   if(o.anns?.length)await sauverAnns(fusion(st.anns,o.anns));
   if(o.objs?.length)await sauverObjs(fusion(st.objs,o.objs));
   if(o.cpts?.length)await sauverCpts(fusion(st.cpts,o.cpts));
+  if(o.emps?.length)await sauverEmps(fusion(st.emps,o.emps));
   if(o.plc&&typeof o.plc==='object'&&Object.keys(o.plc).length&&!Object.keys(st.plc||{}).length)await sauverPlc(o.plc);
   return tx.length;
 }
@@ -1842,7 +1908,7 @@ $('accAlerte').addEventListener('click',async e=>{
 });
 /* sauvegarde complète */
 function lireTout(){
-  if(st.mode!=='nuage'){const o=lsLire();const docs={...(o.tx||{})};docs.reglages={cats:st.cats};docs.recurrents={items:st.recs};docs.annuelles={items:st.anns};docs.objectifs={items:st.objs};docs.comptes={items:st.cpts};docs.placements=st.plc||{};return Promise.resolve(docs)}
+  if(st.mode!=='nuage'){const o=lsLire();const docs={...(o.tx||{})};docs.reglages={cats:st.cats};docs.recurrents={items:st.recs};docs.annuelles={items:st.anns};docs.objectifs={items:st.objs};docs.comptes={items:st.cpts};docs.placements=st.plc||{};docs.emprunts={items:st.emps};return Promise.resolve(docs)}
   return new Promise((ok,ko)=>{let fini=false,u=null;const tm=setTimeout(()=>{if(!fini){fini=true;u&&u();ko(new Error('lent'))}},15000);
     u=col.onSnapshot(s=>{if(fini||s.metadata?.fromCache)return;fini=true;clearTimeout(tm);const docs={};for(const d of s.docs)docs[d.id]=d.data();setTimeout(()=>u&&u(),0);ok(docs)},e=>{if(!fini){fini=true;clearTimeout(tm);ko(e)}})});
 }
@@ -1868,7 +1934,7 @@ $('svgAnn').onclick=()=>{svgDocs=null;$('svgBox').hidden=true};
 $('svgGo').onclick=async()=>{
   if(!svgDocs)return;const d=svgDocs,b=$('svgGo');b.disabled=true;
   const tx={};for(const [id,v] of Object.entries(d))if(v&&v.type&&v.date)tx[id]=v;
-  try{const n=await ajouterTout({tx,cats:d.reglages?.cats,recs:d.recurrents?.items,anns:d.annuelles?.items,objs:d.objectifs?.items,cpts:d.comptes?.items,plc:d.placements});svgDocs=null;$('svgBox').hidden=true;rendre();toast(`Sauvegarde restaurée : ${n} opération${n>1?'s':''} vérifiée${n>1?'s':''}.`)}
+  try{const n=await ajouterTout({tx,cats:d.reglages?.cats,recs:d.recurrents?.items,anns:d.annuelles?.items,objs:d.objectifs?.items,cpts:d.comptes?.items,plc:d.placements,emps:d.emprunts?.items});svgDocs=null;$('svgBox').hidden=true;rendre();toast(`Sauvegarde restaurée : ${n} opération${n>1?'s':''} vérifiée${n>1?'s':''}.`)}
   catch(err){if(err?.message!=='pas pret')toast('Échec de la restauration. Réessaie.')}
   b.disabled=false;
 };
@@ -2113,13 +2179,14 @@ function dateRec(r){const n=new Date(st.an,st.mo,0).getDate();return moisCle()+'
 function aConfirmer(){
   const k=moisCle(),now=auj().slice(0,7);
   if(k>now)return [];
-  return st.recs.filter(r=>r.debut<=k&&!(r.ignores||[]).includes(k)&&![...st.tx.values()].some(t=>t.rec===r.id&&t.date?.startsWith(k)));
+  return st.recs.filter(r=>r.debut<=k&&!(r.ignores||[]).includes(k)&&![...st.tx.values()].some(t=>t.rec===r.id&&t.date?.startsWith(k))).concat(lignesEmp(st.an,st.mo));
 }
 /* opérations prévues d'un mois : récurrentes pas encore inscrites + dépenses annuelles */
 function prevusMois(an,mo){
   const k=an+'-'+pad(mo),n=new Date(an,mo,0).getDate(),l=[];
   const deja=r=>[...st.tx.values()].some(t=>t.rec===r.id&&t.date?.startsWith(k));
   for(const r of st.recs){if(!r.debut||r.debut>k||(r.ignores||[]).includes(k)||deja(r))continue;l.push({rec:r,type:r.type,montant:+r.montant||0,cat:r.cat,note:r.note||'',compte:r.compte,vers:r.vers,date:k+'-'+pad(Math.min(r.jour||1,n))})}
+  for(const r of lignesEmp(an,mo))l.push({rec:r,type:r.type,montant:r.montant,cat:r.cat,note:r.note,compte:r.compte,date:r.empd});
   for(const a of st.anns)if(+a.mois===mo)l.push({ann:a,type:'dep',montant:+a.montant||0,cat:null,note:a.nom,date:k+'-01'});
   return l;
 }
@@ -2141,19 +2208,21 @@ function alertesComptes(){
 }
 function rendreRecBox(){
   const l=aConfirmer(),al=alertesComptes();
-  $('recBox').innerHTML=l.length?`<div class="rec"><h2>À confirmer pour ${MOIS[st.mo-1]}</h2>${l.map(r=>`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">le ${r.jour}</span></span><span class="amt">${r.type==='rev'?'+ ':r.type==='epa'?'→ ':'− '}${$$(r.montant)}</span><button class="ok" data-ok="${esc(r.id)}">Ajouter</button><button data-skip="${esc(r.id)}">Pas ce mois-ci</button></div>`).join('')}${l.length>1?'<div class="acts" style="margin-top:8px"><button class="mini ok" data-tout="1" style="background:var(--btn);color:var(--btnink)">Tout ajouter</button></div>':''}</div>`:'';
+  $('recBox').innerHTML=l.length?`<div class="rec"><h2>À confirmer pour ${MOIS[st.mo-1]}</h2>${l.map(r=>`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">le ${r.jour}</span></span><span class="amt">${r.type==='rev'?'+ ':r.type==='epa'?'→ ':'− '}${$$(r.montant)}</span><button class="ok" data-ok="${esc(r.id)}">Ajouter</button><button data-skip="${esc(r.id)}">${r.emp?'Pas cette fois':'Pas ce mois-ci'}</button></div>`).join('')}${l.length>1?'<div class="acts" style="margin-top:8px"><button class="mini ok" data-tout="1" style="background:var(--btn);color:var(--btnink)">Tout ajouter</button></div>':''}</div>`:'';
   if(al.length&&st.mo===+auj().slice(5,7))$('recBox').innerHTML+=al.map(x=>`<div class="boite" style="margin-top:12px"><p><b>Attention : ${esc(x.compte.nom)}</b> passerait à ${$$(x.solde)} le ${+x.date.slice(8,10)} ${MOIS[+x.date.slice(5,7)-1]} avec les opérations prévues.</p></div>`).join('');
 }
 async function ajouterRec(r){
+  if(r.emp){const e=empDe(r.emp);if(e)await ecrireTx(idVers(e,r.empd),opVers(e,{date:r.empd,pay:r.montant}));return}
   const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   await ecrireTx(id,{...(uid?{par:uid}:{}),type:r.type,montant:r.montant,cat:r.cat,date:dateRec(r),note:r.note||'',rec:r.id,...(r.obj?{obj:r.obj}:{}),...(r.compte&&cptDe(r.compte)?{compte:r.compte,cpt:1}:{}),...(r.vers&&cptDe(r.vers)?{vers:r.vers,cpt:1}:{}),cree:new Date().toISOString()});
 }
 $('recBox').addEventListener('click',async e=>{
   const ok=e.target.closest('[data-ok]'),sk=e.target.closest('[data-skip]'),tout=e.target.closest('[data-tout]');
   try{
-    if(ok){const r=st.recs.find(x=>x.id===ok.dataset.ok);if(r){ok.disabled=true;await ajouterRec(r);rendre();toast(`${nomCat(r.cat)} ajouté pour ${MOIS[st.mo-1]}.`)}}
+    if(ok){const r=recDe(ok.dataset.ok);if(r){ok.disabled=true;await ajouterRec(r);rendre();toast(`${nomCat(r.cat)} ajouté pour ${MOIS[st.mo-1]}.`)}}
     if(tout){const l=aConfirmer();tout.disabled=true;for(const r of l)await ajouterRec(r);rendre();toast(`${l.length} opérations ajoutées.`)}
-    if(sk){const k=moisCle();await sauverRecs(st.recs.map(x=>x.id===sk.dataset.skip?{...x,ignores:[...(x.ignores||[]).filter(m=>m>=String(st.an-1)),k]}:x))}
+    if(sk?.dataset.skip.startsWith('emp|')){const [,id,d]=sk.dataset.skip.split('|');await sauverEmps(st.emps.map(x=>x.id===id?{...x,ignores:[...(x.ignores||[]),d]}:x))}
+    else if(sk){const k=moisCle();await sauverRecs(st.recs.map(x=>x.id===sk.dataset.skip?{...x,ignores:[...(x.ignores||[]).filter(m=>m>=String(st.an-1)),k]}:x))}
   }catch(err){toast('Échec de l\'enregistrement. Réessaie.')}
 });
 function rendreRecEdit(){
@@ -2248,6 +2317,7 @@ $('feuille').addEventListener('submit',async e=>{
   if(obj.compte)garderCptDefaut(obj.compte);
   if(repete)obj.rec='r'+Date.now().toString(36);
   else if(ancien?.rec)obj.rec=ancien.rec;
+  if(ancien?.emp){obj.emp=ancien.emp;obj.empd=ancien.empd;if(ancien.source)obj.source=ancien.source}
   fermer();
   if(parts){const g='g'+Date.now().toString(36);try{let i=0;for(const x of parts){const ar=arts.filter(a=>a.c===x.cat),o2={...obj,cat:x.cat,montant:x.m,groupe:g};if(ar.length)o2.articles=ar;else delete o2.articles;await ecrireTx(id+(i?'-'+i:''),o2);i++}
       const [a,m]=[+date.slice(0,4),+date.slice(5,7)];const ou=suivreMois(a,m);rendre();
@@ -2602,6 +2672,8 @@ const AITOOLS=[
    const f=finMoisPrevue(an,mo);return {aujourdhui:a,budgets:st.cats.filter(c=>c.type==='dep'&&c.plafond>0).map(c=>({categorie:c.nom,budget:d$(c.plafond),depense:d$(dep(c.id)),reste:d$(c.plafond-dep(c.id))})),
     recurrents:st.recs.map(r=>({note:r.note||'',categorie:nomCat(r.cat),type:TYPES[r.type],montant:d$(r.montant),jour:r.jour})),depenses_annuelles:st.anns.map(x=>({nom:x.nom,montant:d$(x.montant),mois:MOIS[(+x.mois||1)-1]})),
     prevus_restants_ce_mois:prevusMois(an,mo).filter(x=>x.date>=a).map(x=>({date:x.date,note:x.ann?x.note:nomCat(x.cat)+(x.note?' · '+x.note:''),montant:d$(x.montant),type:TYPES[x.type]})),fin_de_mois_prevue:f?d$(f.fin):null}}},
+ {name:'emprunts',description:'Emprunts (auto, prêts, achats financés) : solde estimé, taux, versement, versements faits, intérêts et date de fin.',inputSchema:{type:'object',properties:{}},
+  execute:()=>st.emps.map(e=>{const x=infoEmp(e);return {nom:e.nom,type:TYPEMP[e.type]?.[0],emprunte:d$(x.s.m||0),taux_annuel:e.taux??x.s.taux??null,versement:d$(x.s.p||0),frequence:FREMP[e.freq][0],versements_faits:x.faits.length,versements_total:x.l.length,solde:d$(x.sol),paye_cette_annee:d$(x.an),interets_total:d$(x.intTot),fin:x.dernier?.date||null,termine:x.fini}})},
  {name:'comptes_et_objectifs',description:'Soldes des comptes, valeur nette, objectifs d\'épargne et cotisations CELI, REER, CELIAPP de l\'année.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),v=valeurA(moisCour());return {valeur_nette:d$(v.v),actifs:d$(v.a),dettes:d$(v.d),comptes:st.cpts.map(c=>({nom:c.nom,type:TYPCPT[typeDe(c)]?.[0],solde:soldeAu(c,a)==null?null:d$(soldeAu(c,a))})),
     objectifs:st.objs.map(o=>({nom:o.nom,cible:d$(o.cible),epargne:d$(epargneObj(o)),date_visee:o.date||null})),
@@ -2653,7 +2725,7 @@ $('aiNouv').onclick=()=>{aiCtrl?.abort();aiMsgs=[];aiBusy=false;rendreAssistant(
 
 
 /* ---------- accueil personnalisable (1.8) ---------- */
-const BLOCS={cBud:'Budget du mois',cVenir:'7 prochains jours',cObj:'Objectif principal',cVn:'Comptes et valeur nette',cAn:'Bilan de l\'année',cAbo:'Abonnements et récurrents'};
+const BLOCS={cBud:'Budget du mois',cVenir:'7 prochains jours',cObj:'Objectif principal',cVn:'Comptes et valeur nette',cEmp:'Emprunts',cAn:'Bilan de l\'année',cAbo:'Abonnements et récurrents'};
 function lireAcc(){try{const o=JSON.parse(localStorage.getItem('boussole-accueil')||'{}');return {ordre:Array.isArray(o.ordre)?o.ordre:[],caches:Array.isArray(o.caches)?o.caches:[]}}catch(e){return {ordre:[],caches:[]}}}
 function ordreAcc(){const o=lireAcc(),ids=[...$('cartes').children].map(e=>e.id).filter(id=>BLOCS[id]);return [...o.ordre.filter(id=>ids.includes(id)),...ids.filter(id=>!o.ordre.includes(id))]}
 function appliquerAcc(){const o=lireAcc(),c=$('cartes');for(const id of ordreAcc()){const e=$(id);if(e){c.appendChild(e);e.classList.toggle('off',o.caches.includes(id))}}}
@@ -2675,7 +2747,7 @@ appliquerAcc();
 const FREQ={hebdo:['chaque semaine',52],aux2sem:['aux 2 semaines',26],mensuel:['chaque mois',12],trim:['chaque trimestre',4],annuel:['chaque année',1]};
 function lireIgn(){try{const l=JSON.parse(localStorage.getItem('boussole-abo-ignores')||'[]');return Array.isArray(l)?l:[]}catch(e){return []}}
 function detecterRec(){
-  const src=[...txPeriode(st.an),...(txAnPrec()||[])].filter(t=>t&&t.type==='dep'&&t.note&&typeof t.date==='string'&&!t.groupe&&t.date<=auj());
+  const src=[...txPeriode(st.an),...(txAnPrec()||[])].filter(t=>t&&t.type==='dep'&&t.note&&typeof t.date==='string'&&!t.groupe&&!t.emp&&t.date<=auj());
   const g=new Map();for(const t of src){const k=cleMarch(t.note);if(!k)continue;if(!g.has(k))g.set(k,[]);g.get(k).push(t)}
   const ign=lireIgn(),a=auj(),out=[];
   for(const [k,l0] of g){
@@ -2790,12 +2862,12 @@ function rendreJour(x){
   let h='';
   for(const t of x.f.sort((a,b)=>(a.cree||'').localeCompare(b.cree||''))){const sg=t.type==='rev'?'+ ':t.type==='epa'?'→ ':t.type==='vir'?'⇄ ':'− ';
     h+=`<button class="op" data-id="${esc(t.id)}">${t.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(t.cat)}<span class="txt"><b style="font-weight:500">${t.type==='vir'?'Virement':esc(nomCat(t.cat))}</b><em>${esc(t.note||TYPES[t.type]||'')}${t.compte?' · '+esc(nomCpt(t.compte)):''}</em></span><span class="amt ${t.type==='rev'?'plus':''}">${sg}${$$(Math.round(+t.montant||0))}</span></button>`}
-  for(const t of x.p){h+=`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${t.ann?esc(t.note):esc(nomCat(t.cat))}</b><em>${t.ann?'Dépense annuelle prévue ce mois-ci':'Prévue (récurrente)'+(t.note?' · '+esc(t.note):'')}</em></span><span class="amt">${t.type==='rev'?'+ ':'− '}${$$(t.montant)}</span>${t.rec?`<button class="mini" data-krec="${esc(t.rec.id)}">Ajouter</button>`:'<span></span>'}</div>`}
+  for(const t of x.p){h+=`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${t.ann?esc(t.note):esc(nomCat(t.cat))}</b><em>${t.ann?'Dépense annuelle prévue ce mois-ci':(t.rec?.emp?'Versement prévu':'Prévue (récurrente)')+(t.note?' · '+esc(t.note):'')}</em></span><span class="amt">${t.type==='rev'?'+ ':'− '}${$$(t.montant)}</span>${t.rec?`<button class="mini" data-krec="${esc(t.rec.id)}">Ajouter</button>`:'<span></span>'}</div>`}
   $('kJour').innerHTML=h||'<p class="vide">Rien ce jour-là.</p>';
 }
 $('kGrille').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;kJour=b.dataset.j;for(const x of $('kGrille').querySelectorAll('[data-j]'))x.setAttribute('aria-pressed',x===b);rendreCal();if(matchMedia('(max-width:900px)').matches)$('kJourT').scrollIntoView({behavior:'smooth',block:'start'})});
 $('kJour').addEventListener('click',async e=>{const op=e.target.closest('.op');if(op){ouvrir(op.dataset.id);return}
-  const r=e.target.closest('[data-krec]');if(!r)return;const rec=st.recs.find(x=>x.id===r.dataset.krec);if(!rec)return;r.disabled=true;
+  const r=e.target.closest('[data-krec]');if(!r)return;const rec=recDe(r.dataset.krec);if(!rec)return;r.disabled=true;
   try{await ajouterRec(rec);rendre();toast(`${nomCat(rec.cat)} ajouté.`)}catch(err){r.disabled=false;toast('Échec de l\'enregistrement. Réessaie.')}});
 $('kAjout').onclick=()=>{ouvrir(null,{type:'dep',montant:'',cat:null,date:kJour||auj(),note:'',compte:cptDefaut(),vers:''})};
 $('kPrec').onclick=()=>decal(-1);$('kSuiv').onclick=()=>decal(1);
@@ -2843,6 +2915,221 @@ window.addEventListener('beforeinstallprompt',e=>{
   $('inst').onclick=async()=>{e.prompt();const c=await e.userChoice;if(c.outcome==='accepted')$('instBox').hidden=true};
 });
 
+/* ---------- emprunts (1.17) ---------- */
+const TYPEMP={auto:['Auto','transport'],perso:['Prêt personnel','autre'],etudes:['Prêt étudiant','autre'],hypo:['Hypothèque','logement'],achat:['Achat financé (meubles, appareils…)','achats'],autre:['Autre','autre']};
+const FREMP={mois:['chaque mois',12,'mois'],deux:['aux 2 semaines',26,'2 semaines'],sem:['chaque semaine',52,'semaine']};
+const EMPMAX=2000;
+const tauxPer=(r,ty,f)=>{const n=FREMP[f][1];return ty==='hypo'?Math.pow(1+r/200,2/n)-1:r/100/n}; // hypothèque canadienne : intérêts composés deux fois par an
+const vaut=(p,n,i)=>i>1e-9?p*(1-Math.pow(1+i,-n))/i:p*n;
+function dateVers(d,f,k,j){
+  if(f!=='mois')return dPlus(d,k*(f==='sem'?7:14));
+  const m=moisDecal(d.slice(0,7),k);return m+'-'+pad(Math.min(j||+d.slice(8,10),+finMois(m).slice(8,10)));
+}
+/* montant emprunté, versement et nombre de versements : deux suffisent, avec le taux, pour trouver le troisième */
+function resoudre(e){
+  let m=+e.montant||0,p=+e.paiement||0,n=+e.nb||0;const f=FREMP[e.freq]?e.freq:'mois',sansTaux=e.taux==null,i=tauxPer(+e.taux||0,e.type,f);
+  if([m,p,n].filter(x=>x>0).length<2)return {err:'Remplis au moins deux de ces chiffres : montant emprunté, versement, nombre de versements.',manque:true};
+  if(n>EMPMAX)return {err:'Le nombre de versements est trop grand.'};
+  if(!p){p=Math.round(i>1e-9?m*i/(1-Math.pow(1+i,-n)):m/n);return p>0?{m,p,n,i,calc:'p',sansTaux}:{err:'Le montant est trop petit pour ce nombre de versements.'}}
+  if(!n){
+    if(p<=m*i)return {err:`À ce taux, les intérêts coûtent déjà ${$$(Math.round(m*i))} par versement. Le versement doit être plus élevé.`};
+    n=Math.max(1,Math.ceil((i>1e-9?-Math.log(1-m*i/p)/Math.log(1+i):m/p)-1e-3));
+    return n>EMPMAX?{err:'Il faudrait trop de versements. Vérifie les montants.'}:{m,p,n,i,calc:'n',sansTaux};
+  }
+  if(!m)return {m:Math.round(vaut(p,n,i)),p,n,i,calc:'m',sansTaux};
+  if(p*n<m-n)return {err:`${n} versements de ${$$(p)} font ${$$(p*n)}, moins que le montant emprunté. Vérifie les chiffres.`};
+  let a=0,b=1;for(let k=0;k<80;k++){const c=(a+b)/2;if(vaut(p,n,c)>m)a=c;else b=c}
+  const r=p*n<=m+n?0:a,att=i>1e-9?m*i/(1-Math.pow(1+i,-n)):m/n,an=(e.type==='hypo'?(Math.pow(1+r,FREMP[f][1]/2)-1)*2:r*FREMP[f][1])*100;
+  return {m,p,n,i:r,calc:sansTaux?'t':null,taux:an,ecart:!sansTaux&&Math.abs(att-p)>p*.02?Math.round(att):0};
+}
+const empMemo=new WeakMap();
+/* tous les versements : {date, pay, int, cap, sol} */
+function versements(e){
+  if(empMemo.has(e))return empMemo.get(e);
+  const s=resoudre(e),l=[];
+  if(!s.err&&/^\d{4}-\d{2}-\d{2}$/.test(e.debut||'')){
+    let sol=s.m;
+    for(let k=0;k<s.n;k++){
+      const date=dateVers(e.debut,e.freq,k,e.jour);if(e.fin&&date>=e.fin.date)break;
+      let int=Math.round(sol*s.i),pay=s.p;
+      if(k===s.n-1){if(s.calc==='p'||s.calc==='n')pay=sol+int;else int=Math.max(0,pay-sol)}
+      const cap=k===s.n-1?sol:Math.min(sol,pay-int);sol-=cap;l.push({date,pay,int,cap,sol});
+    }
+    if(e.fin&&sol>0){const pay=e.fin.montant>0?e.fin.montant:sol;l.push({date:e.fin.date,pay,int:Math.max(0,pay-sol),cap:sol,sol:0,fin:true})}
+  }
+  empMemo.set(e,l);return l;
+}
+const empDe=id=>st.emps.find(e=>e.id===id);
+/* versement déjà inscrit : par Horizon, ou une dépense du même montant à quelques jours près (saisie à la main, relevé importé) */
+function dejaInscrits(e,rows,txs){
+  const faits=new Map(),pris=new Set(),tol=e.freq==='sem'?3:4;
+  for(const [id,t] of txs)if(t.emp===e.id){pris.add(id);if(t.empd)faits.set(t.empd,id)}
+  for(const r of rows){
+    if(faits.has(r.date))continue;let best=null,bd=99;
+    for(const [id,t] of txs){if(pris.has(id)||t.emp||t.type!=='dep'||typeof t.date!=='string'||Math.abs(Math.round(+t.montant||0)-r.pay)>2)continue;const d=Math.abs(jours(t.date,r.date));if(d<=tol&&d<bd){bd=d;best=id}}
+    if(best){pris.add(best);faits.set(r.date,best)}
+  }
+  return faits;
+}
+/* versements d'un mois qui restent à inscrire, présentés comme des opérations récurrentes */
+function lignesEmp(an,mo){
+  const k=an+'-'+pad(mo),out=[];
+  for(const e of st.emps){
+    const tous=versements(e),rows=tous.filter(r=>r.date.startsWith(k)&&r.date>=(e.inscr||''));if(!rows.length)continue;
+    const faits=dejaInscrits(e,tous.filter(r=>r.date>=dPlus(k+'-01',-20)&&r.date<=dPlus(finMois(k),20)),[...st.tx]);
+    for(const r of rows){
+      const j=+r.date.slice(8,10);if(faits.has(r.date)||(e.ignores||[]).includes(r.date))continue;
+      if(st.recs.some(x=>x.type==='dep'&&x.debut<=k&&Math.abs(x.montant-r.pay)<=2&&Math.abs((x.jour||1)-j)<=4))continue; // déjà suivi comme opération récurrente
+      out.push({id:'emp|'+e.id+'|'+r.date,emp:e.id,empd:r.date,type:'dep',montant:r.pay,cat:catEmp(e),note:e.nom,jour:j,debut:k,compte:e.compte});
+    }
+  }
+  return out;
+}
+const recDe=id=>st.recs.find(x=>x.id===id)||(String(id).startsWith('emp|')?lignesEmp(+id.split('|')[2].slice(0,4),+id.split('|')[2].slice(5,7)).find(x=>x.id===id):null);
+const catEmp=e=>catDe(e.cat)?e.cat:(catDe('autre')||st.cats.find(c=>c.type==='dep'))?.id;
+const idVers=(e,d)=>'t'+e.id+'-'+d.replace(/-/g,'');
+const opVers=(e,r)=>({...(uid?{par:uid}:{}),type:'dep',montant:r.pay,cat:catEmp(e),date:r.date,note:e.nom,emp:e.id,empd:r.date,source:'emprunt',...(e.compte&&cptDe(e.compte)?{compte:e.compte,cpt:1}:{}),cree:new Date().toISOString()});
+async function sauverEmps(l){
+  pret('emprunts');if(st.mode==='nuage')await col.doc('emprunts').set({items:l});
+  st.emps=l.map(x=>({...x}));
+  if(st.mode==='local')sauverLocal();
+  rendre();
+}
+/* lit une fois des opérations, toutes années confondues */
+function lireOps(filtres){
+  const ok=t=>filtres.every(([f,op,v])=>op==='=='?t[f]===v:op==='>='?t[f]>=v:t[f]<=v);
+  if(st.mode!=='nuage')return Promise.resolve([...st.tx].filter(([,t])=>ok(t)));
+  return new Promise((bon,ko)=>{let u=null,fini=false;const fin=(f,v)=>{if(fini)return;fini=true;clearTimeout(tm);f(v);setTimeout(()=>u&&u(),0)},tm=setTimeout(()=>fin(ko,new Error('lent')),10000);
+    u=filtres.reduce((q,[f,op,v])=>q.where(f,op,v),col).onSnapshot(s=>{if(!s.metadata?.fromCache)fin(bon,s.docs.map(d=>[d.id,d.data()]))},e=>fin(ko,e))});
+}
+/* ce qu'il faut écrire pour que les versements passés de e soient inscrits ; vieux = l'emprunt avant modification */
+async function planEmp(e,vieux){
+  const a=auj(),rows=versements(e).filter(r=>r.date>=e.inscr&&r.date<=a),miens=vieux?await lireOps([['emp','==',e.id]]):[];
+  const txs=new Map(miens);if(rows.length)for(const [id,t] of await lireOps([['date','>=',dPlus(e.inscr,-5)],['date','<=',dPlus(a,5)]]))txs.set(id,t);
+  // les versements ajoutés par Horizon et jamais retouchés suivent la modification ; les autres restent tels quels
+  const avant=new Map((vieux?versements(vieux):[]).map(r=>[r.date,r.pay])),intact=t=>t.source==='emprunt'&&t.date===t.empd&&t.montant===avant.get(t.empd);
+  const voulu=new Map(rows.map(r=>[r.date,r])),suppr=[],maj=[],vus=new Set();
+  for(const [id,t] of miens){if(!intact(t))continue;const r=voulu.get(t.empd);if(!r||vus.has(t.empd)){suppr.push([id,t]);txs.delete(id);continue}vus.add(t.empd);
+    const n={...t,montant:r.pay};if(t.cat===catEmp(vieux))n.cat=catEmp(e);if(t.note===vieux.nom)n.note=e.nom;
+    if((t.compte||'')===(vieux.compte||'')){delete n.compte;delete n.cpt;if(e.compte&&cptDe(e.compte)){n.compte=e.compte;n.cpt=1}}
+    if(JSON.stringify(n)!==JSON.stringify(t))maj.push([id,n,t])}
+  const faits=dejaInscrits(e,rows,txs),ajout=rows.filter(r=>!faits.has(r.date)&&!(e.ignores||[]).includes(r.date)).map(r=>[idVers(e,r.date),opVers(e,r)]);
+  return {ajout,maj,suppr,deja:rows.filter(r=>faits.has(r.date)&&txs.get(faits.get(r.date))?.emp!==e.id).length};
+}
+async function parLots(l,f){for(let i=0;i<l.length;i+=8)await Promise.all(l.slice(i,i+8).map(f))}
+async function appliquerPlan(p){await parLots(p.ajout,([id,t])=>ecrireTx(id,t));await parLots(p.maj,([id,t])=>ecrireTx(id,t));await parLots(p.suppr,([id])=>supprTx(id))}
+async function defairePlan(p){await parLots(p.ajout,([id])=>supprTx(id));await parLots(p.maj,([id,,t])=>ecrireTx(id,t));await parLots(p.suppr,([id,t])=>ecrireTx(id,t))}
+
+const plur=(n,s)=>`${n} ${s}${n>1?'s':''}`;
+const jourAn=d=>`${+d.slice(8,10)} ${MOIS[+d.slice(5,7)-1]} ${d.slice(0,4)}`;
+function infoEmp(e){
+  const l=versements(e),a=auj(),an=a.slice(0,4),som=(x,k)=>x.reduce((s,r)=>s+r[k],0),faits=l.filter(r=>r.date<=a),cette=faits.filter(r=>r.date.startsWith(an)),s=resoudre(e);
+  return {l,s,faits,fini:!!l.length&&faits.length===l.length,sol:faits.length?faits.at(-1).sol:s.m||0,paye:som(faits,'pay'),total:som(l,'pay'),intTot:som(l,'int'),an:som(cette,'pay'),intAn:som(cette,'int'),nAn:cette.length,parMois:Math.round((s.p||0)*FREMP[e.freq][1]/12),prochain:l.find(r=>r.date>a),dernier:l.at(-1)};
+}
+const tauxTxt=t=>(Math.round(t*100)/100).toString().replace('.',',')+' %';
+function carteEmp(e){
+  const x=infoEmp(e),pct=x.s.m?Math.min(100,Math.round((x.s.m-x.sol)/x.s.m*100)):0,an=auj().slice(0,4);
+  const parAn=new Map();for(const r of x.l){const k=r.date.slice(0,4),v=parAn.get(k)||{pay:0,int:0,sol:0,n:0};v.pay+=r.pay;v.int+=r.int;v.sol=r.sol;v.n++;parAn.set(k,v)}
+  const li=(a,b)=>`<div class="mini2"><span>${a}</span><b>${b}</b></div>`;
+  return `<div class="carte empc"><h2>${esc(e.nom)} <span class="badge${x.fini?' ok':''}">${x.fini?'Terminé':'En cours'}</span></h2><div class="cap">${esc(TYPEMP[e.type]?.[0]||'Emprunt')}</div>
+    <div class="gros">${x.fini?'Payé au complet':$$(x.sol)}</div><div class="cap">${x.fini?`Dernier versement le ${jourAn(x.dernier.date)}.`:`à rembourser sur ${$$(x.s.m)}. Prochain versement : ${$$(x.prochain?.pay||0)} le ${jourAn(x.prochain?.date||x.dernier.date)}.`}</div>
+    <div class="jauge" role="img" aria-label="${pct} % remboursé"><i style="width:${pct}%"></i></div>
+    ${li('Montant emprunté',$$(x.s.m))}${li("Taux d'intérêt",x.s.sansTaux?'Non indiqué':tauxTxt(e.taux!=null?+e.taux:x.s.taux))}${li('Versement',`${$$(x.s.p)} ${FREMP[e.freq][0]}`)}${li('Versements faits',`${x.faits.length} sur ${x.l.length}`)}${li(`Payé en ${an}`,$$(x.an))}${x.intTot?li('Intérêts sur toute la durée',$$(x.intTot)):''}${x.fini?'':li('Dernier versement',jourAn(x.dernier.date))}
+    <details><summary class="lien">Détail par année</summary><div class="empt"><table><thead><tr><th>Année</th><th>Payé</th><th>Intérêts</th><th>Solde</th></tr></thead><tbody>${[...parAn].map(([k,v])=>`<tr><td>${k}</td><td>${$$(v.pay)}</td><td>${$$(v.int)}</td><td>${$$(v.sol)}</td></tr>`).join('')}</tbody></table></div></details>
+    <div class="acts"><button type="button" class="mini" data-emod="${esc(e.id)}">Modifier</button><button type="button" class="mini" data-edel="${esc(e.id)}">Supprimer</button></div>
+    ${empSup===e.id?`<div class="boite" style="margin:12px 0 0"><p><b>Supprimer « ${esc(e.nom)} » ?</b> Tu peux garder ses versements dans tes dépenses, pour que tes chiffres ne changent pas.</p><div class="acts"><button type="button" class="btn2" data-esup="garder">Garder les versements</button><button type="button" class="btn2" data-esup="tout">Retirer aussi les versements ajoutés</button><button type="button" class="lien" data-esup="non">Annuler</button></div></div>`:''}</div>`;
+}
+let empSup=null,empEd=null,empCle=0;
+function rendreEmprunts(){
+  const l=st.emps.map(e=>({e,x:infoEmp(e)})),act=l.filter(o=>!o.x.fini),fin=l.filter(o=>o.x.fini),som=k=>l.reduce((s,o)=>s+o.x[k],0),an=auj().slice(0,4);
+  $('emSol').textContent=$$(act.reduce((s,o)=>s+o.x.sol,0));$('emMois').textContent=$$(act.reduce((s,o)=>s+o.x.parMois,0));$('emAnL').textContent='Payé en '+an;$('emIntL').textContent='Intérêts en '+an;$('emAn').textContent=$$(som('an'));$('emInt').textContent=$$(som('intAn'));
+  $('emCap').textContent=!l.length?'Ajoute un prêt auto, un prêt personnel ou un achat financé, même déjà fini de payer.':act.length?`${plur(act.length,'emprunt')} en cours.`:'Tous tes emprunts sont payés. Bravo !';
+  $('emListe').innerHTML=(act.length?`<h2>En cours</h2><div class="cartes empl">${act.map(o=>carteEmp(o.e)).join('')}</div>`:'')+(fin.length?`<h2 style="margin-top:24px">Terminés</h2><div class="cartes empl">${fin.map(o=>carteEmp(o.e)).join('')}</div>`:'');
+}
+function rendreCEmp(){
+  const an=auj().slice(0,4),l=st.emps.map(e=>({e,x:infoEmp(e)})).filter(o=>!o.x.fini||o.x.an);if(!l.length){$('cEmp').innerHTML='';return}
+  const act=l.filter(o=>!o.x.fini),t=l.reduce((s,o)=>s+o.x.an,0);
+  $('cEmp').innerHTML=`<h2>Emprunts</h2><div class="gros">${$$(act.reduce((s,o)=>s+o.x.sol,0))} <span class="lab">à rembourser</span></div><div class="cap">${$$(t)} payés en ${an}</div>${l.slice(0,4).map(o=>`<div class="mini2"><span>${esc(o.e.nom)}</span><b>${o.x.fini?'Terminé':$$(o.x.sol)}</b></div>`).join('')}<a class="voir" href="#emprunts">Voir mes emprunts →</a>`;
+}
+/* formulaire */
+function ouvrirEmp(e){
+  empEd=e||null;$('emForm').hidden=false;$('emNouv').hidden=true;$('emFT').textContent=e?'Modifier l\'emprunt':'Nouvel emprunt';
+  const v=(i,x)=>{$(i).value=x??''},arg=c=>c?String(c/100).replace('.',','):'';
+  v('efNom',e?.nom);v('efType',e?.type||'auto');v('efM',arg(e?.montant));v('efP',arg(e?.paiement));v('efN',e?.nb||'');v('efT',e?.taux!=null?String(e.taux).replace('.',','):'');v('efF',e?.freq||'mois');
+  v('efQuel','debut');v('efD',e?.debut);
+  $('efCat').innerHTML=st.cats.filter(c=>c.type==='dep').map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');$('efCat').dataset.choisi=e?'1':'';v('efCat',e?catEmp(e):catEmp({cat:TYPEMP.auto[1]}));
+  $('efCptL').hidden=!st.cpts.length;$('efCpt').innerHTML=optCpts('efCpt',e?.compte||'','Aucun compte');$('efCpt').value=e?.compte&&cptDe(e.compte)?e.compte:'';
+  $('efTot').checked=!!e?.fin;v('efFD',e?.fin?.date);v('efFM',arg(e?.fin?.montant));
+  const an=auj().slice(0,4);$('efInscr').innerHTML=`<option value="${an}-01-01">Oui, ceux de ${an}</option><option value="debut">Oui, depuis le premier versement</option><option value="non">Non, je m'en occupe</option>`;
+  if(e&&!['debut','non',an+'-01-01'].includes(e.quoi))$('efInscr').insertAdjacentHTML('afterbegin',`<option value="garder">Oui, à partir du ${jourAn(e.inscr)}</option>`);
+  $('efInscr').value=e?($('efInscr').querySelector(`[value="${e.quoi}"]`)?e.quoi:'garder'):an+'-01-01';
+  $('efOk').textContent=e?'Enregistrer':'Ajouter l\'emprunt';majEmpForm();$('emForm').scrollIntoView({block:'start'});if(!tactile)$('efNom').focus();
+}
+function fermerEmp(){$('emForm').hidden=true;$('emNouv').hidden=false;empEd=null;empCle++}
+function lireEmpForm(){
+  const err=(t,i)=>({err:t,champ:i}),arg=(i,l)=>{const s=$(i).value.trim();if(!s)return null;const c=cents(s);if(!(c>0))throw err(`Vérifie le champ « ${l} », par exemple 412,50.`,i);return c};
+  try{
+    const montant=arg('efM','Montant emprunté'),paiement=arg('efP','Versement'),ns=$('efN').value.trim(),ts=$('efT').value.replace(/[\s%]/g,'').replace(',','.');
+    if(ns&&!/^[1-9]\d{0,3}$/.test(ns))return err('Le nombre de versements doit être un nombre entier, par exemple 48.','efN');
+    if(ts&&!(/^\d*\.?\d+$/.test(ts)&&+ts<=100))return err('Vérifie le taux d\'intérêt, par exemple 6,99.','efT');
+    const type=$('efType').value,freq=$('efF').value,e={id:empEd?.id||'emp'+Date.now().toString(36),nom:$('efNom').value.trim().slice(0,40)||TYPEMP[type][0],type,montant,paiement,nb:ns?+ns:null,taux:ts?+ts:null,freq,cat:$('efCat').value,compte:$('efCpt').value||'',ignores:empEd?.ignores||[],fin:null};
+    if(/\d(?:[ -]?\d){6,}/.test(e.nom))return err('N\'écris pas de numéro de prêt ou de compte : un nom suffit.','efNom');
+    const s=resoudre(e);if(s.err)return {...s,champ:!montant?'efM':'efP'};
+    const d=$('efD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||d<'1950')return {e,s,err:'Choisis la date du versement.',champ:'efD'};
+    const der=$('efQuel').value==='fin';e.jour=!der&&empEd&&empEd.debut===d?empEd.jour:+d.slice(8,10);e.debut=der?dateVers(d,freq,1-s.n,e.jour):d;
+    if($('efTot').checked){const fd=$('efFD').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(fd)||fd<e.debut)return {e,s,err:'Choisis la date où tu as tout remboursé, après le premier versement.',champ:'efFD'};
+      if(fd>auj())return {e,s,err:'La date de remboursement complet doit être passée.',champ:'efFD'};e.fin={date:fd,montant:arg('efFM','Dernier paiement')}}
+    const q=$('efInscr').value;e.quoi=q==='garder'?empEd.quoi:q;e.inscr=q==='garder'?empEd.inscr:q==='debut'?e.debut:q==='non'?(empEd?.quoi==='non'?empEd.inscr:dPlus(auj(),1)):q;
+    return {e,s};
+  }catch(x){if(x.err)return x;throw x}
+}
+let empTm=null;
+function majEmpForm(){
+  $('efFin').hidden=!$('efTot').checked;const o=lireEmpForm(),b=$('efRes'),moi=++empCle;clearTimeout(empTm);$('efErr').textContent='';
+  if(!o.s||o.s.err){b.innerHTML=`<p>${esc(o.err)}</p>`;return}
+  const {e,s}=o,f=FREMP[$('efF').value],h=[],t={p:'Versement calculé',n:'Nombre de versements calculé',m:'Montant emprunté calculé',t:'Taux calculé'}[s.calc];
+  if(t)h.push(`<b>${t} : ${{p:$$(s.p)+' '+f[0],n:s.n,m:$$(s.m),t:tauxTxt(s.taux||0)}[s.calc]}.</b>`);
+  if(o.err)h.push(esc(o.err));
+  else{const x=infoEmp(e);h.push(`${plur(x.l.length,'versement')}, ${$$(x.total)} en tout, dont ${$$(x.intTot)} d'intérêts. ${x.fini?'Emprunt terminé le':'Dernier versement le'} ${jourAn(x.dernier.date)}.`)}
+  if(s.sansTaux)h.push('Sans taux d\'intérêt, Horizon compte 0 %.');
+  if(s.ecart)h.push(`<span class="neg">Avec ${tauxTxt(+e.taux)}, le versement serait plutôt de ${$$(s.ecart)}. Horizon garde ton versement de ${$$(s.p)}, mais vérifie le taux.</span>`);
+  b.innerHTML=`<p>${h.join(' ')}</p><p id="efPlan"></p>`;if(o.err)return;
+  empTm=setTimeout(async()=>{let p;try{p=await planEmp(e,empEd)}catch(x){return}if(moi!==empCle)return;
+    const tot=p.ajout.reduce((s,[,t])=>s+t.montant,0),z=[];
+    if(p.ajout.length)z.push(`<b>${plur(p.ajout.length,'versement')} passé${p.ajout.length>1?'s':''} (${$$(tot)}) ${p.ajout.length>1?'seront ajoutés':'sera ajouté'} à tes dépenses.</b>`);
+    if(p.maj.length)z.push(`${plur(p.maj.length,'versement')} ${p.maj.length>1?'seront corrigés':'sera corrigé'}.`);
+    if(p.suppr.length)z.push(`${plur(p.suppr.length,'versement')} ${p.suppr.length>1?'seront retirés':'sera retiré'}.`);
+    if(p.deja)z.push(`${p.deja>1?p.deja+' sont déjà inscrits':'1 est déjà inscrit'} dans tes dépenses et ne ${p.deja>1?'seront':'sera'} pas compté${p.deja>1?'s':''} deux fois.`);
+    $('efPlan').innerHTML=z.join(' ')||'Aucun versement passé à ajouter.'},200);
+}
+$('efType').innerHTML=Object.entries(TYPEMP).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$('emNouv').onclick=()=>ouvrirEmp();$('efAnn').onclick=fermerEmp;
+$('emForm').addEventListener('input',e=>{if(e.target.id==='efCat')e.target.dataset.choisi='1';if(e.target.id==='efType'&&!$('efCat').dataset.choisi)$('efCat').value=catEmp({cat:TYPEMP[e.target.value][1]});majEmpForm()});
+$('emForm').addEventListener('submit',async ev=>{
+  ev.preventDefault();const o=lireEmpForm();if(o.err){$('efErr').textContent=o.err;$(o.champ)?.focus();return}
+  const b=$('efOk'),vieux=empEd,avant=st.emps;b.disabled=true;let sauve=false;
+  try{
+    pret('emprunts');const p=await planEmp(o.e,vieux);
+    await sauverEmps(vieux?avant.map(x=>x.id===vieux.id?o.e:x):[...avant,o.e]);sauve=true;fermerEmp();
+    await appliquerPlan(p);rendre();
+    toast(`« ${o.e.nom} » ${vieux?'modifié':'ajouté'}${p.ajout.length?` avec ${plur(p.ajout.length,'versement')}`:''}.`,async()=>{await defairePlan(p);await sauverEmps(vieux?st.emps.map(x=>x.id===vieux.id?vieux:x):st.emps.filter(x=>x.id!==o.e.id))});
+  }catch(err){if(err?.message!=='pas pret')toast(sauve?'L\'emprunt est enregistré, mais pas tous ses versements. Ouvre « Modifier » et enregistre de nouveau.':'Échec de l\'enregistrement. Réessaie.')}
+  b.disabled=false;
+});
+$('emListe').addEventListener('click',async ev=>{
+  const m=ev.target.closest('[data-emod]'),d=ev.target.closest('[data-edel]'),s=ev.target.closest('[data-esup]');
+  if(m){const e=empDe(m.dataset.emod);if(e)ouvrirEmp(e);return}
+  if(d){empSup=d.dataset.edel;rendreEmprunts();$('emListe').querySelector('[data-esup]')?.focus();return}
+  if(!s)return;const e=empDe(empSup),act=s.dataset.esup;if(act==='non'||!e){empSup=null;rendreEmprunts();return}
+  s.disabled=true;
+  try{
+    const ops=act==='tout'?(await lireOps([['emp','==',e.id]])).filter(([,t])=>t.source==='emprunt'):[];
+    empSup=null;if(empEd?.id===e.id)fermerEmp();
+    await sauverEmps(st.emps.filter(x=>x.id!==e.id));await parLots(ops,([id])=>supprTx(id));rendre();
+    toast(`« ${e.nom} » supprimé${ops.length?` avec ${plur(ops.length,'versement')}`:''}.`,async()=>{await sauverEmps([...st.emps,e]);await parLots(ops,([id,t])=>ecrireTx(id,t));rendre()});
+  }catch(err){rendreEmprunts();if(err?.message!=='pas pret')toast('Échec de la suppression. Réessaie.')}
+});
+
 /* ---------- navigation ---------- */
 function allerMois(a,m){if(a===st.an&&m===st.mo)return;st.an=a;st.mo=m;abonnerAn()}
 function allerMoisActuel(){const a=auj();allerMois(+a.slice(0,4),+a.slice(5,7))}
@@ -2855,7 +3142,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 $('accPrec').onclick=()=>decal(-1);$('accSuiv').onclick=()=>decal(1);$('accActuel').onclick=()=>{allerMoisActuel();rendre()};
 $('mPrec').onclick=()=>decal(-1);$('mSuiv').onclick=()=>decal(1);
 $('aPrec').onclick=()=>{st.an--;abonnerAn();rendre()};$('aSuiv').onclick=()=>{st.an++;abonnerAn();rendre()};
-function route(){const h=decodeURIComponent(location.hash.slice(1));const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','comptes','categories','nouveautes'].includes(h)?h:'accueil';if(st.vue==='accueil')allerMoisActuel();rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','categories','nouveautes'].includes(h)?h:'accueil';if(st.vue==='accueil')allerMoisActuel();rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- export ---------- */
@@ -2935,6 +3222,7 @@ function construireImp(){
   const {rows,head,map}=imp,inv=$('impInv').checked;
   moisDabord=rows.some(r=>{const m=String(r[map.d]||'').match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.]\d{4}/);return m&&+m[2]>12&&+m[1]<=12});
   const exist=new Set([...st.tx.values(),...(imp.autres||[])].map(t=>t.date+'|'+t.montant+'|'+t.type));
+  const vers=[...new Set([...st.tx.values(),...(imp.autres||[])])].filter(t=>t.emp),dejaVers=(date,m)=>{const i=vers.findIndex(t=>Math.abs(t.montant-m)<=2&&Math.abs(jours(t.date,date))<=4);if(i<0)return false;vers.splice(i,1);return true};
   imp.items=rows.map(r=>{
     const date=lireDate(r[map.d]);let m=null;
     if(map.m>=0)m=lireMontant(r[map.m]);
@@ -2942,7 +3230,7 @@ function construireImp(){
     if(m!=null&&inv)m=-m;
     const desc=nettoieDesc([map.l>=0?r[map.l]:'',map.l2>=0?r[map.l2]:''].filter(Boolean).join(' '));
     if(!date||!m)return null;
-    const type=m<0?'dep':'rev',montant=Math.abs(m),dbl=exist.has(date+'|'+montant+'|'+type),paie=estPaieCarte(desc,type,imp.pdf?imp.pdf.carte:inv);
+    const type=m<0?'dep':'rev',montant=Math.abs(m),dbl=(type==='dep'&&dejaVers(date,montant))||exist.has(date+'|'+montant+'|'+type),paie=estPaieCarte(desc,type,imp.pdf?imp.pdf.carte:inv);
     return {date,desc,type,montant,cat:suggerer(desc,type),sur:estSure(desc,type),dbl,paie,ok:!dbl&&!paie};
   }).filter(Boolean);
   if(imp.forc)imp.items.forEach((x,i)=>{const c=imp.forc[i];if(c&&catDe(c)?.type===x.type){x.cat=c;x.ia=true;x.sur=true}});

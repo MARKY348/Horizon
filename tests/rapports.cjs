@@ -17,7 +17,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   const srv = http.createServer((q, r) => { r.writeHead(200, {'content-type': 'text/html'}); r.end(q.url.startsWith('/version.json') ? fs.readFileSync(path.join(RACINE, 'version.json')) : PAGE); }).listen(0);
   const b = await chromium.launch(), url = `http://localhost:${srv.address().port}/`;
   const ouvrir = async (ops, docs, l = 390) => {
-    const p = await (await b.newContext({viewport: {width: l, height: 844}, timezoneId: 'America/Toronto'})).newPage(); p.setDefaultTimeout(5000);
+    const p = await (await b.newContext({locale: 'fr-CA', viewport: {width: l, height: 844}, timezoneId: 'America/Toronto'})).newPage(); p.setDefaultTimeout(5000);
     p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; });
     await p.clock.install({time: new Date('2026-12-22T12:00:00-05:00')});
     await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); await p.route(/googleapis|gstatic/, r => r.abort());

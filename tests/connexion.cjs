@@ -24,7 +24,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
 (async () => {
   const srv = http.createServer((q, r) => { const f = path.join(RACINE, q.url.split('?')[0].replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream'}); r.end(fs.readFileSync(f)); }).listen(0);
   const url = `http://localhost:${srv.address().port}/`;
-  const b = await chromium.launch(), p = await (await b.newContext({viewport: {width: 390, height: 844}})).newPage();
+  const b = await chromium.launch(), p = await (await b.newContext({locale: 'fr-CA', viewport: {width: 390, height: 844}})).newPage();
   p.setDefaultTimeout(5000);
   p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; });
   await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX}));
@@ -73,7 +73,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   v(!await p.locator('#auLocal').count() && await vis('#auth'), 'compte obligatoire : aucune entrée sans compte');
   await p.evaluate(() => { localStorage['boussole-sans-compte'] = '1'; }); await ouvrir(); await pause();
   v(await vis('#auth'), "l'ancien choix « sans compte » n'ouvre plus Horizon");
-  const q = await (await b.newContext()).newPage(); await q.route(/jsdelivr|googleapis|gstatic/, r => r.abort()); await q.goto(url); await q.waitForTimeout(500);
+  const q = await (await b.newContext({locale: 'fr-CA'})).newPage(); await q.route(/jsdelivr|googleapis|gstatic/, r => r.abort()); await q.goto(url); await q.waitForTimeout(500);
   v(await q.isVisible('#auth') && /Pas de connexion/.test(await q.textContent('#auTitre')), 'service injoignable : avis, Horizon reste fermé');
   await b.close(); srv.close(); console.log(rates ? rates + ' échec(s)' : 'Tout passe'); process.exit(rates ? 1 : 0);
 })().catch(e => { console.error(e.message); process.exit(1); });

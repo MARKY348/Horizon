@@ -33,7 +33,7 @@ const serveur = j => {
   const srv = http.createServer((q, r) => { const f = path.join(RACINE, q.url.split('?')[0].replace(/\/$/, '/index.html')); if (!fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, {'content-type': f.endsWith('.html') ? 'text/html' : 'application/octet-stream'}); r.end(fs.readFileSync(f)); }).listen(0);
   const b = await chromium.launch(), url = `http://localhost:${srv.address().port}/`;
   const ouvrir = async (mail, l = 390) => {
-    const p = await (await b.newContext({viewport: {width: l, height: 844}, deviceScaleFactor: 2, timezoneId: 'America/Toronto'})).newPage(); p.setDefaultTimeout(5000);
+    const p = await (await b.newContext({locale: 'fr-CA', viewport: {width: l, height: 844}, deviceScaleFactor: 2, timezoneId: 'America/Toronto'})).newPage(); p.setDefaultTimeout(5000);
     p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; });
     await p.exposeFunction('serveur', serveur);
     await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); await p.route(/googleapis|gstatic/, r => r.abort());

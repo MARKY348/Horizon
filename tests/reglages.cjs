@@ -24,7 +24,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   const doc = (p, k) => p.evaluate(k => B.documents.get(k)?.donnees, k);
   for (const l of [390, 1280]) {
     console.log('-- largeur ' + l);
-    const p = await (await b.newContext({viewport: {width: l, height: 844}, timezoneId: 'America/Toronto', deviceScaleFactor: process.env.PHOTO ? 2 : 1})).newPage(); p.setDefaultTimeout(5000);
+    const p = await (await b.newContext({locale: 'fr-CA', viewport: {width: l, height: 844}, timezoneId: 'America/Toronto', deviceScaleFactor: process.env.PHOTO ? 2 : 1})).newPage(); p.setDefaultTimeout(5000);
     p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; });
     await p.clock.install({time: new Date('2026-12-22T12:00:00-05:00')});
     await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); if (!process.env.PHOTO) await p.route(/googleapis|gstatic/, r => r.abort());
@@ -65,7 +65,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
     await p.click('[data-act=cats]'); await pause(); v(await p.locator('#catTitre').evaluate(e => { const t = e.getBoundingClientRect().top; return t >= 0 && t < 400; }), 'bouton « Catégories et montants »');
     // Réglages
     await p.evaluate(() => { localStorage['boussole-sp'] = 'recurrentes'; }); await aller('categories'); await p.reload(); await p.waitForTimeout(600);
-    v((await p.locator('#sousNav button:visible').allTextContents()).join() === 'Compte,Apparence,Rappels,Appareils et données' && await p.isVisible('#compteBox'), 'Réglages : seulement le compte et l\'application'); await photo('reglages'); await large('Réglages');
+    v((await p.locator('#sousNav button:visible').allTextContents()).join() === 'Compte,Apparence,Langue,Rappels,Appareils et données' && await p.isVisible('#compteBox'), 'Réglages : seulement le compte et l\'application'); await photo('reglages'); await large('Réglages');
     await p.click('#cmOuv'); await p.fill('#cmMail', 'neuf@x.ca'); await p.fill('#cmMdp', 'mauvais00'); await p.click('#cmGo'); await pause(); v(/actuel est incorrect/.test(await N(p, '#cmErr')) && !await p.evaluate(() => appels.some(a => a[0] === 'courriel')), 'courriel : mauvais mot de passe, rien n\'est demandé'); await photo('courriel');
     await p.fill('#cmMdp', 'motdepasse1'); await p.fill('#cmMail', 'pris@x.ca'); await p.click('#cmGo'); await pause(); v(/autre compte/.test(await N(p, '#cmErr')), 'courriel : adresse déjà utilisée');
     await p.evaluate(() => { window.REFUSC = 1; }); await p.fill('#cmMail', 'neuf@x.ca'); await p.click('#cmGo'); await pause(); v(/pas pu être envoyé.*pas changé/.test(await N(p, '#cmErr')), 'courriel : envoi refusé, expliqué');

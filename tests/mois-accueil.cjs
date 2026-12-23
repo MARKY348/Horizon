@@ -9,7 +9,7 @@ let rates = 0;
 const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) rates++; };
 (async () => {
   const srv = http.createServer((q, r) => { r.writeHead(200, {'content-type': 'text/html'}); r.end(fs.readFileSync(path.join(RACINE, q.url.startsWith('/version.json') ? 'version.json' : 'index.html'))); }).listen(0);
-  const b = await chromium.launch(), p = await (await b.newContext({viewport: {width: 390, height: 844}, timezoneId: 'America/Toronto'})).newPage();
+  const b = await chromium.launch(), p = await (await b.newContext({locale: 'fr-CA', viewport: {width: 390, height: 844}, timezoneId: 'America/Toronto'})).newPage();
   p.setDefaultTimeout(5000);
   p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; });
   await p.clock.install({time: new Date('2026-12-22T12:00:00-05:00')});

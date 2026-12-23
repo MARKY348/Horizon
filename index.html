@@ -558,6 +558,17 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .rrG .row a.mini{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:var(--ink);font-size:14px}
 /* 1.20 modifier plusieurs opérations */
 .filtre select{min-width:0}
+#parCat .row{cursor:pointer;transition:opacity .15s}
+#parCat .row.sel:not(.bud){margin-inline:-10px;padding-inline:10px;border-radius:10px}
+#parCat.choix .row{opacity:.45}
+#parCat .row:hover,#parCat .row:focus-visible,#parCat .row.sel{opacity:1}
+#parCat .row.sel{box-shadow:0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.donut circle{cursor:pointer;transition:opacity .15s}
+.donut circle.pale{opacity:.3}.donut circle.pale:hover{opacity:.7}
+.fcActs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}.fcActs[hidden]{display:none}
+#donut{scroll-margin-top:76px}
+@media(min-width:761px){#fcRetour{display:none}
+#opsCol.colle{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 80px);overflow-y:auto;margin-inline:-6px;padding:0 6px 80px}}
 .lotBtn{margin:2px 0 6px}#opsT{scroll-margin-top:76px}
 #ops h3 label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
 #ops h3 small{font-weight:400;color:var(--mute);margin-left:auto;text-align:right}
@@ -609,7 +620,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.23.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.24.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -732,12 +743,12 @@ body.lot .fab,body.lot .fab2{display:none}
     <div><div id="resume"></div><h2>Où va ton argent</h2><div id="donut" class="donut"></div><div id="budCap" class="cap" style="margin-top:-6px"></div><div id="parCat"></div>
       <div id="mHors" style="margin-top:28px"></div>
       <div id="annBox" style="margin-top:28px"></div></div>
-    <div><h2 id="opsT">Opérations du mois</h2>
+    <div id="opsCol"><h2 id="opsT">Opérations du mois</h2>
       <div class="filtre"><input type="search" id="q" placeholder="Rechercher : note, catégorie, montant" aria-label="Rechercher une opération" autocomplete="off"><select id="fc" aria-label="Filtrer par catégorie"></select>
         <select id="fTri" aria-label="Trier les opérations"><option value="">Plus récentes</option><option value="anc">Plus anciennes</option><option value="haut">Montant : du plus gros</option><option value="bas">Montant : du plus petit</option><option value="march">Par marchand</option><option value="cat">Par catégorie</option></select><select id="fPer" aria-label="Période affichée"></select></div>
       <button type="button" class="mini lotBtn" id="lotBtn" aria-pressed="false">Modifier plusieurs opérations</button>
       <label class="chk" id="lotTousL" hidden><input type="checkbox" id="lotTous"> <span>Tout sélectionner</span></label>
-      <p id="res"></p><div id="ops"></div>
+      <p id="res"></p><div class="fcActs" id="fcActs" hidden><button type="button" class="mini" id="fcTout">Tout afficher</button><button type="button" class="mini" id="fcRetour">Retour au graphique</button></div><div id="ops"></div>
       <div id="lotBar" role="group" aria-label="Modifier les opérations sélectionnées" hidden>
         <div id="lotFait" role="status" hidden><span></span><button type="button" class="lien" id="lotDefaire">Annuler</button></div>
         <div class="hd"><span id="lotNb" aria-live="polite"></span><button type="button" class="lien" id="lotFin">Terminer</button></div>
@@ -1150,6 +1161,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.24.0 · 23 décembre 2026</h3>
+    <ul><li>Page Mois : touche une catégorie, dans la liste ou dans le graphique. Elle est mise en évidence et seules ses opérations du mois s'affichent à côté.</li><li>Touche-la de nouveau, ou « Tout afficher », pour revenir à la liste complète. Le filtre reste actif quand tu changes de mois.</li></ul>
     <h3>Version 1.23.0 · 23 décembre 2026</h3>
     <ul><li>Horizon existe maintenant en anglais. Choisis ta langue dans Réglages, Langue, ou au bas de l'écran de connexion.</li><li>Les dates, les montants, les rapports PDF et l'export CSV suivent la langue choisie. Tes notes et les noms que tu as écrits ne changent pas.</li></ul>
     <h3>Version 1.22.0 · 23 décembre 2026</h3>
@@ -1666,6 +1679,11 @@ body.lot .fab,body.lot .fab2{display:none}
 "Restaurer une sauvegarde":"Restore a backup",
 "Restaurer":"Restore",
 "Ce que chaque version de Horizon apporte, la plus récente en premier.":"What each version of Horizon brings, newest first.",
+"Version 1.24.0 · 23 décembre 2026":"Version 1.24.0 · December 23, 2026",
+"Page Mois : touche une catégorie, dans la liste ou dans le graphique. Elle est mise en évidence et seules ses opérations du mois s'affichent à côté.":"Month page: tap a category, in the list or in the chart. It is highlighted and only its transactions for the month show beside it.",
+"Touche-la de nouveau, ou « Tout afficher », pour revenir à la liste complète. Le filtre reste actif quand tu changes de mois.":"Tap it again, or “Show all”, to go back to the full list. The filter stays on when you change months.",
+"Tout afficher":"Show all",
+"Retour au graphique":"Back to the chart",
 "Version 1.23.0 · 23 décembre 2026":"Version 1.23.0 · December 23, 2026",
 "Horizon existe maintenant en anglais. Choisis ta langue dans Réglages, Langue, ou au bas de l'écran de connexion.":"Horizon is now available in English. Choose your language in Settings, Language, or at the bottom of the sign-in screen.",
 "Les dates, les montants, les rapports PDF et l'export CSV suivent la langue choisie. Tes notes et les noms que tu as écrits ne changent pas.":"Dates, amounts, PDF reports and the CSV export follow the chosen language. Your notes and the names you wrote do not change.",
@@ -2819,7 +2837,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.23.0';
+const VERSION='1.24.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -3469,6 +3487,8 @@ function rendreMois(){
     if(x.p)return ligneBud(x,cmp.length&&(pm||moy)?tr`<small class="cmp">Comparé : ${cmp.join(' · ')}</small>`:'');
     return `<div class="row" style="--c:${couleurCat(x.id)}"><span class="nm">${ic(x.id,1)}${esc(x.nom)}</span><span class="amt">${$$(x.v)}</span><div class="bar"><i class="${over?'o':''}" style="width:${w}%"></i></div>${note}</div>`}).join('')
     :tr('<p class="vide">Tes dépenses par catégorie apparaîtront ici.</p>');
+  const choix=choixCat(lignes);$('parCat').classList.toggle('choix',!!choix);
+  lignes.forEach((x,i)=>{const el=$('parCat').children[i],on=x.id===choix;el.dataset.cat=x.id;el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-pressed',on);el.classList.toggle('sel',on)});
   const bud=catsBudgetees(),bp=bud.reduce((a,c)=>a+c.plafond,0),bv=bud.reduce((a,c)=>a+(parC.get(c.id)||0),0);
   {const e=etatBud(bv,bp),nko=bud.filter(c=>(parC.get(c.id)||0)>c.plafond).length,nmi=bud.filter(c=>{const v=parC.get(c.id)||0;return v<=c.plafond&&v>=c.plafond*.8}).length;
   $('budCap').innerHTML=bp?tr`<div class="budtot ${e.c}"><div class="hd"><span>Budget du mois</span><span class="pct">${e.pc} %</span></div><div class="bar" role="img" aria-label="Budget total : ${e.pc} % utilisé"><i style="width:${Math.min(100,e.pc)}%"></i></div><p class="cap"><b>${$$(bv)}</b> dépensé sur ${$$(bp)} prévus · ${bv>bp?tr('dépassé de <b>')+$$(bv-bp)+'</b>':tr('reste <b>')+$$(bp-bv)+'</b>'}${nko?tr` · <b style="color:var(--redink)">${nko} catégorie${nko>1?'s':''} dépassée${nko>1?'s':''}</b>`:''}${nmi?tr` · ${nmi} proche${nmi>1?'s':''} de la limite`:''}</p>${LEGBUD}</div>`:tr('Astuce : fixe un budget mensuel par catégorie dans la page <a href="#montants">Budgets</a>.');}
@@ -3482,7 +3502,8 @@ function rendreMois(){
   fc.value=catDe(st.fc)?st.fc:'';
   const qq=norm(st.q.trim()),filtre=qq||fc.value,per=st.fper||(filtre?'an':'mois'),surAn=per==='an',quand=surAn?st.an:MOIS[st.mo-1]+' '+st.an;
   $('fPer').innerHTML=tr`<option value="mois">${esc(MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)+' '+st.an)}</option><option value="an">Année ${st.an}</option>`;$('fPer').value=per;$('fTri').value=st.tri;
-  $('opsT').textContent=surAn?tr('Opérations de ')+st.an:tr('Opérations du mois');
+  $('opsT').textContent=surAn?tr('Opérations de ')+st.an:fc.value?nomCat(fc.value)+' · '+MOIS[st.mo-1]:tr('Opérations du mois');
+  $('fcActs').hidden=!fc.value;$('opsCol').classList.toggle('colle',!!fc.value&&!surAn);
   if(filtre||surAn){
     l=txPeriode(st.an,surAn?null:st.mo).filter(x=>(!fc.value||x.cat===fc.value)&&(!qq||norm([x.note,nomCat(x.cat),TYPES[x.type],(x.montant/100).toFixed(2).replace('.',VIR),(x.montant/100).toFixed(2),...(x.tags||[]).map(g=>'#'+g)].join(' ')).includes(qq)));
     const tt=totaux(l);
@@ -3503,6 +3524,19 @@ function rendreMois(){
   $('ops').innerHTML=html||(filtre?tr('<p class="vide">Aucune opération ne correspond.</p>'):'')||tr('<p class="vide">Rien encore. Chaque opération que tu ajoutes s\'affiche ici, et tu peux la toucher pour la corriger.</p>');
   majLot();
 }
+/* ---------- toucher une catégorie (liste ou graphique) : elle ressort et ses opérations du mois s'affichent seules (1.24) ---------- */
+const choixCat=l=>l.some(x=>x.id===st.fc)?st.fc:'';
+function choisirCat(id){
+  const on=id&&!(st.fc===id&&st.fper==='mois');
+  st.fc=on?id:'';st.fper=on?'mois':'';st.q='';$('q').value='';rendreMois();$('opsCol').scrollTop=0;
+  if(on&&matchMedia('(max-width:760px)').matches)$('opsT').scrollIntoView({block:'start'});
+}
+$('donut').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a)choisirCat(a.dataset.cat)});
+$('parCat').addEventListener('click',e=>{const a=e.target.closest('[data-cat]');if(a)choisirCat(a.dataset.cat)});
+$('parCat').addEventListener('keydown',e=>{const a=e.target.closest('[data-cat]');if(!a||(e.key!=='Enter'&&e.key!==' '))return;e.preventDefault();const id=a.dataset.cat;choisirCat(id);
+  [...$('parCat').children].find(x=>x.dataset.cat===id)?.focus({preventScroll:true})});
+$('fcTout').onclick=()=>choisirCat('');
+$('fcRetour').onclick=()=>$('donut').scrollIntoView({block:'start'});
 /* ---------- trier et modifier plusieurs opérations (1.20) ---------- */
 const jourCourt=d=>new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)).toLocaleDateString(LOC,{day:'numeric',month:'short'});
 function grouperOps(l,tri){
@@ -3645,9 +3679,9 @@ const graph={};
 const NS=n=>{const v=Math.abs(n)/100;const k=v>=1000,x=k?(Math.round(v/100)/10).toString():Math.round(v);return (n<0?'−':'')+(EN?'$'+x+(k?'k':''):String(x).replace('.',',')+(k?tr(' k$'):' $'))};
 function dessinerDonut(){
   const g=graph.donut,el=$('donut');if(!g||!g.tot||!g.l.length){el.innerHTML='';return}
-  const R0=70,C=2*Math.PI*R0;let off=0;
-  const arcs=g.l.map(x=>{const f=x.v/g.tot,len=Math.max(0,f*C-2);const a=tr`<circle cx="90" cy="90" r="${R0}" fill="none" stroke-width="22" style="stroke:${couleurCat(x.id)}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(x.nom)} : ${$$(x.v)} (${Math.round(f*100)} %)</title></circle>`;off+=f*C;return a}).join('');
-  el.innerHTML=tr`<svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Répartition des dépenses du mois">${arcs}<text x="90" y="86" text-anchor="middle" style="font:700 22px 'Inter Tight',Inter,sans-serif;fill:var(--ink)">${esc($$(g.tot))}</text><text x="90" y="108" text-anchor="middle" style="font:13px Inter,sans-serif;fill:var(--mute)">dépensés</text></svg>`;
+  const R0=70,C=2*Math.PI*R0,sel=g.l.find(x=>x.id===choixCat(g.l));let off=0;
+  const arcs=g.l.map(x=>{const f=x.v/g.tot,len=Math.max(0,f*C-2);const a=tr`<circle data-cat="${esc(x.id)}" class="${!sel?'':x===sel?'sel':'pale'}" cx="90" cy="90" r="${R0}" fill="none" stroke-width="${x===sel?30:22}" style="stroke:${couleurCat(x.id)}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(x.nom)} : ${$$(x.v)} (${Math.round(f*100)} %)</title></circle>`;off+=f*C;return a}).join('');
+  el.innerHTML=tr`<svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Répartition des dépenses du mois">${arcs}<text x="90" y="86" text-anchor="middle" style="font:700 22px 'Inter Tight',Inter,sans-serif;fill:var(--ink)">${esc($$(sel?sel.v:g.tot))}</text><text x="90" y="108" text-anchor="middle" style="font:13px Inter,sans-serif;fill:var(--mute)">${sel?esc(sel.nom.length>15?sel.nom.slice(0,14)+'…':sel.nom):tr('dépensés')}</text></svg>`;
 }
 const cadreMois=(el,H)=>{const W=Math.max(280,el.clientWidth||600),l=46,r=8,tp=10,b=26;return {W,H,l,r,tp,ih:H-tp-b,gw:(W-l-r)/12}};
 function pasEchelle(mx){const p=Math.pow(10,Math.floor(Math.log10(mx/3)));return [1,2,2.5,5,10].map(k=>k*p).find(v=>mx/v<=4)||p*10}

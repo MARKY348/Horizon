@@ -523,6 +523,10 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .budtot .cap{margin:0}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:6px}
 .leg span{display:inline-flex;align-items:center;gap:5px}.leg span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--st)}
+.cat .cb{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px;margin-top:-4px;font-size:14px;color:var(--mute);cursor:pointer;justify-self:start}
+.cat .cb input{width:20px;height:20px;accent-color:var(--red);margin:0}
+.cat input:disabled{opacity:.7}
+.cbAide{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 14px;margin-top:10px;font-size:14px}.cbAide p{margin:0 0 10px}
 .cat .use{grid-column:1/-1;font-size:13px;margin-top:-2px}
 #auth,#choix{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;padding:20px 16px;overflow:auto}
 #auth[hidden],#choix[hidden]{display:none}
@@ -552,7 +556,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.18.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.19.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -637,6 +641,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <div class="carte" id="cObj"></div>
       <div class="carte" id="cVn"></div>
       <div class="carte" id="cEmp"></div>
+      <div class="carte" id="cHors"></div>
       <div class="carte" id="cAn"></div>
       <div class="carte" id="cAbo"></div>
     </div>
@@ -668,6 +673,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   </div></div>
   <div class="wrap cols">
     <div><div id="resume"></div><h2>Où va ton argent</h2><div id="donut" class="donut"></div><div id="budCap" class="cap" style="margin-top:-6px"></div><div id="parCat"></div>
+      <div id="mHors" style="margin-top:28px"></div>
       <div id="annBox" style="margin-top:28px"></div></div>
     <div><h2>Opérations du mois</h2>
       <div class="filtre"><input type="search" id="q" placeholder="Rechercher : note, catégorie, montant" aria-label="Rechercher une opération" autocomplete="off"><select id="fc" aria-label="Filtrer par catégorie"></select></div>
@@ -726,6 +732,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     <div><h2 id="aCmpT">Comparaison avec l'an dernier</h2><div id="aCmp"></div></div>
     <div><h2>Étiquettes et projets</h2><div id="aTags"></div></div>
   </div>
+  <div class="wrap" id="aHorsB" style="padding-top:0;padding-bottom:28px" hidden><h2>Hors budget</h2><div id="aHors" style="max-width:640px"></div></div>
 </section>
 
 <section id="v-abonnements" hidden>
@@ -946,7 +953,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <button type="button" data-sp="donnees">Appareils et données</button>
     </div>
     <div class="grp" data-sp="cats">
-    <p class="cap" style="margin-top:0">Renomme, ajoute ou retire des catégories. Le budget mensuel (facultatif) de chaque catégorie te montre ce qui reste à dépenser et t'avertit à 80 %. Les changements s'enregistrent quand tu touches « Enregistrer ».</p>
+    <p class="cap" style="margin-top:0">Renomme, ajoute ou retire des catégories. Le budget mensuel (facultatif) de chaque catégorie te montre ce qui reste à dépenser et t'avertit à 80 %. Décoche « Compter dans le budget » pour une catégorie qui ne vient pas de ta poche, comme un voyage payé par ton employeur : ses opérations restent dans tes comptes, mais pas dans ton disponible. Les changements s'enregistrent quand tu touches « Enregistrer ».</p>
     <div id="catEdit"></div>
     <div class="acts"><button class="btn" id="catSave">Enregistrer les catégories</button><button class="btn2" id="catReset">Annuler les changements</button></div>
     </div>
@@ -1029,6 +1036,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.19.0 · 23 décembre 2026</h3>
+    <ul><li>Dans Réglages, Catégories et budget, décoche « Compter dans le budget » pour une catégorie de dépense ou de revenu, comme un voyage payé par ton employeur.</li><li>Ses opérations restent visibles et changent toujours le solde de tes comptes, mais elles ne comptent plus dans ton disponible, tes budgets et tes bilans.</li><li>Un bloc « Hors budget » montre ce que tu as reçu, ce que tu as dépensé et l'écart, par mois et pour l'année (Accueil, Mois, Année et rapports).</li></ul>
     <h3>Version 1.18.0 · 23 décembre 2026</h3>
     <ul><li>Nouvelle page Budgets dans le menu : crée, renomme ou supprime tes budgets, y compris le personnel. Le partage s'y trouve maintenant, au lieu des Réglages.</li><li>À la création d'un compte, tu choisis par quoi commencer : un budget personnel, un budget à partager, les deux, ou un code reçu.</li><li>Dans un budget que tu as créé, tu vois qui y a accès : nom, courriel et date. Les autres membres ne voient pas cette liste.</li><li>Seul le créateur peut supprimer un budget partagé. Un budget supprimé garde ses données et peut être restauré au bas de la page.</li></ul>
     <h3>Version 1.17.0 · 22 décembre 2026</h3>
@@ -1201,7 +1210,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.18.0';
+const VERSION='1.19.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -1746,6 +1755,20 @@ async function sauverCats(c){
 const catDe=id=>st.cats.find(c=>c.id===id);
 const nomCat=id=>id==='virement'?'Virement':catDe(id)?.nom||'Sans catégorie';
 function txPeriode(an,mo){const p=mo?an+'-'+pad(mo)+'-':an+'-';return [...st.tx].filter(([,t])=>typeof t.date==='string'&&t.date.startsWith(p)).map(([id,t])=>({id,...t}))}
+/* catégories hors budget : visibles et comptées dans les comptes, mais pas dans les totaux du budget */
+const horsBudget=t=>(t.type==='dep'||t.type==='rev')&&!!catDe(t.cat)?.hors;
+const dansBudget=l=>l.filter(t=>!horsBudget(t));
+const catsHors=()=>st.cats.filter(c=>c.hors&&c.type!=='epa');
+const catsBudgetees=()=>st.cats.filter(c=>c.type==='dep'&&c.plafond>0&&!c.hors);
+function bilanHors(l){const r={rev:0,dep:0,parC:new Map()};for(const t of l)if(horsBudget(t)){const m=Math.round(+t.montant||0);r[t.type]+=m;r.parC.set(t.cat,(r.parC.get(t.cat)||0)+(t.type==='rev'?m:-m))}r.ecart=r.rev-r.dep;return r}
+const signe=v=>(v>0?'+ ':v<0?'− ':'')+$$(Math.abs(v));
+const motEcart=v=>v>0?'Tu as reçu '+$$(v)+' de plus que tu as dépensé':v<0?'Tu as dépensé '+$$(-v)+' de plus que tu as reçu':'Reçu et dépensé s\'équilibrent';
+function htmlHors(){
+  const cs=catsHors();if(!cs.length)return '';
+  const an=txPeriode(st.an),a=bilanHors(an),m=bilanHors(an.filter(x=>+x.date.slice(5,7)===st.mo));
+  const lig=cs.sort((x,y)=>(x.type==='rev'?0:1)-(y.type==='rev'?0:1)).map(c=>`<tr><td>${esc(c.nom)}</td><td class="n">${signe(m.parC.get(c.id)||0)}</td><td class="n">${signe(a.parC.get(c.id)||0)}</td></tr>`).join('');
+  return `<h2>Hors budget</h2><table class="cmp"><thead><tr><th>Catégorie</th><th class="n">${MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)}</th><th class="n">${st.an}</th></tr></thead><tbody>${lig}<tr><td><b>Écart</b></td><td class="n${m.ecart<0?' up':''}"><b>${signe(m.ecart)}</b></td><td class="n${a.ecart<0?' up':''}"><b>${signe(a.ecart)}</b></td></tr></tbody></table><p class="cap">${motEcart(a.ecart)} en ${st.an}. Ces montants ne comptent pas dans ton disponible.</p>`;
+}
 function totaux(l){const r={rev:0,dep:0,epa:0};for(const t of l)if(r[t.type]!=null)r[t.type]+=Math.round(+t.montant||0);return r}
 
 /* ---------- rendu ---------- */
@@ -1767,7 +1790,7 @@ function rendre(){
   if(st.vue==='categories'){majSous();if(!st.catsDraft)rendreCats();if(!st.annsDraft)rendreAnnEdit();rendreRecEdit()}
 }
 function rendreMois(){
-  let l=txPeriode(st.an,st.mo);const t=totaux(l),dispo=t.rev-t.dep-t.epa;
+  let l=txPeriode(st.an,st.mo);const lb=dansBudget(l),t=totaux(lb),dispo=t.rev-t.dep-t.epa;
   $('mNom').textContent=MOIS[st.mo-1]+' '+st.an;
   const d=$('dispo');d.textContent=$$(dispo);d.classList.toggle('neg',dispo<0);
   $('tRev').textContent=$$(t.rev);$('tDep').textContent=$$(t.dep);$('tEpa').textContent=$$(t.epa);
@@ -1782,9 +1805,9 @@ function rendreMois(){
   $('prevCap').innerHTML=pf?`Prévu à la fin du mois : <b class="${pf.fin<0?'neg':''}">${$$(pf.fin)}</b>, après ${pf.n} opération${pf.n>1?'s':''} prévue${pf.n>1?'s':''} (<a href="#calendrier" style="color:inherit">voir le calendrier</a>).`:'';
   $('provCap').textContent=prov&&t.rev?`Après ta mise de côté de ${$$(prov)} pour tes dépenses annuelles, il te reste ${$$(dispo-prov)}.`:'';
   // par catégorie
-  const parC=new Map();for(const x of l)if(x.type==='dep')parC.set(x.cat,(parC.get(x.cat)||0)+Math.round(+x.montant||0));
+  const parC=new Map();for(const x of lb)if(x.type==='dep')parC.set(x.cat,(parC.get(x.cat)||0)+Math.round(+x.montant||0));
   const parMois=depParMois(),avant=[...parMois.keys()].filter(m=>m<st.mo);
-  const ids=new Set([...parC.keys(),...st.cats.filter(c=>c.type==='dep'&&c.plafond>0).map(c=>c.id)]);
+  const ids=new Set([...parC.keys(),...catsBudgetees().map(c=>c.id)]);
   const lignes=[...ids].map(id=>({id,nom:nomCat(id),v:parC.get(id)||0,p:catDe(id)?.plafond||0})).sort((a,b)=>(b.p?1:0)-(a.p?1:0)||(a.p&&b.p?b.v/b.p-a.v/a.p:b.v-a.v));
   const max=Math.max(1,...lignes.map(x=>Math.max(x.v,x.p)));
   graph.donut={l:lignes.filter(x=>x.v>0),tot:t.dep};dessinerDonut();
@@ -1798,9 +1821,10 @@ function rendreMois(){
     if(x.p)return ligneBud(x,cmp.length&&(pm||moy)?`<small class="cmp">Comparé : ${cmp.join(' · ')}</small>`:'');
     return `<div class="row" style="--c:${couleurCat(x.id)}"><span class="nm">${ic(x.id,1)}${esc(x.nom)}</span><span class="amt">${$$(x.v)}</span><div class="bar"><i class="${over?'o':''}" style="width:${w}%"></i></div>${note}</div>`}).join('')
     :'<p class="vide">Tes dépenses par catégorie apparaîtront ici.</p>';
-  const bud=st.cats.filter(c=>c.type==='dep'&&c.plafond>0),bp=bud.reduce((a,c)=>a+c.plafond,0),bv=bud.reduce((a,c)=>a+(parC.get(c.id)||0),0);
+  const bud=catsBudgetees(),bp=bud.reduce((a,c)=>a+c.plafond,0),bv=bud.reduce((a,c)=>a+(parC.get(c.id)||0),0);
   {const e=etatBud(bv,bp),nko=bud.filter(c=>(parC.get(c.id)||0)>c.plafond).length,nmi=bud.filter(c=>{const v=parC.get(c.id)||0;return v<=c.plafond&&v>=c.plafond*.8}).length;
   $('budCap').innerHTML=bp?`<div class="budtot ${e.c}"><div class="hd"><span>Budget du mois</span><span class="pct">${e.pc} %</span></div><div class="bar" role="img" aria-label="Budget total : ${e.pc} % utilisé"><i style="width:${Math.min(100,e.pc)}%"></i></div><p class="cap"><b>${$$(bv)}</b> dépensé sur ${$$(bp)} prévus · ${bv>bp?'dépassé de <b>'+$$(bv-bp)+'</b>':'reste <b>'+$$(bp-bv)+'</b>'}${nko?` · <b style="color:var(--redink)">${nko} catégorie${nko>1?'s':''} dépassée${nko>1?'s':''}</b>`:''}${nmi?` · ${nmi} proche${nmi>1?'s':''} de la limite`:''}</p>${LEGBUD}</div>`:'Astuce : fixe un budget mensuel par catégorie dans Réglages, Catégories et budget.';}
+  $('mHors').innerHTML=htmlHors();
   rendreAnnBox(prov);
   rendreResume(l,t,parC,parMois,avant);
   rendreRecBox();
@@ -1812,7 +1836,7 @@ function rendreMois(){
   if(filtre){
     l=txPeriode(st.an).filter(x=>(!fc.value||x.cat===fc.value)&&(!qq||norm([x.note,nomCat(x.cat),TYPES[x.type],(x.montant/100).toFixed(2).replace('.',','),(x.montant/100).toFixed(2),...(x.tags||[]).map(g=>'#'+g)].join(' ')).includes(qq)));
     const tt=totaux(l);
-    $('res').textContent=`${l.length} opération${l.length>1?'s':''} en ${st.an}`+(tt.dep?` · ${$$(tt.dep)} de dépenses`:'')+(tt.rev?` · ${$$(tt.rev)} de revenus`:'')+(tt.epa?` · ${$$(tt.epa)} mis de côté`:'');
+    $('res').textContent=`${l.length} opération${l.length>1?'s':''} en ${st.an}`+(tt.dep?` · ${$$(tt.dep)} de dépenses`:'')+(tt.rev?` · ${$$(tt.rev)} de revenus`:'')+(tt.epa?` · ${$$(tt.epa)} mis de côté`:'')+(!fc.value&&l.some(horsBudget)?' (hors budget compris)':'');
   }else $('res').textContent='';
   const tri=l.sort((a,b)=>(b.date+(b.cree||'')).localeCompare(a.date+(a.cree||'')));
   let html='',jour='';
@@ -1820,13 +1844,13 @@ function rendreMois(){
     if(x.date!==jour){jour=x.date;const dt=new Date(+x.date.slice(0,4),+x.date.slice(5,7)-1,+x.date.slice(8,10));html+=`<h3>${esc(dt.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'}))}</h3>`}
     const sg=x.type==='rev'?'+ ':x.type==='epa'?'→ ':x.type==='vir'?'⇄ ':'− ';
     const cp=x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers))+(x.note?' · '+esc(x.note):''):x.compte?esc(x.note||TYPES[x.type]||'')+' · '+esc(nomCpt(x.compte)):'';
-    html+=`<button class="op" data-id="${esc(x.id)}">${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${x.type==='vir'?'Virement':esc(nomCat(x.cat))}</b><em>${cp||esc(x.note||TYPES[x.type]||'')}${x.groupe?' · fractionnée':''}${(x.tags||[]).map(g=>' #'+esc(g)).join('')}${espace!=='perso'&&x.par?' · inscrit par '+esc(nomDe(x.par)):''}</em></span><span class="amt ${x.type==='rev'?'plus':''}">${sg}${$$(Math.round(+x.montant||0))}</span></button>`;
+    html+=`<button class="op" data-id="${esc(x.id)}">${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${x.type==='vir'?'Virement':esc(nomCat(x.cat))}</b><em>${cp||esc(x.note||TYPES[x.type]||'')}${x.groupe?' · fractionnée':''}${horsBudget(x)?' · hors budget':''}${(x.tags||[]).map(g=>' #'+esc(g)).join('')}${espace!=='perso'&&x.par?' · inscrit par '+esc(nomDe(x.par)):''}</em></span><span class="amt ${x.type==='rev'?'plus':''}">${sg}${$$(Math.round(+x.montant||0))}</span></button>`;
   }
   $('ops').innerHTML=html||(filtre?'<p class="vide">Aucune opération ne correspond.</p>':'')||'<p class="vide">Rien encore. Chaque opération que tu ajoutes s\'affiche ici, et tu peux la toucher pour la corriger.</p>';
 }
 function rendreAnnee(){
   rendreCmp();rendreTags();
-  const l=txPeriode(st.an),t=totaux(l),garde=t.rev-t.dep;
+  const tous=txPeriode(st.an),l=dansBudget(tous),t=totaux(l),garde=t.rev-t.dep;
   $('aNom').textContent=st.an;
   const g=$('aGarde');g.textContent=$$(garde);g.classList.toggle('neg',garde<0);
   $('aRev').textContent=$$(t.rev);$('aDep').textContent=$$(t.dep);$('aEpa').textContent=$$(t.epa);
@@ -1840,6 +1864,12 @@ function rendreAnnee(){
   const lig=[...parC].sort((a,b)=>b[1]-a[1]);
   $('aCat').innerHTML=lig.length?`<table><thead><tr><th>Catégorie</th><th class="n">Total</th><th class="n">Par mois</th><th class="n">Part</th></tr></thead><tbody>${lig.map(([id,v])=>`<tr><td><span class="nm">${ic(id,1)}${esc(nomCat(id))}</span></td><td class="n">${$$(v)}</td><td class="n">${$$(Math.round(v/mAct))}</td><td class="n">${Math.round(v/t.dep*100)} %</td></tr>`).join('')}</tbody></table><p class="cap">« Par mois » = moyenne sur les ${mAct} mois où tu as inscrit des opérations.</p>`
     :'<p class="vide">Aucune dépense inscrite pour cette année.</p>';
+  rendreAnHors(tous);
+}
+function rendreAnHors(tous){
+  $('aHorsB').hidden=!catsHors().length;if($('aHorsB').hidden)return;
+  const a=bilanHors(tous),lig=MOIS.map((m,i)=>[m,bilanHors(tous.filter(x=>+x.date.slice(5,7)===i+1))]).filter(([,x])=>x.parC.size);
+  $('aHors').innerHTML=lig.length?`<table class="cmp"><thead><tr><th>Mois</th><th class="n">Reçu</th><th class="n">Dépensé</th><th class="n">Écart</th></tr></thead><tbody>${lig.map(([m,x])=>`<tr><td>${m}</td><td class="n">${$$(x.rev)}</td><td class="n">${$$(x.dep)}</td><td class="n${x.ecart<0?' up':''}">${signe(x.ecart)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${$$(a.rev)}</b></td><td class="n"><b>${$$(a.dep)}</b></td><td class="n${a.ecart<0?' up':''}"><b>${signe(a.ecart)}</b></td></tr></tbody></table><p class="cap">${motEcart(a.ecart)}. Catégories : ${catsHors().map(c=>esc(c.nom)).join(', ')}. Ces montants ne comptent pas dans les totaux de l'année.</p>`:'<p class="cap">Aucune opération hors budget cette année.</p>';
 }
 let prevAbonne=null;
 function txAnPrec(){const a=st.an-1;
@@ -1847,9 +1877,9 @@ function txAnPrec(){const a=st.an-1;
   if(prevAbonne!==a){prevAbonne=a;st.txPrev=null;const u=col.where('date','>=',a+'-01-01').where('date','<=',a+'-12-31').onSnapshot(s=>{if(prevAbonne!==a)return;const m=[];for(const d of s.docs)m.push({id:d.id,...d.data()});st.txPrev=m;if(st.vue==='annee')rendreCmp();else if(st.vue==='abonnements'||st.vue==='accueil')rendre()},()=>{});subs.push(u)}
   return st.txPrev;}
 function rendreCmp(){
-  const a=st.an,b=a-1,lb=txAnPrec();$('aCmpT').textContent=`Comparaison avec ${b}`;
+  const a=st.an,b=a-1,prec=txAnPrec(),lb=prec&&dansBudget(prec);$('aCmpT').textContent=`Comparaison avec ${b}`;
   if(lb==null){$('aCmp').innerHTML='<p class="cap">Chargement…</p>';return}
-  const la=txPeriode(a);if(!lb.length){$('aCmp').innerHTML=`<p class="cap">Aucune opération inscrite en ${b}. La comparaison apparaîtra quand tu auras deux années de données.</p>`;return}
+  const la=dansBudget(txPeriode(a));if(!lb.length){$('aCmp').innerHTML=`<p class="cap">Aucune opération inscrite en ${b}. La comparaison apparaîtra quand tu auras deux années de données.</p>`;return}
   const dm=(l,m)=>l.filter(x=>x.type==='dep'&&+x.date.slice(5,7)===m).reduce((s_,x)=>s_+(+x.montant||0),0);
   let ta=0,tb=0,rows='';for(let m=1;m<=12;m++){const va=dm(la,m),vb=dm(lb,m);ta+=va;tb+=vb;if(!va&&!vb)continue;const d=va-vb;rows+=`<tr><td>${MOIS[m-1]}</td><td class="n">${$$(vb)}</td><td class="n">${$$(va)}</td><td class="n ${d>0?'up':'down'}">${vb&&va?(d>0?'+':'−')+$$(Math.abs(d)):'—'}</td></tr>`}
   const pc=c=>{const m=new Map();for(const x of c)if(x.type==='dep')m.set(x.cat,(m.get(x.cat)||0)+(+x.montant||0));return m};
@@ -1936,7 +1966,7 @@ function dessinerVN(el0,rows0){
 /* ---------- accueil et menu ---------- */
 function rendreAccueil(){
   rendreRappels();
-  const l=txPeriode(st.an,st.mo),t=totaux(l),dispo=t.rev-t.dep-t.epa;
+  const l=txPeriode(st.an,st.mo),t=totaux(dansBudget(l)),dispo=t.rev-t.dep-t.epa;
   const d=$('accDispo');d.textContent=$$(dispo);d.classList.toggle('neg',dispo<0);
   $('accDep').textContent=$$(t.dep);$('accEpa').textContent=$$(t.epa);$('accRev').textContent=$$(t.rev);
   // jours restants
@@ -1954,7 +1984,7 @@ function rendreAccueil(){
   // budget
   const parC=new Map();for(const x of l)if(x.type==='dep')parC.set(x.cat,(parC.get(x.cat)||0)+Math.round(+x.montant||0));
   DEPMOIS=parC;
-  const bud=st.cats.filter(c=>c.type==='dep'&&c.plafond>0).map(c=>({id:c.id,nom:c.nom,p:c.plafond,v:parC.get(c.id)||0})).map(x=>({...x,pc:Math.round(x.v/x.p*100)})).sort((a,b)=>b.pc-a.pc);
+  const bud=catsBudgetees().map(c=>({id:c.id,nom:c.nom,p:c.plafond,v:parC.get(c.id)||0})).map(x=>({...x,pc:Math.round(x.v/x.p*100)})).sort((a,b)=>b.pc-a.pc);
   const chauds=bud.filter(x=>x.pc>=80);
   $('cBud').innerHTML=!bud.length?'':`<h2>Budget du mois</h2>`+bud.slice(0,4).map(x=>ligneBud(x)).join('')+(!chauds.length?`<div class="ok-ligne">Tout est sous contrôle : ${bud.length>1?'tes '+bud.length+' catégories budgétées sont':'ta catégorie budgétée est'} sous 80 %.</div>`:'')+(bud.length>4?`<p class="cap">${bud.length-4} autre${bud.length-4>1?'s':''} catégorie${bud.length-4>1?'s':''} dans la page Mois.</p>`:'')+`<a class="voir" href="#mois">Voir tout le budget →</a>`;
   // à venir : 7 prochains jours (calendrier)
@@ -1979,7 +2009,8 @@ function rendreAccueil(){
   $('cVn').innerHTML=!st.cpts.length?'':`<h2>Comptes</h2>${lc.map(c=>{const v=soldeAu(c,a);return `<div class="mini2"><span>${esc(c.nom)}${c.genre==='dette'?' <span class="cap">(dette)</span>':''}</span><b class="${v<0?'neg':''}">${v==null?'—':$$(v)}</b></div>`}).join('')}${st.cpts.length>4?`<div class="cap">et ${st.cpts.length-4} autre${st.cpts.length-4>1?'s':''}</div>`:''}
     <div class="lab" style="margin-top:12px">Valeur nette</div><div class="gros${cur.v<0?' neg':''}">${$$(cur.v)}</div><div class="cap">${prev.n?`${cur.v>=prev.v?'+':'−'}${$$(Math.abs(cur.v-prev.v))} depuis ${MOIS[+moisDecal(m,-1).slice(5,7)-1]}`:`Actifs ${$$(cur.a)} · Dettes ${$$(cur.d)}`}</div>${spark}<a class="voir" href="#comptes">Voir mes comptes →</a>`;
   // l'année
-  const la=txPeriode(st.an),ta=totaux(la),garde=ta.rev-ta.dep;
+  const hh=htmlHors();$('cHors').innerHTML=hh&&hh+'<a class="voir" href="#annee">Voir mois par mois →</a>';
+  const la=dansBudget(txPeriode(st.an)),ta=totaux(la),garde=ta.rev-ta.dep;
   const mm=MOIS.map((_,i)=>totaux(la.filter(x=>+x.date.slice(5,7)===i+1))),x=mm[st.mo-1],gm=x.rev-x.dep,actifs=mm.filter(y=>y.rev||y.dep).length;
   graph.accAn=la.length?mm:null;
   $('cAn').innerHTML=!la.length?'':`<h2>Ton année ${st.an}</h2>
@@ -2100,7 +2131,7 @@ $('svgGo').onclick=async()=>{
 
 /* ---------- analyses ---------- */
 function rendreResume(l,t,parC,parMois,avant){
-  const mo=st.mo;l=txPeriode(st.an,mo);
+  const mo=st.mo;l=dansBudget(txPeriode(st.an,mo));
   if(!l.length){$('resume').innerHTML='';return}
   const P=[],W=[],vus=new Set();
   P.push(`En ${MOIS[mo-1]}, tu as reçu ${$$(t.rev)}, dépensé ${$$(t.dep)} et mis de côté ${$$(t.epa)}.`);
@@ -2112,7 +2143,7 @@ function rendreResume(l,t,parC,parMois,avant){
     if(moyTot&&t.dep){const d=Math.round((t.dep-moyTot)/moyTot*100);P.push(Math.abs(d)<5?'Tes dépenses sont proches de ta moyenne.':d>0?`Tes dépenses sont ${d} % au-dessus de ta moyenne de ${$$(moyTot)}.`:`Tes dépenses sont ${-d} % sous ta moyenne de ${$$(moyTot)}. Beau travail.`)}
     for(const [id,v] of tops){const moy=Math.round(avant.reduce((a,m)=>a+(parMois.get(m).get(id)||0),0)/avant.length);if(moy&&v>moy*1.2&&v-moy>=2500&&vus.add(id))W.push(`${esc(nomCat(id))} : ${$$(v)}, soit ${$$(v-moy)} de plus que d'habitude.`)}
   }
-  const abosMois=parC.get('abos')||st.recs.filter(r=>r.cat==='abos'&&r.type==='dep').reduce((a,r)=>a+r.montant,0);
+  const abosMois=parC.get('abos')||st.recs.filter(r=>r.cat==='abos'&&r.type==='dep'&&!horsBudget(r)).reduce((a,r)=>a+r.montant,0);
   if(abosMois)W.push(`Tes abonnements coûtent ${$$(abosMois)} par mois, soit ${$$(abosMois*12)} par année. Revois ceux que tu utilises peu.`);
   const prec=[...st.tx.values()].filter(x=>x.type==='dep'&&typeof x.date==='string'&&x.date.startsWith(st.an+'-')&&+x.date.slice(5,7)<mo);
   for(const x of l.filter(x=>x.type==='dep')){
@@ -2308,7 +2339,7 @@ function majObjSelect(){
 $('fObj').addEventListener('change',e=>{if(st.draft)st.draft.obj=e.target.value});
 
 /* ---------- budget et annuelles ---------- */
-function depParMois(){const m=new Map();for(const t of st.tx.values()){if(t.type!=='dep'||typeof t.date!=='string'||!t.date.startsWith(st.an+'-'))continue;const k=+t.date.slice(5,7);if(!m.has(k))m.set(k,new Map());const c=m.get(k);c.set(t.cat,(c.get(t.cat)||0)+Math.round(+t.montant||0))}return m}
+function depParMois(){const m=new Map();for(const t of st.tx.values()){if(t.type!=='dep'||horsBudget(t)||typeof t.date!=='string'||!t.date.startsWith(st.an+'-'))continue;const k=+t.date.slice(5,7);if(!m.has(k))m.set(k,new Map());const c=m.get(k);c.set(t.cat,(c.get(t.cat)||0)+Math.round(+t.montant||0))}return m}
 function ecart(v,ref){const d=Math.round((v-ref)/ref*100);if(d>=200)return '×'+(Math.round(v/ref*10)/10).toString().replace('.',',');return (d>0?'+':'')+d+' %'}
 function rendreAnnBox(prov){
   if(!st.anns.length){$('annBox').innerHTML='';return}
@@ -2352,7 +2383,7 @@ function prevusMois(an,mo){
 /* prévision de fin de mois */
 function finMoisPrevue(an,mo){
   const a=auj(),k=an+'-'+pad(mo);if(k<a.slice(0,7))return null;
-  const t=totaux(txPeriode(an,mo)),l=prevusMois(an,mo).filter(x=>x.type!=='vir');if(!l.length)return null;
+  const t=totaux(dansBudget(txPeriode(an,mo))),l=dansBudget(prevusMois(an,mo)).filter(x=>x.type!=='vir');if(!l.length)return null;
   let fin=t.rev-t.dep-t.epa;for(const x of l)fin+=x.type==='rev'?x.montant:-x.montant;
   return {fin,n:l.length};
 }
@@ -2396,15 +2427,16 @@ function rendreCats(){
   const c=st.catsDraft||st.cats;
   $('catEdit').innerHTML=['dep','rev','epa'].map(ty=>`<div class="grp"><h2>${{dep:'Dépenses',rev:'Revenus',epa:'Épargne et placements'}[ty]}</h2>
    ${ty==='dep'?'<div class="cat lab" style="border:0"><span>Nom</span><span>Budget mensuel</span><span></span></div>':''}
-   ${c.map((x,i)=>x.type!==ty?'':`<div class="cat${ty==='dep'&&x.plafond>0?' '+etatBud(depCeMois(x.id),x.plafond).c:''}"><input type="text" id="cn-${esc(x.id)}" data-i="${i}" data-f="nom" value="${esc(x.nom)}" aria-label="Nom de la catégorie">${ty==='dep'?`<input inputmode="decimal" id="cp-${esc(x.id)}" data-i="${i}" data-f="plafond" value="${x.plafond?String(x.plafond/100).replace('.',','):''}" placeholder="Aucun" aria-label="Budget mensuel de ${esc(x.nom)}">`:'<span></span>'}<button class="del" data-del="${i}" aria-label="Retirer ${esc(x.nom)}">×</button>${ty==='dep'&&x.plafond>0?(()=>{const v=depCeMois(x.id),e=etatBud(v,x.plafond);return `<span class="use"><span class="etat">${e.pc} % · ${e.lab}</span> <span class="cap">${$$(v)} dépensé en ${MOIS[st.mo-1]}</span></span>`})():''}</div>`).join('')}
-   <div class="acts" style="margin-top:8px"><button class="lien" data-add="${ty}">+ Ajouter une catégorie</button></div></div>`).join('');
+   ${c.map((x,i)=>x.type!==ty?'':`<div class="cat${ty==='dep'&&x.plafond>0&&!x.hors?' '+etatBud(depCeMois(x.id),x.plafond).c:''}"><input type="text" id="cn-${esc(x.id)}" data-i="${i}" data-f="nom" value="${esc(x.nom)}" aria-label="Nom de la catégorie">${ty==='dep'?`<input inputmode="decimal" id="cp-${esc(x.id)}" data-i="${i}" data-f="plafond" value="${x.plafond&&!x.hors?String(x.plafond/100).replace('.',','):''}" placeholder="${x.hors?'Exclu':'Aucun'}"${x.hors?' disabled':''} aria-label="Budget mensuel de ${esc(x.nom)}">`:'<span></span>'}<button class="del" data-del="${i}" aria-label="Retirer ${esc(x.nom)}">×</button>${ty==='epa'?'':`<label class="cb"><input type="checkbox" id="ch-${esc(x.id)}" data-i="${i}" data-f="hors"${x.hors?'':' checked'}>Compter dans le budget</label>`}${ty==='dep'&&x.plafond>0&&!x.hors?(()=>{const v=depCeMois(x.id),e=etatBud(v,x.plafond);return `<span class="use"><span class="etat">${e.pc} % · ${e.lab}</span> <span class="cap">${$$(v)} dépensé en ${MOIS[st.mo-1]}</span></span>`})():''}</div>`).join('')}
+   <div class="acts" style="margin-top:8px"><button class="lien" data-add="${ty}">+ Ajouter une catégorie</button></div>${ty==='rev'&&c.some(x=>x.type==='dep'&&x.hors)&&!c.some(x=>x.type==='rev'&&x.hors)?`<div class="cbAide"><p>Tu as une dépense hors budget. Si on te rembourse ou te verse un per diem, inscris-le aussi dans un revenu hors budget : Horizon montrera l'écart entre les deux.</p><button class="btn2" data-addhors="1">+ Ajouter « Revenu per diem »</button></div>`:''}</div>`).join('');
 }
 function depCeMois(id){return DEPMOIS.get(id)||0}
 let DEPMOIS=new Map();
 function draft(){if(!st.catsDraft)st.catsDraft=st.cats.map(x=>({...x}));return st.catsDraft}
-$('catEdit').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const c=draft()[+i];if(e.target.dataset.f==='nom')c.nom=e.target.value;else c.plafond=Math.max(0,cents(e.target.value)||0)});
+$('catEdit').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const c=draft()[+i];if(e.target.dataset.f==='hors'){if(e.target.checked)delete c.hors;else c.hors=true;const id=e.target.id;rendreCats();$(id)?.focus();return}if(e.target.dataset.f==='nom')c.nom=e.target.value;else c.plafond=Math.max(0,cents(e.target.value)||0)});
 $('catEdit').addEventListener('click',e=>{
   const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
+  if(e.target.closest('[data-addhors]')){const id='c'+Date.now().toString(36);draft().push({id,nom:'Revenu per diem',type:'rev',plafond:0,hors:true});rendreCats();$('cn-'+id)?.focus();return}
   if(a){draft().push({id:'c'+Date.now().toString(36),nom:'Nouvelle catégorie',type:a.dataset.add,plafond:0});rendreCats();const ins=$('catEdit').querySelectorAll('input[data-f=nom]');const last=[...ins].filter(x=>st.catsDraft[+x.dataset.i].type===a.dataset.add).pop();last?.focus();last?.select()}
   if(d){const c=draft();const x=c[+d.dataset.del];if(c.filter(y=>y.type===x.type).length<=1){toast('Garde au moins une catégorie de ce type.');return}c.splice(+d.dataset.del,1);rendreCats()}
 });
@@ -2575,7 +2607,7 @@ function rappels(){
       out.push({k:'f'+(x.rec?.id||x.ann?.id||x.note)+x.date,niv:x.date===a?2:1,txt:`${x.ann?x.note:nomCat(x.cat)+(x.note?' · '+x.note:'')} : ${$$(x.montant)} ${jourTxt(x.date)}`,lien:'#calendrier'})}
   }
   if(rp.plaf){const t=txPeriode(an,mo);
-    for(const c of st.cats){if(c.type!=='dep'||!(c.plafond>0))continue;
+    for(const c of catsBudgetees()){
       const v=t.filter(x=>x.type==='dep'&&x.cat===c.id).reduce((s,x)=>s+Math.round(+x.montant||0),0),p=v/c.plafond;
       if(p>=.8)out.push({k:'p'+c.id+(p>=1?'o':''),niv:p>=1?2:1,txt:p>=1?`${c.nom} : budget dépassé de ${$$(v-c.plafond)} (${$$(v)} sur ${$$(c.plafond)})`:`${c.nom} : ${Math.round(p*100)} % du budget utilisé, il reste ${$$(c.plafond-v)}`,lien:'#mois'})}
   }
@@ -2675,15 +2707,16 @@ $('pdOk').onclick=async()=>{
 /* ---------- rapports PDF (1.5) ---------- */
 let rrType='mois';try{rrType=localStorage.getItem('boussole-rr')==='annee'?'annee':'mois'}catch(e){}
 function donneesRapport(){
-  const an=st.an,mo=rrType==='mois'?st.mo:null,l=txPeriode(an,mo),t=totaux(l),k=mo?1:12;
-  const parT=ty=>{const m=new Map();for(const x of l)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].map(([id,v])=>({id,nom:nomCat(id),v,b:ty==='dep'?(catDe(id)?.plafond||0)*k:0})).sort((a,b)=>b.v-a.v)};
+  const an=st.an,mo=rrType==='mois'?st.mo:null,l=txPeriode(an,mo),lb=dansBudget(l),t=totaux(lb),k=mo?1:12,ho=bilanHors(l);
+  const parT=ty=>{const m=new Map();for(const x of lb)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].map(([id,v])=>({id,nom:nomCat(id),v,b:ty==='dep'?(catDe(id)?.plafond||0)*k:0})).sort((a,b)=>b.v-a.v)};
   const pref=mo?an+'-'+pad(mo)+'-':an+'-';
   const reg=['celi','reer','celiapp'].map(ty=>{const ids=st.cpts.filter(c=>typeDe(c)===ty).map(c=>c.id);let v=0;for(const [,x] of txComptes())if(typeof x.date==='string'&&x.date.startsWith(pref)&&ids.includes(x.vers)&&(x.type==='epa'||x.type==='vir'))v+=Math.round(+x.montant||0);return {nom:{celi:'CELI',reer:'REER',celiapp:'CELIAPP'}[ty],v,n:ids.length}});
   const tg=new Map();for(const x of l)if(x.type==='dep')for(const g of x.tags||[])tg.set(g,(tg.get(g)||0)+Math.round(+x.montant||0));
-  const ops=mo?[...l].filter(x=>x.type!=='vir').sort((a,b)=>a.date.localeCompare(b.date)):[...l].filter(x=>x.type==='dep').sort((a,b)=>b.montant-a.montant).slice(0,20);
+  const ops=mo?[...l].filter(x=>x.type!=='vir').sort((a,b)=>a.date.localeCompare(b.date)):lb.filter(x=>x.type==='dep').sort((a,b)=>b.montant-a.montant).slice(0,20);
   const d=new Date();
   return {an,mo,t,dispo:t.rev-t.dep-t.epa,dep:parT('dep'),rev:parT('rev'),epa:parT('epa'),reg,sante:l.filter(x=>x.type==='dep'&&x.cat==='sante').reduce((s,x)=>s+Math.round(+x.montant||0),0),
-    tags:[...tg].sort((a,b)=>b[1]-a[1]),ops,mois:mo?null:MOIS.map((m,i)=>({m,...totaux(txPeriode(an,i+1))})),
+    tags:[...tg].sort((a,b)=>b[1]-a[1]),ops,mois:mo?null:MOIS.map((m,i)=>({m,...totaux(dansBudget(txPeriode(an,i+1)))})),
+    hors:ho.parC.size?[...[...ho.parC].sort((a,b)=>b[1]-a[1]).map(([id,v])=>[nomCat(id),signe(v)]),['Écart',signe(ho.ecart)]]:[],
     titre:mo?MOIS[mo-1]+' '+an:'Année '+an,titreLong:mo?'Bilan de '+MOIS[mo-1]+' '+an:'Bilan de l\'année '+an,
     budget:'Budget : '+(st.mode==='nuage'?nomBud(espace):'Personnel'),produit:d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear(),n:l.length};
 }
@@ -2698,10 +2731,11 @@ function rendreRapport(){
    +tab('Dépenses par catégorie',[['Catégorie'],['Montant',1],['Budget',1],['Part',1]],D.dep.map(x=>[x.nom,$$(x.v),x.b?$$(x.b):'',pct(x.v,D.t.dep)]))
    +tab('Revenus',[['Catégorie'],['Montant',1]],D.rev.map(x=>[x.nom,$$(x.v)]))
    +tab('Épargne',[['Catégorie'],['Montant',1]],D.epa.map(x=>[x.nom,$$(x.v)]))
+   +tab('Hors budget (non compté dans les totaux)',[['Catégorie'],['Montant',1]],D.hors)
    +(D.mois?tab('Mois par mois',[['Mois'],['Revenus',1],['Dépenses',1],['Épargne',1],['Solde',1]],D.mois.map(x=>[x.m,$$(x.rev),$$(x.dep),$$(x.epa),$$(x.rev-x.dep-x.epa)])):'')
    +tab('Pour tes impôts',[['Élément'],['Montant',1]],[...D.reg.filter(x=>x.n||x.v).map(x=>['Cotisations '+x.nom,$$(x.v)]),...(D.sante?[['Frais de santé (catégorie Santé)',$$(D.sante)]]:[])])
    +tab('Étiquettes',[['Étiquette'],['Dépensé',1]],D.tags.map(([g,v])=>['#'+g,$$(v)]))
-   +tab(D.mo?'Opérations du mois':'Plus grosses dépenses de l\'année',[['Date'],['Catégorie'],['Note'],['Montant',1]],D.ops.map(x=>[x.date,nomCat(x.cat),x.note||'',(x.type==='rev'?'+ ':x.type==='epa'?'→ ':'− ')+$$(x.montant)]));
+   +tab(D.mo?'Opérations du mois':'Plus grosses dépenses de l\'année',[['Date'],['Catégorie'],['Note'],['Montant',1]],D.ops.map(x=>[x.date,nomCat(x.cat)+(horsBudget(x)?' (hors budget)':''),x.note||'',(x.type==='rev'?'+ ':x.type==='epa'?'→ ':'− ')+$$(x.montant)]));
 }
 function creerPDF(D){
   const W=612,H=792,M=48,pages=[];let ops=null,y=0;
@@ -2727,11 +2761,12 @@ function creerPDF(D){
   if(D.dep.length)table('Dépenses par catégorie',[['Catégorie',250],['Montant',90,1],['Budget',90,1],['Part',86,1]],[...D.dep.map(x=>[x.nom,$$(x.v),x.b?$$(x.b):'',pct(x.v,D.t.dep)]),['Total',$$(D.t.dep),tot(D.dep,x=>x.b)?$$(tot(D.dep,x=>x.b)):'','100 %']],1);
   if(D.rev.length)table('Revenus',[['Catégorie',426],['Montant',90,1]],[...D.rev.map(x=>[x.nom,$$(x.v)]),['Total',$$(D.t.rev)]],1);
   if(D.epa.length)table('Épargne',[['Catégorie',426],['Montant',90,1]],[...D.epa.map(x=>[x.nom,$$(x.v)]),['Total',$$(D.t.epa)]],1);
+  if(D.hors.length)table('Hors budget (non compté dans les totaux)',[['Catégorie',426],['Montant',90,1]],D.hors,1);
   if(D.mois)table('Mois par mois',[['Mois',116],['Revenus',100,1],['Dépenses',100,1],['Épargne',100,1],['Solde',100,1]],[...D.mois.map(x=>[x.m,$$(x.rev),$$(x.dep),$$(x.epa),$$(x.rev-x.dep-x.epa)]),['Total',$$(D.t.rev),$$(D.t.dep),$$(D.t.epa),$$(D.dispo)]],1);
   const imp=[...D.reg.filter(x=>x.n||x.v).map(x=>['Cotisations '+x.nom,$$(x.v)]),...(D.sante?[['Frais de santé (catégorie Santé)',$$(D.sante)]]:[])];
   if(imp.length){table('Pour tes impôts',[['Élément',426],['Montant',90,1]],imp);if(y-14<M+20)page();T(M,y,'Montants inscrits dans Horizon. Pour ta déclaration, fie-toi aux reçus officiels de tes institutions.',8.5,false,'l',.4);y-=14}
   if(D.tags.length)table('Étiquettes',[['Étiquette',426],['Dépensé',90,1]],D.tags.map(([g,v])=>['#'+g,$$(v)]));
-  if(D.ops.length)table(D.mo?'Opérations du mois':'Plus grosses dépenses de l\'année',[['Date',70],['Catégorie',130],['Note',226],['Montant',90,1]],D.ops.map(x=>[x.date,nomCat(x.cat),x.note||'',(x.type==='rev'?'+ ':x.type==='epa'?'> ':'- ')+$$(x.montant)]));
+  if(D.ops.length)table(D.mo?'Opérations du mois':'Plus grosses dépenses de l\'année',[['Date',70],['Catégorie',130],['Note',226],['Montant',90,1]],D.ops.map(x=>[x.date,nomCat(x.cat)+(horsBudget(x)?' (hors budget)':''),x.note||'',(x.type==='rev'?'+ ':x.type==='epa'?'> ':'- ')+$$(x.montant)]));
   const n=pages.length;pages.forEach((p,i)=>{const a='Horizon · '+D.titreLong,b='Page '+(i+1)+' / '+n;p.push(`BT 0.45 g /F1 8 Tf ${M} 28 Td (${enc(a)}) Tj ET`);p.push(`BT 0.45 g /F1 8 Tf ${(W-M-larg(b,8)).toFixed(1)} 28 Td (${enc(b)}) Tj ET`)});
   const objs=[];const add=o=>{objs.push(o);return objs.length};
   const cat=add(''),pgs=add(''),f1=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>'),f2=add('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>');
@@ -2811,24 +2846,24 @@ let aiMsgs=[],aiBusy=false,aiCtrl=null;
 const AISUG=['Où est-ce que je dépense le plus ce mois-ci ?','Trouve des façons d\'économiser 200 $ par mois','Compare ce mois-ci avec le mois passé','Est-ce que je vais finir le mois dans le positif ?','Combien me coûtent mes abonnements par année ?'];
 const d$=c=>Math.round(c)/100;
 function txAn(an){if(an===st.an)return txPeriode(an);if(an===st.an-1){const l=txAnPrec();return l?l.map(x=>({...x})):null}return null}
-function resumeListe(l){const t=totaux(l),pc=(ty)=>{const m=new Map();for(const x of l)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].sort((a,b)=>b[1]-a[1]).map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))};
-  return {revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa),disponible:d$(t.rev-t.dep-t.epa),nb_operations:l.length,depenses_par_categorie:pc('dep'),revenus_par_categorie:pc('rev'),epargne_par_categorie:pc('epa')}}
+function resumeListe(tous){const l=dansBudget(tous),h=bilanHors(tous),t=totaux(l),pc=(ty)=>{const m=new Map();for(const x of l)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].sort((a,b)=>b[1]-a[1]).map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))};
+  return {revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa),disponible:d$(t.rev-t.dep-t.epa),nb_operations:tous.length,depenses_par_categorie:pc('dep'),revenus_par_categorie:pc('rev'),epargne_par_categorie:pc('epa'),...(h.parC.size?{hors_budget:{recu:d$(h.rev),depense:d$(h.dep),ecart:d$(h.ecart),par_categorie:[...h.parC].map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))}}:{})}}
 const AITOOLS=[
  {name:'abonnements_detectes',description:'Abonnements et dépenses récurrentes repérés automatiquement, avec leur fréquence, leur coût par mois et par année et les hausses de prix.',inputSchema:{type:'object',properties:{}},execute:()=>detecterRec().filter(x=>!x.ign).map(x=>({nom:x.nom,categorie:nomCat(x.cat),frequence:FREQ[x.freq][0],montant:d$(x.montant),par_mois:d$(x.parMois),par_annee:d$(x.parAn),dernier_paiement:x.dernier,hausse_recente:x.hausse?d$(x.hausse):0}))},
  {name:'resume_periode',description:'Totaux d\'un mois ou d\'une année : revenus, dépenses, épargne, disponible et montants par catégorie. Années accessibles : l\'année en cours et la précédente.',inputSchema:{type:'object',properties:{annee:{type:'integer'},mois:{type:'integer',minimum:1,maximum:12,description:'Laisser vide pour toute l\'année'}},required:['annee']},
   execute:({annee,mois})=>{const l=txAn(+annee);if(!l)throw new Error(+annee===st.an-1?'Données de l\'an dernier en chargement, réessaie.':'Seules l\'année en cours et la précédente sont accessibles.');const f=mois?l.filter(x=>x.date?.slice(5,7)===pad(mois)):l;
-   const r=resumeListe(f);if(mois){const k=mois&&+annee===+auj().slice(0,4)?1:1;r.budgets=st.cats.filter(c=>c.type==='dep'&&c.plafond>0).map(c=>({categorie:c.nom,budget_mensuel:d$(c.plafond)}))}return {periode:mois?MOIS[mois-1]+' '+annee:String(annee),...r}}},
+   const r=resumeListe(f);if(mois){const k=mois&&+annee===+auj().slice(0,4)?1:1;r.budgets=catsBudgetees().map(c=>({categorie:c.nom,budget_mensuel:d$(c.plafond)}))}return {periode:mois?MOIS[mois-1]+' '+annee:String(annee),...r}}},
  {name:'par_mois',description:'Revenus, dépenses et épargne pour chacun des 12 mois d\'une année.',inputSchema:{type:'object',properties:{annee:{type:'integer'}},required:['annee']},
-  execute:({annee})=>{const l=txAn(+annee);if(!l)throw new Error('Année non accessible.');return MOIS.map((m,i)=>{const t=totaux(l.filter(x=>x.date?.slice(5,7)===pad(i+1)));return {mois:m,revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa)}})}},
+  execute:({annee})=>{const l=txAn(+annee);if(!l)throw new Error('Année non accessible.');return MOIS.map((m,i)=>{const t=totaux(dansBudget(l.filter(x=>x.date?.slice(5,7)===pad(i+1))));return {mois:m,revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa)}})}},
  {name:'chercher_operations',description:'Liste d\'opérations filtrées (les plus récentes d\'abord), avec leur total.',inputSchema:{type:'object',properties:{du:{type:'string',description:'AAAA-MM-JJ'},au:{type:'string',description:'AAAA-MM-JJ'},categorie:{type:'string',description:'Nom de catégorie'},texte:{type:'string',description:'Mot dans la note'},type:{type:'string',enum:['dep','rev','epa','vir']},montant_min:{type:'number'},limite:{type:'integer',maximum:60}}},
   execute:(o)=>{const ans=new Set([st.an]);if(o.du&&+o.du.slice(0,4)<st.an)ans.add(st.an-1);let l=[];for(const a of ans){const x=txAn(a);if(x)l=l.concat(x)}
    const cn=o.categorie?norm(o.categorie):'',tx=o.texte?norm(o.texte):'';
    l=l.filter(x=>typeof x.date==='string'&&(!o.du||x.date>=o.du)&&(!o.au||x.date<=o.au)&&(!o.type||x.type===o.type)&&(!cn||norm(nomCat(x.cat)).includes(cn))&&(!tx||norm(x.note).includes(tx)||(x.articles||[]).some(a=>norm(a.n).includes(tx)))&&(!o.montant_min||x.montant>=o.montant_min*100)).sort((a,b)=>b.date.localeCompare(a.date));
    const tot=l.reduce((s,x)=>s+Math.round(+x.montant||0),0),lim=Math.min(60,o.limite||30);
-   return {nombre:l.length,total:d$(tot),operations:l.slice(0,lim).map(x=>({date:x.date,type:TYPES[x.type]||x.type,categorie:nomCat(x.cat),montant:d$(x.montant),note:x.note||'',...(x.tags?.length?{etiquettes:x.tags}:{}),...(x.articles?.length?{articles:x.articles.slice(0,15).map(a=>a.n+' '+d$(a.m)+' $')}:{})}))}}},
+   return {nombre:l.length,total:d$(tot),operations:l.slice(0,lim).map(x=>({date:x.date,type:TYPES[x.type]||x.type,categorie:nomCat(x.cat),montant:d$(x.montant),note:x.note||'',...(horsBudget(x)?{hors_budget:true}:{}),...(x.tags?.length?{etiquettes:x.tags}:{}),...(x.articles?.length?{articles:x.articles.slice(0,15).map(a=>a.n+' '+d$(a.m)+' $')}:{})}))}}},
  {name:'budget_et_prevus',description:'Mois en cours : budgets par catégorie et ce qui reste, opérations récurrentes et dépenses annuelles prévues, prévision de fin de mois.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),an=+a.slice(0,4),mo=+a.slice(5,7);const l=an===st.an?txPeriode(an,mo):[];const dep=c=>l.filter(x=>x.type==='dep'&&x.cat===c).reduce((s,x)=>s+Math.round(+x.montant||0),0);
-   const f=finMoisPrevue(an,mo);return {aujourdhui:a,budgets:st.cats.filter(c=>c.type==='dep'&&c.plafond>0).map(c=>({categorie:c.nom,budget:d$(c.plafond),depense:d$(dep(c.id)),reste:d$(c.plafond-dep(c.id))})),
+   const f=finMoisPrevue(an,mo);return {aujourdhui:a,budgets:catsBudgetees().map(c=>({categorie:c.nom,budget:d$(c.plafond),depense:d$(dep(c.id)),reste:d$(c.plafond-dep(c.id))})),
     recurrents:st.recs.map(r=>({note:r.note||'',categorie:nomCat(r.cat),type:TYPES[r.type],montant:d$(r.montant),jour:r.jour})),depenses_annuelles:st.anns.map(x=>({nom:x.nom,montant:d$(x.montant),mois:MOIS[(+x.mois||1)-1]})),
     prevus_restants_ce_mois:prevusMois(an,mo).filter(x=>x.date>=a).map(x=>({date:x.date,note:x.ann?x.note:nomCat(x.cat)+(x.note?' · '+x.note:''),montant:d$(x.montant),type:TYPES[x.type]})),fin_de_mois_prevue:f?d$(f.fin):null}}},
  {name:'emprunts',description:'Emprunts (auto, prêts, achats financés) : solde estimé, taux, versement, versements faits, intérêts et date de fin.',inputSchema:{type:'object',properties:{}},
@@ -2841,7 +2876,8 @@ const AITOOLS=[
 const AIINSTR=`Tu es l'assistant budgétaire d'Horizon, une appli personnelle de budget et d'épargne au Québec. Réponds en français québécois simple, en tutoyant, de façon brève et concrète : quelques phrases ou une courte liste à puces, avec les montants importants en **gras**.
 Consulte toujours les outils avant de donner un chiffre ; n'invente jamais de montant. Montants en dollars canadiens, au format 1 234,56 $.
 Quand on te demande des économies, appuie-toi sur les catégories les plus chères, les budgets dépassés, les hausses par rapport aux mois précédents, les abonnements et les paiements récurrents, puis propose 2 à 4 actions précises avec l'économie estimée par mois.
-Tu ne peux rien modifier dans l'appli : si on te le demande, explique où le faire. Ne recommande pas d'acheter des placements précis ; tu peux expliquer des notions générales (CELI, REER, fonds d'urgence). Si une donnée manque, dis-le simplement.`;
+Tu ne peux rien modifier dans l'appli : si on te le demande, explique où le faire. Ne recommande pas d'acheter des placements précis ; tu peux expliquer des notions générales (CELI, REER, fonds d'urgence). Certaines catégories peuvent être hors budget (ex. voyage payé par l'employeur) : leurs montants sont dans hors_budget et ne comptent ni dans les totaux, ni dans le disponible.
+Si une donnée manque, dis-le simplement.`;
 function fmtAI(t){
   const L=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n');let h='',ul=false;
   for(const l of L){const m=l.match(/^\s*(?:[-•*]|\d+[.)])\s+(.*)/);if(m){if(!ul){h+='<ul>';ul=true}h+='<li>'+m[1]+'</li>'}else{if(ul){h+='</ul>';ul=false}if(l.trim())h+='<p>'+l.replace(/^#+\s*/,'')+'</p>'}}
@@ -2884,7 +2920,7 @@ $('aiNouv').onclick=()=>{aiCtrl?.abort();aiMsgs=[];aiBusy=false;rendreAssistant(
 
 
 /* ---------- accueil personnalisable (1.8) ---------- */
-const BLOCS={cBud:'Budget du mois',cVenir:'7 prochains jours',cObj:'Objectif principal',cVn:'Comptes et valeur nette',cEmp:'Emprunts',cAn:'Bilan de l\'année',cAbo:'Abonnements et récurrents'};
+const BLOCS={cBud:'Budget du mois',cVenir:'7 prochains jours',cObj:'Objectif principal',cVn:'Comptes et valeur nette',cEmp:'Emprunts',cHors:'Hors budget',cAn:'Bilan de l\'année',cAbo:'Abonnements et récurrents'};
 function lireAcc(){try{const o=JSON.parse(localStorage.getItem('boussole-accueil')||'{}');return {ordre:Array.isArray(o.ordre)?o.ordre:[],caches:Array.isArray(o.caches)?o.caches:[]}}catch(e){return {ordre:[],caches:[]}}}
 function ordreAcc(){const o=lireAcc(),ids=[...$('cartes').children].map(e=>e.id).filter(id=>BLOCS[id]);return [...o.ordre.filter(id=>ids.includes(id)),...ids.filter(id=>!o.ordre.includes(id))]}
 function appliquerAcc(){const o=lireAcc(),c=$('cartes');for(const id of ordreAcc()){const e=$(id);if(e){c.appendChild(e);e.classList.toggle('off',o.caches.includes(id))}}}

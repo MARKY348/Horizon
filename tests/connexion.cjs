@@ -17,7 +17,7 @@ window.supabase={createClient:()=>({
  signInWithPassword:async({email,password})=>{const o=lire(),x=o.u[email];if(!x||x.p!==password)return E('Invalid login credentials');if(!x.c)return E('Email not confirmed');return ok(o,email)},
  updateUser:async({password})=>{const o=lire();o.u[o.s].p=password;ecrire(o);return {data:{user:{id:'id-'+o.s,email:o.s}},error:null}},
  signOut:async()=>{const o=lire();o.s=null;ecrire(o);return {error:null}}},
- rpc:async n=>{appels.push([n]);const o=lire();if(n==='supprimer_mon_compte'){delete o.u[o.s];ecrire(o);return {error:null}}return {data:n==='budget_perso'?'ABCDEFGHJKLMNPQR':null,error:null}},
+ rpc:async n=>{appels.push([n]);const o=lire();if(n==='supprimer_mon_compte'){delete o.u[o.s];ecrire(o);return {error:null}}return {data:n==='budget_perso'?'ABCDEFGHJKLMNPQR':n==='mes_budgets'?[{id:'ABCDEFGHJKLMNPQR',nom:'Personnel',perso:true,mien:true,membres:1,supprime_le:null}]:null,error:null}},
  from:()=>chaine(),channel:()=>chaine(),removeChannel(){}})}})();`;
 let rates = 0;
 const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) rates++; };

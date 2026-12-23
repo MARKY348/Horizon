@@ -148,6 +148,7 @@ header{position:sticky;top:0;z-index:8;background:var(--bg)}
 .cap{font-size:14px;color:var(--mute);margin-top:8px}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden;container-type:inline-size}
 .trio div{background:var(--bg);padding:12px 14px}
+.trio .ecartH{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}.trio .ecartH[hidden],.legA div[hidden]{display:none}
 .trio .num{font-size:clamp(18px,4cqi,26px);font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 @container(max-width:440px){.trio>div{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline}}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;padding-block:28px}
@@ -633,6 +634,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
         <div><i style="background:var(--ink)"></i>Dépensé<b id="accDep">0 $</b></div>
         <div><i style="background:var(--sav)"></i>Mis de côté<b id="accEpa">0 $</b></div>
         <div><i style="background:var(--soft);border:1px solid var(--line)"></i>Revenus<b id="accRev">0 $</b></div>
+        <div id="accHorsL" hidden><i style="border:1px dashed var(--mute)"></i>Écart hors budget<b id="accHors">0 $</b></div>
       </div></div>
     </div>
     <div class="cartes" id="cartes">
@@ -668,6 +670,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
         <div><span class="lab">Revenus</span><div class="num" id="tRev">0 $</div></div>
         <div><span class="lab">Dépenses</span><div class="num" id="tDep">0 $</div></div>
         <div><span class="lab">Mis de côté</span><div class="num" id="tEpa">0 $</div></div>
+        <div class="ecartH" id="tHorsL" hidden><span class="lab">Écart hors budget</span><div class="num" id="tHors">0 $</div></div>
       </div>
     </div>
   </div></div>
@@ -719,6 +722,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
         <div><span class="lab">Revenus</span><div class="num" id="aRev">0 $</div></div>
         <div><span class="lab">Dépenses</span><div class="num" id="aDep">0 $</div></div>
         <div><span class="lab">Mis de côté</span><div class="num" id="aEpa">0 $</div></div>
+        <div class="ecartH" id="aEcartL" hidden><span class="lab">Écart hors budget</span><div class="num" id="aEcart">0 $</div></div>
       </div>
     </div>
   </div></div>
@@ -953,7 +957,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <button type="button" data-sp="donnees">Appareils et données</button>
     </div>
     <div class="grp" data-sp="cats">
-    <p class="cap" style="margin-top:0">Renomme, ajoute ou retire des catégories. Le budget mensuel (facultatif) de chaque catégorie te montre ce qui reste à dépenser et t'avertit à 80 %. Décoche « Compter dans le budget » pour une catégorie qui ne vient pas de ta poche, comme un voyage payé par ton employeur : ses opérations restent dans tes comptes, mais pas dans ton disponible. Les changements s'enregistrent quand tu touches « Enregistrer ».</p>
+    <p class="cap" style="margin-top:0">Renomme, ajoute ou retire des catégories. Le budget mensuel (facultatif) de chaque catégorie te montre ce qui reste à dépenser et t'avertit à 80 %. Décoche « Compter dans le budget » pour une catégorie qui ne vient pas de ta poche, comme un voyage payé par ton employeur : elle ne compte plus dans tes revenus, tes dépenses et tes budgets. Seul l'écart entre le reçu et le dépensé s'ajoute à ton disponible, ou s'en retire. Les changements s'enregistrent quand tu touches « Enregistrer ».</p>
     <div id="catEdit"></div>
     <div class="acts"><button class="btn" id="catSave">Enregistrer les catégories</button><button class="btn2" id="catReset">Annuler les changements</button></div>
     </div>
@@ -1037,7 +1041,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
     <h3>Version 1.19.0 · 23 décembre 2026</h3>
-    <ul><li>Dans Réglages, Catégories et budget, décoche « Compter dans le budget » pour une catégorie de dépense ou de revenu, comme un voyage payé par ton employeur.</li><li>Ses opérations restent visibles et changent toujours le solde de tes comptes, mais elles ne comptent plus dans ton disponible, tes budgets et tes bilans.</li><li>Un bloc « Hors budget » montre ce que tu as reçu, ce que tu as dépensé et l'écart, par mois et pour l'année (Accueil, Mois, Année et rapports).</li></ul>
+    <ul><li>Dans Réglages, Catégories et budget, décoche « Compter dans le budget » pour une catégorie de dépense ou de revenu, comme un voyage payé par ton employeur.</li><li>Ses opérations restent visibles et changent toujours le solde de tes comptes, mais elles ne comptent plus dans tes revenus, tes dépenses et tes budgets.</li><li>Un bloc « Hors budget » montre ce que tu as reçu, ce que tu as dépensé et l'écart, par mois et pour l'année. L'écart s'ajoute à ton disponible du mois et à ce que tu as gardé dans l'année ; s'il est négatif, il s'en retire.</li></ul>
     <h3>Version 1.18.0 · 23 décembre 2026</h3>
     <ul><li>Nouvelle page Budgets dans le menu : crée, renomme ou supprime tes budgets, y compris le personnel. Le partage s'y trouve maintenant, au lieu des Réglages.</li><li>À la création d'un compte, tu choisis par quoi commencer : un budget personnel, un budget à partager, les deux, ou un code reçu.</li><li>Dans un budget que tu as créé, tu vois qui y a accès : nom, courriel et date. Les autres membres ne voient pas cette liste.</li><li>Seul le créateur peut supprimer un budget partagé. Un budget supprimé garde ses données et peut être restauré au bas de la page.</li></ul>
     <h3>Version 1.17.0 · 22 décembre 2026</h3>
@@ -1755,7 +1759,7 @@ async function sauverCats(c){
 const catDe=id=>st.cats.find(c=>c.id===id);
 const nomCat=id=>id==='virement'?'Virement':catDe(id)?.nom||'Sans catégorie';
 function txPeriode(an,mo){const p=mo?an+'-'+pad(mo)+'-':an+'-';return [...st.tx].filter(([,t])=>typeof t.date==='string'&&t.date.startsWith(p)).map(([id,t])=>({id,...t}))}
-/* catégories hors budget : visibles et comptées dans les comptes, mais pas dans les totaux du budget */
+/* catégories hors budget : absentes des revenus, dépenses et budgets ; seul leur écart (reçu − dépensé) s'ajoute au disponible et au montant gardé */
 const horsBudget=t=>(t.type==='dep'||t.type==='rev')&&!!catDe(t.cat)?.hors;
 const dansBudget=l=>l.filter(t=>!horsBudget(t));
 const catsHors=()=>st.cats.filter(c=>c.hors&&c.type!=='epa');
@@ -1767,9 +1771,12 @@ function htmlHors(){
   const cs=catsHors();if(!cs.length)return '';
   const an=txPeriode(st.an),a=bilanHors(an),m=bilanHors(an.filter(x=>+x.date.slice(5,7)===st.mo));
   const lig=cs.sort((x,y)=>(x.type==='rev'?0:1)-(y.type==='rev'?0:1)).map(c=>`<tr><td>${esc(c.nom)}</td><td class="n">${signe(m.parC.get(c.id)||0)}</td><td class="n">${signe(a.parC.get(c.id)||0)}</td></tr>`).join('');
-  return `<h2>Hors budget</h2><table class="cmp"><thead><tr><th>Catégorie</th><th class="n">${MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)}</th><th class="n">${st.an}</th></tr></thead><tbody>${lig}<tr><td><b>Écart</b></td><td class="n${m.ecart<0?' up':''}"><b>${signe(m.ecart)}</b></td><td class="n${a.ecart<0?' up':''}"><b>${signe(a.ecart)}</b></td></tr></tbody></table><p class="cap">${motEcart(a.ecart)} en ${st.an}. Ces montants ne comptent pas dans ton disponible.</p>`;
+  return `<h2>Hors budget</h2><table class="cmp"><thead><tr><th>Catégorie</th><th class="n">${MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)}</th><th class="n">${st.an}</th></tr></thead><tbody>${lig}<tr><td><b>Écart</b></td><td class="n${m.ecart<0?' up':''}"><b>${signe(m.ecart)}</b></td><td class="n${a.ecart<0?' up':''}"><b>${signe(a.ecart)}</b></td></tr></tbody></table><p class="cap">${m.ecart>0?`Le surplus de ${$$(m.ecart)} est ajouté à ton disponible`:m.ecart<0?`Tu as payé ${$$(-m.ecart)} de ta poche : ce montant est retiré de ton disponible`:'Aucun effet sur ton disponible'} en ${MOIS[st.mo-1]}.</p>`;
 }
 function totaux(l){const r={rev:0,dep:0,epa:0};for(const t of l)if(r[t.type]!=null)r[t.type]+=Math.round(+t.montant||0);return r}
+/* h = écart hors budget ; R et D = revenus et dépenses en comptant un surplus ou un manque, pour les pourcentages */
+function totauxBudget(l){const t=totaux(dansBudget(l)),h=bilanHors(l).ecart,garde=t.rev-t.dep+h;return {...t,h,R:t.rev+Math.max(0,h),D:t.dep+Math.max(0,-h),garde,dispo:garde-t.epa}}
+function montrerEcart(id,h){$(id+'L').hidden=!catsHors().length;$(id).textContent=signe(h)}
 
 /* ---------- rendu ---------- */
 function rendre(){
@@ -1790,15 +1797,15 @@ function rendre(){
   if(st.vue==='categories'){majSous();if(!st.catsDraft)rendreCats();if(!st.annsDraft)rendreAnnEdit();rendreRecEdit()}
 }
 function rendreMois(){
-  let l=txPeriode(st.an,st.mo);const lb=dansBudget(l),t=totaux(lb),dispo=t.rev-t.dep-t.epa;
+  let l=txPeriode(st.an,st.mo);const lb=dansBudget(l),t=totauxBudget(l),dispo=t.dispo;
   $('mNom').textContent=MOIS[st.mo-1]+' '+st.an;
   const d=$('dispo');d.textContent=$$(dispo);d.classList.toggle('neg',dispo<0);
-  $('tRev').textContent=$$(t.rev);$('tDep').textContent=$$(t.dep);$('tEpa').textContent=$$(t.epa);
-  const base=Math.max(t.rev,t.dep+t.epa)||1;
-  const pd=Math.min(t.dep,t.rev||t.dep)/base*100,ps=Math.max(0,Math.min(t.epa,t.rev-t.dep))/base*100,po=Math.max(0,t.dep+t.epa-t.rev)/base*100;
-  $('meter').innerHTML=t.rev||t.dep||t.epa?`<i class="d" style="width:${pd}%"></i><i class="s" style="width:${ps}%"></i><i class="o" style="width:${po}%"></i>`:'';
+  $('tRev').textContent=$$(t.rev);$('tDep').textContent=$$(t.dep);$('tEpa').textContent=$$(t.epa);montrerEcart('tHors',t.h);
+  const base=Math.max(t.R,t.D+t.epa)||1;
+  const pd=Math.min(t.D,t.R||t.D)/base*100,ps=Math.max(0,Math.min(t.epa,t.R-t.D))/base*100,po=Math.max(0,t.D+t.epa-t.R)/base*100;
+  $('meter').innerHTML=t.R||t.D||t.epa?`<i class="d" style="width:${pd}%"></i><i class="s" style="width:${ps}%"></i><i class="o" style="width:${po}%"></i>`:'';
   $('meterCap').textContent=!l.length?'Aucune opération ce mois-ci. Touche + pour commencer, idéalement par ton revenu.'
-    :t.rev?`Tu as utilisé ${Math.round((t.dep+t.epa)/t.rev*100)} % de tes revenus : ${Math.round(t.dep/t.rev*100)} % en dépenses, ${Math.round(t.epa/t.rev*100)} % mis de côté.`
+    :t.rev?`Tu as utilisé ${Math.round((t.D+t.epa)/t.R*100)} % de tes revenus : ${Math.round(t.D/t.R*100)} % en dépenses, ${Math.round(t.epa/t.R*100)} % mis de côté.`
     :'Ajoute ton revenu du mois pour voir ce qui reste.';
   const prov=Math.round(st.anns.reduce((a,x)=>a+(+x.montant||0),0)/12);
   const pf=finMoisPrevue(st.an,st.mo);
@@ -1850,13 +1857,13 @@ function rendreMois(){
 }
 function rendreAnnee(){
   rendreCmp();rendreTags();
-  const tous=txPeriode(st.an),l=dansBudget(tous),t=totaux(l),garde=t.rev-t.dep;
+  const tous=txPeriode(st.an),l=dansBudget(tous),t=totauxBudget(tous),garde=t.garde;
   $('aNom').textContent=st.an;
   const g=$('aGarde');g.textContent=$$(garde);g.classList.toggle('neg',garde<0);
-  $('aRev').textContent=$$(t.rev);$('aDep').textContent=$$(t.dep);$('aEpa').textContent=$$(t.epa);
+  $('aRev').textContent=$$(t.rev);$('aDep').textContent=$$(t.dep);$('aEpa').textContent=$$(t.epa);montrerEcart('aEcart',t.h);
   const mAct=txMoisActifs(l);
-  $('aTaux').textContent=t.rev?`Taux d'épargne : ${Math.round(garde/t.rev*100)} % de tes revenus. Tu en as déjà placé ${$$(t.epa)}${garde-t.epa>0?`, il reste ${$$(garde-t.epa)} disponible à faire fructifier`:''}.`:'Ajoute tes revenus pour voir ton taux d\'épargne.';
-  const mm=[];for(let m=1;m<=12;m++)mm.push(totaux(l.filter(x=>+x.date.slice(5,7)===m)));
+  $('aTaux').textContent=t.rev?`Taux d'épargne : ${Math.round(garde/t.R*100)} % de tes revenus. Tu en as déjà placé ${$$(t.epa)}${garde-t.epa>0?`, il reste ${$$(garde-t.epa)} disponible à faire fructifier`:''}.`:'Ajoute tes revenus pour voir ton taux d\'épargne.';
+  const mm=[];for(let m=1;m<=12;m++)mm.push(totauxBudget(tous.filter(x=>+x.date.slice(5,7)===m)));
   const max=Math.max(1,...mm.map(x=>Math.max(x.rev,x.dep)));
   const ajd=auj();
   graph.annee=mm;dessinerAnnee();
@@ -1869,7 +1876,7 @@ function rendreAnnee(){
 function rendreAnHors(tous){
   $('aHorsB').hidden=!catsHors().length;if($('aHorsB').hidden)return;
   const a=bilanHors(tous),lig=MOIS.map((m,i)=>[m,bilanHors(tous.filter(x=>+x.date.slice(5,7)===i+1))]).filter(([,x])=>x.parC.size);
-  $('aHors').innerHTML=lig.length?`<table class="cmp"><thead><tr><th>Mois</th><th class="n">Reçu</th><th class="n">Dépensé</th><th class="n">Écart</th></tr></thead><tbody>${lig.map(([m,x])=>`<tr><td>${m}</td><td class="n">${$$(x.rev)}</td><td class="n">${$$(x.dep)}</td><td class="n${x.ecart<0?' up':''}">${signe(x.ecart)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${$$(a.rev)}</b></td><td class="n"><b>${$$(a.dep)}</b></td><td class="n${a.ecart<0?' up':''}"><b>${signe(a.ecart)}</b></td></tr></tbody></table><p class="cap">${motEcart(a.ecart)}. Catégories : ${catsHors().map(c=>esc(c.nom)).join(', ')}. Ces montants ne comptent pas dans les totaux de l'année.</p>`:'<p class="cap">Aucune opération hors budget cette année.</p>';
+  $('aHors').innerHTML=lig.length?`<table class="cmp"><thead><tr><th>Mois</th><th class="n">Reçu</th><th class="n">Dépensé</th><th class="n">Écart</th></tr></thead><tbody>${lig.map(([m,x])=>`<tr><td>${m}</td><td class="n">${$$(x.rev)}</td><td class="n">${$$(x.dep)}</td><td class="n${x.ecart<0?' up':''}">${signe(x.ecart)}</td></tr>`).join('')}<tr><td><b>Total</b></td><td class="n"><b>${$$(a.rev)}</b></td><td class="n"><b>${$$(a.dep)}</b></td><td class="n${a.ecart<0?' up':''}"><b>${signe(a.ecart)}</b></td></tr></tbody></table><p class="cap">${motEcart(a.ecart)}. Catégories : ${catsHors().map(c=>esc(c.nom)).join(', ')}. L'écart est inclus dans ce que tu as gardé cette année.</p>`:'<p class="cap">Aucune opération hors budget cette année.</p>';
 }
 let prevAbonne=null;
 function txAnPrec(){const a=st.an-1;
@@ -1919,7 +1926,7 @@ function pasEchelle(mx){const p=Math.pow(10,Math.floor(Math.log10(mx/3)));return
 const nomsMois=(c,fort)=>ABR.map((x,i)=>`<text x="${c.l+c.gw*i+c.gw/2}" y="${c.H-8}" text-anchor="middle" class="${i===fort?'fort':''}">${c.W<480?x.slice(0,1).toUpperCase():x}</text>`).join('');
 const lignesEch=(c,Y,v0,v1,pas)=>{let g='';for(let v=v0;v<=v1;v+=pas)g+=`<line x1="${c.l}" x2="${c.W-c.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(${v===0&&v0<0?'--mute':'--line'})"/><text x="${c.l-6}" y="${Y(v)+4}" text-anchor="end">${NS(v)}</text>`;return g};
 /* sel : mois affiché (0 à 11) sur l'accueil ; chaque mois se touche alors pour l'afficher */
-function zonesMois(c,mm,sel){return mm.map((x,i)=>{const t=`${MOIS[i]} : revenus ${$$(x.rev)}, dépenses ${$$(x.dep)}, mis de côté ${$$(x.epa)}, gardé ${$$(x.rev-x.dep)}`;return `<g class="moisB" data-m="${i+1}" role="button" tabindex="0" aria-pressed="${i===sel}" aria-label="${t}"><rect class="z" x="${c.l+c.gw*i}" y="0" width="${c.gw}" height="${c.H}" rx="4"/><title>${t}</title></g>`}).join('')}
+function zonesMois(c,mm,sel){return mm.map((x,i)=>{const t=`${MOIS[i]} : revenus ${$$(x.rev)}, dépenses ${$$(x.dep)}, mis de côté ${$$(x.epa)}, ${x.h?`écart hors budget ${signe(x.h)}, `:''}gardé ${$$(x.garde)}`;return `<g class="moisB" data-m="${i+1}" role="button" tabindex="0" aria-pressed="${i===sel}" aria-label="${t}"><rect class="z" x="${c.l+c.gw*i}" y="0" width="${c.gw}" height="${c.H}" rx="4"/><title>${t}</title></g>`}).join('')}
 const fondMois=(c,sel)=>`<rect x="${c.l+c.gw*sel}" y="0" width="${c.gw}" height="${c.H}" rx="4" style="fill:var(--panel)"/>`;
 function barresMois(el,mm,sel){
   const c=cadreMois(el,220),choix=sel!=null,mx=Math.max(1,...mm.map(x=>Math.max(x.rev,x.dep))),pas=pasEchelle(mx),haut=Math.ceil(mx/pas)*pas;
@@ -1930,10 +1937,10 @@ function barresMois(el,mm,sel){
 }
 /* montant gardé, cumulé depuis le premier mois inscrit ; s'arrête au mois actuel ou au dernier mois inscrit */
 function courbeGarde(el,mm,sel){
-  const c=cadreMois(el,220),act=mm.map((x,i)=>x.rev||x.dep?i:-1).filter(i=>i>=0),a=auj();
+  const c=cadreMois(el,220),act=mm.map((x,i)=>x.R||x.D?i:-1).filter(i=>i>=0),a=auj();
   if(!act.length){el.innerHTML='<p class="cap">La courbe apparaîtra avec tes revenus et tes dépenses.</p>';return}
   const cur=st.an===+a.slice(0,4)?+a.slice(5,7)-1:st.an<+a.slice(0,4)?11:-1,fin=Math.max(act.at(-1),cur);
-  let cu=0;const pts=[];for(let i=act[0];i<=fin;i++){cu+=mm[i].rev-mm[i].dep;pts.push([i,cu])}
+  let cu=0;const pts=[];for(let i=act[0];i<=fin;i++){cu+=mm[i].garde;pts.push([i,cu])}
   const vs=pts.map(x=>x[1]),mx=Math.max(0,...vs),mn=Math.min(0,...vs),pas=pasEchelle(Math.max(1,mx-mn)),haut=Math.ceil(mx/pas)*pas,bas=Math.floor(mn/pas)*pas,sp=haut-bas||1;
   const X=i=>c.l+c.gw*i+c.gw/2,Y=v=>c.tp+c.ih-(v-bas)/sp*c.ih,P=pts.map(x=>`${X(x[0])},${Y(x[1])}`).join(' ');
   el.innerHTML=`<svg width="${c.W}" height="${c.H}" viewBox="0 0 ${c.W} ${c.H}" role="group" aria-label="Montant gardé cumulé, mois par mois">${fondMois(c,sel)}${lignesEch(c,Y,bas,haut,pas)}<polygon points="${X(act[0])},${Y(0)} ${P} ${X(fin)},${Y(0)}" style="fill:var(--c3);opacity:.14"/><polyline points="${P}" fill="none" style="stroke:var(--c3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(x=>`<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="${x[0]===sel?6:4}" style="fill:var(--c3);stroke:var(--bg)" stroke-width="2"/>`).join('')}${nomsMois(c,sel)}${zonesMois(c,mm,sel)}</svg>`;
@@ -1946,7 +1953,7 @@ $('cAn').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 function dessinerAnnee(){
   const mm=graph.annee,el=$('aMois');if(!mm)return;
   barresMois(el,mm);
-  const act=mm.map((x,i)=>({i,s:x.rev-x.dep,a:x.rev||x.dep})).filter(x=>x.a);
+  const act=mm.map((x,i)=>({i,s:x.garde,a:x.R||x.D})).filter(x=>x.a);
   if(act.length){const best=act.reduce((a,b)=>b.s>a.s?b:a),pire=act.reduce((a,b)=>b.s<a.s?b:a);$('aNote').textContent=act.length>1?`Meilleur mois : ${MOIS[best.i]} (il est resté ${$$(best.s)}). Mois le plus serré : ${MOIS[pire.i]} (${$$(pire.s)}).`:''}else $('aNote').textContent='';
 }
 function dessinerVN(el0,rows0){
@@ -1966,9 +1973,9 @@ function dessinerVN(el0,rows0){
 /* ---------- accueil et menu ---------- */
 function rendreAccueil(){
   rendreRappels();
-  const l=txPeriode(st.an,st.mo),t=totaux(dansBudget(l)),dispo=t.rev-t.dep-t.epa;
+  const l=txPeriode(st.an,st.mo),t=totauxBudget(l),dispo=t.dispo;
   const d=$('accDispo');d.textContent=$$(dispo);d.classList.toggle('neg',dispo<0);
-  $('accDep').textContent=$$(t.dep);$('accEpa').textContent=$$(t.epa);$('accRev').textContent=$$(t.rev);
+  $('accDep').textContent=$$(t.dep);$('accEpa').textContent=$$(t.epa);$('accRev').textContent=$$(t.rev);montrerEcart('accHors',t.h);
   // jours restants
   const a=auj(),courant=moisCle()===moisCour();
   $('accNom').textContent=MOIS[st.mo-1]+' '+st.an;$('accActuel').hidden=courant;
@@ -1976,10 +1983,10 @@ function rendreAccueil(){
   const nj=new Date(st.an,st.mo,0).getDate(),reste=courant?nj-+a.slice(8,10)+1:0;
   $('accJours').textContent=!t.rev?(l.length?'Ajoute ton revenu du mois pour voir ce qui reste.':''):dispo<0?`Tu as dépassé tes revenus de ${$$(-dispo)} ${courant?'ce mois-ci':'en '+MOIS[st.mo-1]}.`:courant?`Il reste ${reste} jour${reste>1?'s':''} en ${MOIS[st.mo-1]} : environ ${$$(Math.floor(dispo/reste/100)*100)} par jour.`:'';
   // anneau
-  const base=Math.max(t.rev,t.dep+t.epa),R0=46,C=2*Math.PI*R0;
+  const base=Math.max(t.R,t.D+t.epa),R0=46,C=2*Math.PI*R0;
   let arcs='',off=0;
-  if(base){for(const [v,c] of [[Math.min(t.dep,t.rev||t.dep),'var(--ink)'],[Math.max(0,Math.min(t.epa,t.rev-t.dep)),'var(--sav)'],[Math.max(0,t.dep+t.epa-t.rev),'var(--alerte)']]){if(v<=0)continue;const len=v/base*C;arcs+=`<circle cx="60" cy="60" r="${R0}" fill="none" stroke-width="14" style="stroke:${c}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len}}
-  const pc=t.rev?Math.round((t.dep+t.epa)/t.rev*100):null;
+  if(base){for(const [v,c] of [[Math.min(t.D,t.R||t.D),'var(--ink)'],[Math.max(0,Math.min(t.epa,t.R-t.D)),'var(--sav)'],[Math.max(0,t.D+t.epa-t.R),'var(--alerte)']]){if(v<=0)continue;const len=v/base*C;arcs+=`<circle cx="60" cy="60" r="${R0}" fill="none" stroke-width="14" style="stroke:${c}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 60 60)"/>`;off+=len}}
+  const pc=t.rev?Math.round((t.D+t.epa)/t.R*100):null;
   $('accAnneau').innerHTML=`<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="${pc==null?'Aucun revenu inscrit':pc+' % des revenus utilisés'}"><circle cx="60" cy="60" r="${R0}" fill="none" stroke-width="14" style="stroke:var(--soft)"/>${arcs}<text x="60" y="62" text-anchor="middle" style="font:700 22px 'Inter Tight',Inter,sans-serif;fill:var(--ink)">${pc==null?'—':pc+' %'}</text><text x="60" y="80" text-anchor="middle" style="font:11px Inter,sans-serif;fill:var(--mute)">utilisé</text></svg>`;
   // budget
   const parC=new Map();for(const x of l)if(x.type==='dep')parC.set(x.cat,(parC.get(x.cat)||0)+Math.round(+x.montant||0));
@@ -2010,14 +2017,14 @@ function rendreAccueil(){
     <div class="lab" style="margin-top:12px">Valeur nette</div><div class="gros${cur.v<0?' neg':''}">${$$(cur.v)}</div><div class="cap">${prev.n?`${cur.v>=prev.v?'+':'−'}${$$(Math.abs(cur.v-prev.v))} depuis ${MOIS[+moisDecal(m,-1).slice(5,7)-1]}`:`Actifs ${$$(cur.a)} · Dettes ${$$(cur.d)}`}</div>${spark}<a class="voir" href="#comptes">Voir mes comptes →</a>`;
   // l'année
   const hh=htmlHors();$('cHors').innerHTML=hh&&hh+'<a class="voir" href="#annee">Voir mois par mois →</a>';
-  const la=dansBudget(txPeriode(st.an)),ta=totaux(la),garde=ta.rev-ta.dep;
-  const mm=MOIS.map((_,i)=>totaux(la.filter(x=>+x.date.slice(5,7)===i+1))),x=mm[st.mo-1],gm=x.rev-x.dep,actifs=mm.filter(y=>y.rev||y.dep).length;
+  const la=txPeriode(st.an),ta=totauxBudget(la),garde=ta.garde;
+  const mm=MOIS.map((_,i)=>totauxBudget(la.filter(x=>+x.date.slice(5,7)===i+1))),x=mm[st.mo-1],gm=x.garde,actifs=mm.filter(y=>y.R||y.D).length;
   graph.accAn=la.length?mm:null;
   $('cAn').innerHTML=!la.length?'':`<h2>Ton année ${st.an}</h2>
-    <div class="anChif"><div><span>Gardé (revenus − dépenses)</span><b class="${garde<0?'neg':''}">${$$(garde)}</b></div><div><span>Mis de côté</span><b>${$$(ta.epa)}</b></div><div><span>Taux d'épargne</span><b>${ta.rev?Math.round(garde/ta.rev*100)+' %':'—'}</b></div></div>
+    <div class="anChif"><div><span>Gardé (revenus − dépenses${ta.h?', écart hors budget inclus':''})</span><b class="${garde<0?'neg':''}">${$$(garde)}</b></div><div><span>Mis de côté</span><b>${$$(ta.epa)}</b></div><div><span>Taux d'épargne</span><b>${ta.rev?Math.round(garde/ta.R*100)+' %':'—'}</b></div></div>
     <div class="anGr"><div><h3>Ce que tu as gardé, mois après mois</h3><div class="leg">${actifs>1?'Total accumulé depuis le début de l\'année':'La courbe avancera avec chaque nouveau mois'}</div><div id="accCourbe" class="chart"></div></div>
     <div><h3>Revenus et dépenses</h3><div class="leg"><span><i style="background:var(--c1)"></i>Revenus</span><span><i style="background:var(--ink)"></i>Dépenses</span></div><div id="accBar" class="chart"></div></div></div>
-    <p class="anMois"><b>${MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)}</b> : ${$$(x.rev)} de revenus, ${$$(x.dep)} de dépenses, ${gm<0?`${$$(-gm)} de plus que tes revenus`:`${$$(gm)} gardés`}. <span class="cap">Touche un mois pour l'afficher.</span></p>
+    <p class="anMois"><b>${MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)}</b> : ${$$(x.rev)} de revenus, ${$$(x.dep)} de dépenses, ${x.h?`${signe(x.h)} d'écart hors budget, `:''}${gm<0?`${$$(-gm)} de plus que tes revenus`:`${$$(gm)} gardés`}. <span class="cap">Touche un mois pour l'afficher.</span></p>
     <a class="voir" href="#annee">Voir l'année →</a>`;
   dessinerAccAn();
   const pf=finMoisPrevue(st.an,st.mo);
@@ -2135,7 +2142,8 @@ function rendreResume(l,t,parC,parMois,avant){
   if(!l.length){$('resume').innerHTML='';return}
   const P=[],W=[],vus=new Set();
   P.push(`En ${MOIS[mo-1]}, tu as reçu ${$$(t.rev)}, dépensé ${$$(t.dep)} et mis de côté ${$$(t.epa)}.`);
-  if(t.rev){const g=t.rev-t.dep;P.push(g>=0?`Tu as gardé ${Math.round(g/t.rev*100)} % de tes revenus.`:`Tu as dépensé ${$$(-g)} de plus que tes revenus.`)}
+  if(t.h)P.push(t.h>0?`Tes opérations hors budget te laissent ${$$(t.h)} de plus.`:`Tes opérations hors budget t'ont coûté ${$$(-t.h)} de ta poche.`);
+  if(t.rev){const g=t.garde;P.push(g>=0?`Tu as gardé ${Math.round(g/t.R*100)} % de tes revenus.`:`Tu as dépensé ${$$(-g)} de plus que tes revenus.`)}
   const tops=[...parC].sort((a,b)=>b[1]-a[1]);
   if(tops.length)P.push(`Ta plus grosse dépense : ${esc(nomCat(tops[0][0]))} (${$$(tops[0][1])}).`);
   if(avant.length){
@@ -2383,7 +2391,7 @@ function prevusMois(an,mo){
 /* prévision de fin de mois */
 function finMoisPrevue(an,mo){
   const a=auj(),k=an+'-'+pad(mo);if(k<a.slice(0,7))return null;
-  const t=totaux(dansBudget(txPeriode(an,mo))),l=dansBudget(prevusMois(an,mo)).filter(x=>x.type!=='vir');if(!l.length)return null;
+  const t=totaux(txPeriode(an,mo)),l=prevusMois(an,mo).filter(x=>x.type!=='vir');if(!l.length)return null;
   let fin=t.rev-t.dep-t.epa;for(const x of l)fin+=x.type==='rev'?x.montant:-x.montant;
   return {fin,n:l.length};
 }
@@ -2707,15 +2715,15 @@ $('pdOk').onclick=async()=>{
 /* ---------- rapports PDF (1.5) ---------- */
 let rrType='mois';try{rrType=localStorage.getItem('boussole-rr')==='annee'?'annee':'mois'}catch(e){}
 function donneesRapport(){
-  const an=st.an,mo=rrType==='mois'?st.mo:null,l=txPeriode(an,mo),lb=dansBudget(l),t=totaux(lb),k=mo?1:12,ho=bilanHors(l);
+  const an=st.an,mo=rrType==='mois'?st.mo:null,l=txPeriode(an,mo),lb=dansBudget(l),t=totauxBudget(l),k=mo?1:12,ho=bilanHors(l);
   const parT=ty=>{const m=new Map();for(const x of lb)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].map(([id,v])=>({id,nom:nomCat(id),v,b:ty==='dep'?(catDe(id)?.plafond||0)*k:0})).sort((a,b)=>b.v-a.v)};
   const pref=mo?an+'-'+pad(mo)+'-':an+'-';
   const reg=['celi','reer','celiapp'].map(ty=>{const ids=st.cpts.filter(c=>typeDe(c)===ty).map(c=>c.id);let v=0;for(const [,x] of txComptes())if(typeof x.date==='string'&&x.date.startsWith(pref)&&ids.includes(x.vers)&&(x.type==='epa'||x.type==='vir'))v+=Math.round(+x.montant||0);return {nom:{celi:'CELI',reer:'REER',celiapp:'CELIAPP'}[ty],v,n:ids.length}});
   const tg=new Map();for(const x of l)if(x.type==='dep')for(const g of x.tags||[])tg.set(g,(tg.get(g)||0)+Math.round(+x.montant||0));
   const ops=mo?[...l].filter(x=>x.type!=='vir').sort((a,b)=>a.date.localeCompare(b.date)):lb.filter(x=>x.type==='dep').sort((a,b)=>b.montant-a.montant).slice(0,20);
   const d=new Date();
-  return {an,mo,t,dispo:t.rev-t.dep-t.epa,dep:parT('dep'),rev:parT('rev'),epa:parT('epa'),reg,sante:l.filter(x=>x.type==='dep'&&x.cat==='sante').reduce((s,x)=>s+Math.round(+x.montant||0),0),
-    tags:[...tg].sort((a,b)=>b[1]-a[1]),ops,mois:mo?null:MOIS.map((m,i)=>({m,...totaux(dansBudget(txPeriode(an,i+1)))})),
+  return {an,mo,t,dispo:t.dispo,dep:parT('dep'),rev:parT('rev'),epa:parT('epa'),reg,sante:l.filter(x=>x.type==='dep'&&x.cat==='sante').reduce((s,x)=>s+Math.round(+x.montant||0),0),
+    tags:[...tg].sort((a,b)=>b[1]-a[1]),ops,mois:mo?null:MOIS.map((m,i)=>({m,...totauxBudget(txPeriode(an,i+1))})),
     hors:ho.parC.size?[...[...ho.parC].sort((a,b)=>b[1]-a[1]).map(([id,v])=>[nomCat(id),signe(v)]),['Écart',signe(ho.ecart)]]:[],
     titre:mo?MOIS[mo-1]+' '+an:'Année '+an,titreLong:mo?'Bilan de '+MOIS[mo-1]+' '+an:'Bilan de l\'année '+an,
     budget:'Budget : '+(st.mode==='nuage'?nomBud(espace):'Personnel'),produit:d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear(),n:l.length};
@@ -2731,8 +2739,8 @@ function rendreRapport(){
    +tab('Dépenses par catégorie',[['Catégorie'],['Montant',1],['Budget',1],['Part',1]],D.dep.map(x=>[x.nom,$$(x.v),x.b?$$(x.b):'',pct(x.v,D.t.dep)]))
    +tab('Revenus',[['Catégorie'],['Montant',1]],D.rev.map(x=>[x.nom,$$(x.v)]))
    +tab('Épargne',[['Catégorie'],['Montant',1]],D.epa.map(x=>[x.nom,$$(x.v)]))
-   +tab('Hors budget (non compté dans les totaux)',[['Catégorie'],['Montant',1]],D.hors)
-   +(D.mois?tab('Mois par mois',[['Mois'],['Revenus',1],['Dépenses',1],['Épargne',1],['Solde',1]],D.mois.map(x=>[x.m,$$(x.rev),$$(x.dep),$$(x.epa),$$(x.rev-x.dep-x.epa)])):'')
+   +tab('Hors budget (l\'écart est inclus dans le disponible)',[['Catégorie'],['Montant',1]],D.hors)
+   +(D.mois?tab(D.hors.length?'Mois par mois (solde avec écart hors budget)':'Mois par mois',[['Mois'],['Revenus',1],['Dépenses',1],['Épargne',1],['Solde',1]],D.mois.map(x=>[x.m,$$(x.rev),$$(x.dep),$$(x.epa),$$(x.dispo)])):'')
    +tab('Pour tes impôts',[['Élément'],['Montant',1]],[...D.reg.filter(x=>x.n||x.v).map(x=>['Cotisations '+x.nom,$$(x.v)]),...(D.sante?[['Frais de santé (catégorie Santé)',$$(D.sante)]]:[])])
    +tab('Étiquettes',[['Étiquette'],['Dépensé',1]],D.tags.map(([g,v])=>['#'+g,$$(v)]))
    +tab(D.mo?'Opérations du mois':'Plus grosses dépenses de l\'année',[['Date'],['Catégorie'],['Note'],['Montant',1]],D.ops.map(x=>[x.date,nomCat(x.cat)+(horsBudget(x)?' (hors budget)':''),x.note||'',(x.type==='rev'?'+ ':x.type==='epa'?'→ ':'− ')+$$(x.montant)]));
@@ -2761,8 +2769,8 @@ function creerPDF(D){
   if(D.dep.length)table('Dépenses par catégorie',[['Catégorie',250],['Montant',90,1],['Budget',90,1],['Part',86,1]],[...D.dep.map(x=>[x.nom,$$(x.v),x.b?$$(x.b):'',pct(x.v,D.t.dep)]),['Total',$$(D.t.dep),tot(D.dep,x=>x.b)?$$(tot(D.dep,x=>x.b)):'','100 %']],1);
   if(D.rev.length)table('Revenus',[['Catégorie',426],['Montant',90,1]],[...D.rev.map(x=>[x.nom,$$(x.v)]),['Total',$$(D.t.rev)]],1);
   if(D.epa.length)table('Épargne',[['Catégorie',426],['Montant',90,1]],[...D.epa.map(x=>[x.nom,$$(x.v)]),['Total',$$(D.t.epa)]],1);
-  if(D.hors.length)table('Hors budget (non compté dans les totaux)',[['Catégorie',426],['Montant',90,1]],D.hors,1);
-  if(D.mois)table('Mois par mois',[['Mois',116],['Revenus',100,1],['Dépenses',100,1],['Épargne',100,1],['Solde',100,1]],[...D.mois.map(x=>[x.m,$$(x.rev),$$(x.dep),$$(x.epa),$$(x.rev-x.dep-x.epa)]),['Total',$$(D.t.rev),$$(D.t.dep),$$(D.t.epa),$$(D.dispo)]],1);
+  if(D.hors.length)table('Hors budget (l\'écart est inclus dans le disponible)',[['Catégorie',426],['Montant',90,1]],D.hors,1);
+  if(D.mois)table(D.hors.length?'Mois par mois (solde avec écart hors budget)':'Mois par mois',[['Mois',116],['Revenus',100,1],['Dépenses',100,1],['Épargne',100,1],['Solde',100,1]],[...D.mois.map(x=>[x.m,$$(x.rev),$$(x.dep),$$(x.epa),$$(x.dispo)]),['Total',$$(D.t.rev),$$(D.t.dep),$$(D.t.epa),$$(D.dispo)]],1);
   const imp=[...D.reg.filter(x=>x.n||x.v).map(x=>['Cotisations '+x.nom,$$(x.v)]),...(D.sante?[['Frais de santé (catégorie Santé)',$$(D.sante)]]:[])];
   if(imp.length){table('Pour tes impôts',[['Élément',426],['Montant',90,1]],imp);if(y-14<M+20)page();T(M,y,'Montants inscrits dans Horizon. Pour ta déclaration, fie-toi aux reçus officiels de tes institutions.',8.5,false,'l',.4);y-=14}
   if(D.tags.length)table('Étiquettes',[['Étiquette',426],['Dépensé',90,1]],D.tags.map(([g,v])=>['#'+g,$$(v)]));
@@ -2846,15 +2854,15 @@ let aiMsgs=[],aiBusy=false,aiCtrl=null;
 const AISUG=['Où est-ce que je dépense le plus ce mois-ci ?','Trouve des façons d\'économiser 200 $ par mois','Compare ce mois-ci avec le mois passé','Est-ce que je vais finir le mois dans le positif ?','Combien me coûtent mes abonnements par année ?'];
 const d$=c=>Math.round(c)/100;
 function txAn(an){if(an===st.an)return txPeriode(an);if(an===st.an-1){const l=txAnPrec();return l?l.map(x=>({...x})):null}return null}
-function resumeListe(tous){const l=dansBudget(tous),h=bilanHors(tous),t=totaux(l),pc=(ty)=>{const m=new Map();for(const x of l)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].sort((a,b)=>b[1]-a[1]).map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))};
-  return {revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa),disponible:d$(t.rev-t.dep-t.epa),nb_operations:tous.length,depenses_par_categorie:pc('dep'),revenus_par_categorie:pc('rev'),epargne_par_categorie:pc('epa'),...(h.parC.size?{hors_budget:{recu:d$(h.rev),depense:d$(h.dep),ecart:d$(h.ecart),par_categorie:[...h.parC].map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))}}:{})}}
+function resumeListe(tous){const l=dansBudget(tous),h=bilanHors(tous),t=totauxBudget(tous),pc=(ty)=>{const m=new Map();for(const x of l)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].sort((a,b)=>b[1]-a[1]).map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))};
+  return {revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa),disponible:d$(t.dispo),nb_operations:tous.length,depenses_par_categorie:pc('dep'),revenus_par_categorie:pc('rev'),epargne_par_categorie:pc('epa'),...(h.parC.size?{hors_budget:{recu:d$(h.rev),depense:d$(h.dep),ecart:d$(h.ecart),par_categorie:[...h.parC].map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))}}:{})}}
 const AITOOLS=[
  {name:'abonnements_detectes',description:'Abonnements et dépenses récurrentes repérés automatiquement, avec leur fréquence, leur coût par mois et par année et les hausses de prix.',inputSchema:{type:'object',properties:{}},execute:()=>detecterRec().filter(x=>!x.ign).map(x=>({nom:x.nom,categorie:nomCat(x.cat),frequence:FREQ[x.freq][0],montant:d$(x.montant),par_mois:d$(x.parMois),par_annee:d$(x.parAn),dernier_paiement:x.dernier,hausse_recente:x.hausse?d$(x.hausse):0}))},
  {name:'resume_periode',description:'Totaux d\'un mois ou d\'une année : revenus, dépenses, épargne, disponible et montants par catégorie. Années accessibles : l\'année en cours et la précédente.',inputSchema:{type:'object',properties:{annee:{type:'integer'},mois:{type:'integer',minimum:1,maximum:12,description:'Laisser vide pour toute l\'année'}},required:['annee']},
   execute:({annee,mois})=>{const l=txAn(+annee);if(!l)throw new Error(+annee===st.an-1?'Données de l\'an dernier en chargement, réessaie.':'Seules l\'année en cours et la précédente sont accessibles.');const f=mois?l.filter(x=>x.date?.slice(5,7)===pad(mois)):l;
    const r=resumeListe(f);if(mois){const k=mois&&+annee===+auj().slice(0,4)?1:1;r.budgets=catsBudgetees().map(c=>({categorie:c.nom,budget_mensuel:d$(c.plafond)}))}return {periode:mois?MOIS[mois-1]+' '+annee:String(annee),...r}}},
  {name:'par_mois',description:'Revenus, dépenses et épargne pour chacun des 12 mois d\'une année.',inputSchema:{type:'object',properties:{annee:{type:'integer'}},required:['annee']},
-  execute:({annee})=>{const l=txAn(+annee);if(!l)throw new Error('Année non accessible.');return MOIS.map((m,i)=>{const t=totaux(dansBudget(l.filter(x=>x.date?.slice(5,7)===pad(i+1))));return {mois:m,revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa)}})}},
+  execute:({annee})=>{const l=txAn(+annee);if(!l)throw new Error('Année non accessible.');return MOIS.map((m,i)=>{const t=totauxBudget(l.filter(x=>x.date?.slice(5,7)===pad(i+1)));return {mois:m,revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa),...(t.h?{ecart_hors_budget:d$(t.h)}:{}),disponible:d$(t.dispo)}})}},
  {name:'chercher_operations',description:'Liste d\'opérations filtrées (les plus récentes d\'abord), avec leur total.',inputSchema:{type:'object',properties:{du:{type:'string',description:'AAAA-MM-JJ'},au:{type:'string',description:'AAAA-MM-JJ'},categorie:{type:'string',description:'Nom de catégorie'},texte:{type:'string',description:'Mot dans la note'},type:{type:'string',enum:['dep','rev','epa','vir']},montant_min:{type:'number'},limite:{type:'integer',maximum:60}}},
   execute:(o)=>{const ans=new Set([st.an]);if(o.du&&+o.du.slice(0,4)<st.an)ans.add(st.an-1);let l=[];for(const a of ans){const x=txAn(a);if(x)l=l.concat(x)}
    const cn=o.categorie?norm(o.categorie):'',tx=o.texte?norm(o.texte):'';
@@ -2876,7 +2884,7 @@ const AITOOLS=[
 const AIINSTR=`Tu es l'assistant budgétaire d'Horizon, une appli personnelle de budget et d'épargne au Québec. Réponds en français québécois simple, en tutoyant, de façon brève et concrète : quelques phrases ou une courte liste à puces, avec les montants importants en **gras**.
 Consulte toujours les outils avant de donner un chiffre ; n'invente jamais de montant. Montants en dollars canadiens, au format 1 234,56 $.
 Quand on te demande des économies, appuie-toi sur les catégories les plus chères, les budgets dépassés, les hausses par rapport aux mois précédents, les abonnements et les paiements récurrents, puis propose 2 à 4 actions précises avec l'économie estimée par mois.
-Tu ne peux rien modifier dans l'appli : si on te le demande, explique où le faire. Ne recommande pas d'acheter des placements précis ; tu peux expliquer des notions générales (CELI, REER, fonds d'urgence). Certaines catégories peuvent être hors budget (ex. voyage payé par l'employeur) : leurs montants sont dans hors_budget et ne comptent ni dans les totaux, ni dans le disponible.
+Tu ne peux rien modifier dans l'appli : si on te le demande, explique où le faire. Ne recommande pas d'acheter des placements précis ; tu peux expliquer des notions générales (CELI, REER, fonds d'urgence). Certaines catégories peuvent être hors budget (ex. voyage payé par l'employeur) : leurs montants sont dans hors_budget, pas dans les revenus ni les dépenses. Seul leur écart (reçu − dépensé) est inclus dans le disponible.
 Si une donnée manque, dis-le simplement.`;
 function fmtAI(t){
   const L=esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split('\n');let h='',ul=false;

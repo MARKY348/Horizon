@@ -51,23 +51,27 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
     await E(p, id => ecrireTx('d', {...st.tx.get('d'), cat: id}), per.id);
     // Accueil
     await aller(p, 'accueil');
-    v(await N(p, '#accDispo') === '2 800 $' && await N(p, '#accRev') === '3 000 $' && await N(p, '#accDep') === '200 $', 'disponible = salaire − épicerie');
+    v(await N(p, '#accDispo') === '3 200 $' && await N(p, '#accHors') === '+ 400 $' && await N(p, '#accRev') === '3 000 $' && await N(p, '#accDep') === '200 $', 'disponible = salaire − épicerie + surplus de per diem');
     const h = await N(p, '#cHors');
     v(/Revenu per diem\+ 1 200 \$\+ 1 200 \$/.test(h) && /Voyage travail− 800 \$− 1 100 \$/.test(h) && /Écart\+ 400 \$\+ 100 \$/.test(h), 'écart : + 400 $ en décembre, + 100 $ en 2026');
-    v(/2 700 \$/.test(await N(p, '#accPrev')), 'prévision : sans la dépense prévue hors budget');
+    v(/3 050 \$/.test(await N(p, '#accPrev')), 'prévision : toutes les opérations prévues');
     v(!/Voyage travail/.test(await N(p, '#cBud')), 'budget du mois : sans la catégorie exclue');
     v(await solde() === avant, 'solde du compte inchangé');
     await photo(p, l + '-accueil');
     await aller(p, 'mois');
-    v(await N(p, '#dispo') === '2 800 $' && !/Voyage/.test(await N(p, '#parCat')) && /hors budget/.test(await N(p, '#ops')) && /Écart\+ 400 \$/.test(await N(p, '#mHors')), 'page Mois : totaux, opérations marquées et écart');
+    v(await N(p, '#dispo') === '3 200 $' && await N(p, '#tHors') === '+ 400 $' && await N(p, '#tDep') === '200 $' && !/Voyage/.test(await N(p, '#parCat')) && /hors budget/.test(await N(p, '#ops')) && /Écart\+ 400 \$/.test(await N(p, '#mHors')), 'page Mois : totaux, opérations marquées et écart');
     await p.selectOption('#fc', 'voy'); v(/1 100 \$ de dépenses/.test(await N(p, '#res')), 'filtre sur la catégorie : total réel'); await p.selectOption('#fc', '');
     await photo(p, l + '-mois');
     await aller(p, 'annee');
-    v(await N(p, '#aGarde') === '2 800 $' && /novembre0 \$300 \$− 300 \$/.test(await N(p, '#aHors')) && /Total1 200 \$1 100 \$\+ 100 \$/.test(await N(p, '#aHors')), 'page Année : écart mois par mois');
+    v(await N(p, '#aGarde') === '2 900 $' && await N(p, '#aEcart') === '+ 100 $' && /novembre0 \$300 \$− 300 \$/.test(await N(p, '#aHors')) && /Total1 200 \$1 100 \$\+ 100 \$/.test(await N(p, '#aHors')), 'page Année : écart mois par mois');
     await photo(p, l + '-annee');
     await aller(p, 'rapports'); const r = await N(p, '#rrApercu');
-    v(/Hors budget \(non compté/.test(r) && /Écart\+ 400 \$/.test(r) && await E(p, () => creerPDF(donneesRapport()).length > 1000), 'rapport et PDF');
+    v(/Disponible3 200 \$/.test(r) && /Hors budget \(l'écart est inclus/.test(r) && /Écart\+ 400 \$/.test(r) && await E(p, () => creerPDF(donneesRapport()).length > 1000), 'rapport et PDF');
     v(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'aucun débordement');
+    // Mois où le voyage a coûté plus que le per diem
+    await aller(p, 'accueil'); await p.click('#accPrec'); await p.waitForTimeout(200);
+    v(/^[-−] ?300 \$$/.test(await N(p, '#accDispo')), 'écart négatif : retiré du disponible de novembre');
+    v(/payé 300 \$ de ta poche/.test(await N(p, '#cHors')), 'écart négatif : expliqué');
     // Retour en arrière
     await aller(p, 'categories'); await p.click('label:has(#ch-voy)'); await p.click('label:has(#ch-' + per.id + ')'); await p.click('#catSave'); await p.waitForTimeout(200); await aller(p, 'accueil');
     v(await N(p, '#accDispo') === '3 200 $' && await N(p, '#cHors') === '' && await p.evaluate(() => [...B.operations.values()].filter(o => !o.supprime).length) === 5, 'recoché : chiffres de départ, aucune opération perdue');

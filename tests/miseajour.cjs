@@ -11,7 +11,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
 (async () => {
   const srv = http.createServer((q, r) => { const f = q.url.split('?')[0]; if (f === '/') { r.writeHead(200, {'content-type': 'text/html'}); return r.end(page); } if (f === '/version.json') { r.writeHead(200); return r.end(fs.readFileSync(path.join(RACINE, 'version.json'))); } r.writeHead(404); r.end(); }).listen(0);
   const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch();
-  const ouvrir = async () => { const p = await (await b.newContext()).newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; }); await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); await p.route(/googleapis|gstatic/, r => r.abort()); return p; };
+  const ouvrir = async () => { const p = await (await b.newContext({locale: 'fr-CA'})).newPage(); p.setDefaultTimeout(5000); p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; }); await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); await p.route(/googleapis|gstatic/, r => r.abort()); return p; };
   const ver = p => p.textContent('.ver'), operations = p => p.evaluate(() => JSON.stringify(JSON.parse(localStorage['mon-budget-v1'] || '{}').tx || null));
   // Données saisies sans compte dans une ancienne version : gardées, puis proposées après la connexion
   const p = await ouvrir(); await p.setViewportSize({width: 390, height: 844}); await p.goto(url); await p.waitForTimeout(500); const avant = await ver(p);

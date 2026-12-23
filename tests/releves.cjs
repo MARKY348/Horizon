@@ -72,7 +72,7 @@ R['mise en page inconnue, sans titres : demande de confirmer'] = {
   const url = `http://localhost:${srv.address().port}/`, b = await chromium.launch();
   const g = await b.newPage();
   const pdf = async (pages, extra = '') => { await g.setContent(`<style>@page{size:612pt 792pt;margin:0}body{margin:0;font:8pt Arial,sans-serif}section{position:relative;width:612pt;height:791pt;overflow:hidden;break-after:page}i{position:absolute;font-style:normal;white-space:pre}</style>${pages.map(p => `<section>${p.map(([x, y, t, d]) => `<i style="top:${y}pt;${d ? `right:${612 - x}pt` : `left:${x}pt`}">${t.replace(/&/g, '&amp;')}</i>`).join('')}</section>`).join('')}${extra}`); return g.pdf({preferCSSPageSize: true, printBackground: true}); };
-  const p = await (await b.newContext({viewport: {width: 390, height: 844}, deviceScaleFactor: 2})).newPage(); p.setDefaultTimeout(15000);
+  const p = await (await b.newContext({locale: 'fr-CA', viewport: {width: 390, height: 844}, deviceScaleFactor: 2})).newPage(); p.setDefaultTimeout(15000);
   p.on('pageerror', e => { console.log('ERREUR PAGE', e.message); rates++; });
   p.on('request', q => { if (!q.url().startsWith(url) && !/^(data|blob):/.test(q.url())) demandes.push('EXTERNE ' + q.url()); });
   await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); await p.route(/googleapis|gstatic/, r => r.abort());

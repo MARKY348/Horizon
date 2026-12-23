@@ -89,6 +89,25 @@ header{position:sticky;top:0;z-index:8;background:var(--bg)}
 .carte .mini2{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
 .carte .mini2:last-of-type{border-bottom:0}
 .carte .mini2 b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cartes{grid-auto-flow:dense}
+#cAn{grid-column:1/-1;padding:20px 20px 16px}
+#cAn h2{font-size:20px}
+.anChif{display:flex;flex-wrap:wrap;gap:8px 36px;margin:10px 0 16px}
+.anChif span{font-size:14px;color:var(--mute)}
+.anChif b{display:block;font-size:20px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.anChif div:first-child b{font-size:34px;font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.anChif div{display:flex;flex-direction:column;justify-content:flex-end}
+.anChif b.neg{color:var(--redink)}
+.anGr{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:20px 32px}
+.anGr>div{min-width:0}
+.anGr h3{font-size:15px;font-weight:600;margin:0 0 6px}
+.anGr .leg{min-height:20px;margin:0 0 6px}
+.anGr .leg span::before{content:none}
+.anMois{margin:12px 0 0;font-size:15px}
+.chart .moisB{cursor:pointer;outline:none}
+.chart .moisB rect.z{fill:transparent}
+.chart .moisB:hover rect.z,.chart .moisB:focus-visible rect.z{fill:var(--ink);opacity:.07}
+.chart .moisB:focus-visible rect.z{stroke:var(--ink);stroke-width:2}
 .carte .spark{display:block;width:100%;height:52px;margin-top:6px}
 .carte ul{list-style:none;padding:0;margin:6px 0 0}
 .carte li{display:flex;gap:12px;justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -514,7 +533,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.15.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.16.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -561,6 +580,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap acc">
     <div id="accAlerte"></div>
     <div id="accRap"></div>
+    <div class="per"><button class="ico" id="accPrec" aria-label="Mois précédent">‹</button><b id="accNom" aria-live="polite"></b><button class="ico" id="accSuiv" aria-label="Mois suivant">›</button><button type="button" class="lien" id="accActuel" hidden>Mois actuel</button></div>
     <div class="acchero">
       <div>
         <div class="lab" id="accLab">Disponible ce mois-ci</div>
@@ -918,6 +938,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.16.0 · 22 décembre 2026</h3>
+    <ul><li>L'accueil s'ouvre toujours sur le mois actuel, même après avoir regardé un autre mois ailleurs.</li><li>Les flèches en haut de l'accueil changent de mois directement. « Mois actuel » te ramène à aujourd'hui.</li><li>Une opération ajoutée depuis l'accueil avec la date d'un autre mois ne change plus le mois affiché : le message indique dans quel mois elle est rangée.</li><li>Le bloc de l'année est plus grand et montre l'évolution : ce que tu as gardé, mois après mois, et tes revenus et dépenses. Touche un mois dans un graphique pour l'afficher.</li></ul>
     <h3>Version 1.15.0 · 22 décembre 2026</h3>
     <ul><li>Les relevés PDF de ta banque s'importent directement (Réglages, Importer), en plus des fichiers CSV.</li><li>Le fichier est lu sur ton appareil et n'est envoyé nulle part. Horizon ne garde que la date, la description et le montant de chaque opération. Les numéros de carte, de téléphone et de référence sont retirés des descriptions.</li><li>Tu peux corriger la description et la catégorie de chaque ligne avant d'importer. Si la mise en page est inconnue, Horizon te demande de confirmer les colonnes.</li><li>Les paiements de carte de crédit sont décochés pour ne pas compter la même dépense deux fois.</li></ul>
     <h3>Version 1.14.0 · 22 décembre 2026</h3>
@@ -1084,7 +1106,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.15.0';
+const VERSION='1.16.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements'];
@@ -1638,16 +1660,38 @@ function dessinerDonut(){
   const arcs=g.l.map(x=>{const f=x.v/g.tot,len=Math.max(0,f*C-2);const a=`<circle cx="90" cy="90" r="${R0}" fill="none" stroke-width="22" style="stroke:${couleurCat(x.id)}" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 90 90)"><title>${esc(x.nom)} : ${$$(x.v)} (${Math.round(f*100)} %)</title></circle>`;off+=f*C;return a}).join('');
   el.innerHTML=`<svg width="180" height="180" viewBox="0 0 180 180" role="img" aria-label="Répartition des dépenses du mois">${arcs}<text x="90" y="86" text-anchor="middle" style="font:700 22px 'Inter Tight',Inter,sans-serif;fill:var(--ink)">${esc($$(g.tot))}</text><text x="90" y="108" text-anchor="middle" style="font:13px Inter,sans-serif;fill:var(--mute)">dépensés</text></svg>`;
 }
+const cadreMois=(el,H)=>{const W=Math.max(280,el.clientWidth||600),l=46,r=8,tp=10,b=26;return {W,H,l,r,tp,ih:H-tp-b,gw:(W-l-r)/12}};
+function pasEchelle(mx){const p=Math.pow(10,Math.floor(Math.log10(mx/3)));return [1,2,2.5,5,10].map(k=>k*p).find(v=>mx/v<=4)||p*10}
+const nomsMois=(c,fort)=>ABR.map((x,i)=>`<text x="${c.l+c.gw*i+c.gw/2}" y="${c.H-8}" text-anchor="middle" class="${i===fort?'fort':''}">${c.W<480?x.slice(0,1).toUpperCase():x}</text>`).join('');
+const lignesEch=(c,Y,v0,v1,pas)=>{let g='';for(let v=v0;v<=v1;v+=pas)g+=`<line x1="${c.l}" x2="${c.W-c.r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(${v===0&&v0<0?'--mute':'--line'})"/><text x="${c.l-6}" y="${Y(v)+4}" text-anchor="end">${NS(v)}</text>`;return g};
+/* sel : mois affiché (0 à 11) sur l'accueil ; chaque mois se touche alors pour l'afficher */
+function zonesMois(c,mm,sel){return mm.map((x,i)=>{const t=`${MOIS[i]} : revenus ${$$(x.rev)}, dépenses ${$$(x.dep)}, mis de côté ${$$(x.epa)}, gardé ${$$(x.rev-x.dep)}`;return `<g class="moisB" data-m="${i+1}" role="button" tabindex="0" aria-pressed="${i===sel}" aria-label="${t}"><rect class="z" x="${c.l+c.gw*i}" y="0" width="${c.gw}" height="${c.H}" rx="4"/><title>${t}</title></g>`}).join('')}
+const fondMois=(c,sel)=>`<rect x="${c.l+c.gw*sel}" y="0" width="${c.gw}" height="${c.H}" rx="4" style="fill:var(--panel)"/>`;
+function barresMois(el,mm,sel){
+  const c=cadreMois(el,220),choix=sel!=null,mx=Math.max(1,...mm.map(x=>Math.max(x.rev,x.dep))),pas=pasEchelle(mx),haut=Math.ceil(mx/pas)*pas;
+  const Y=v=>c.tp+c.ih-v/haut*c.ih,bw=Math.min(14,c.gw*0.34);
+  const a=auj(),cur=st.an===+a.slice(0,4)?+a.slice(5,7)-1:-1;
+  const bars=mm.map((x,i)=>{const cx=c.l+c.gw*i+c.gw/2;return `<rect x="${cx-bw-1}" y="${Y(x.rev)}" width="${bw}" height="${Math.max(0,c.tp+c.ih-Y(x.rev))}" rx="2" style="fill:var(--c1)"><title>${MOIS[i]} : revenus ${$$(x.rev)}</title></rect><rect x="${cx+1}" y="${Y(x.dep)}" width="${bw}" height="${Math.max(0,c.tp+c.ih-Y(x.dep))}" rx="2" style="fill:var(--ink)"><title>${MOIS[i]} : dépenses ${$$(x.dep)}, reste ${$$(x.rev-x.dep)}</title></rect>`}).join('');
+  el.innerHTML=`<svg width="${c.W}" height="${c.H}" viewBox="0 0 ${c.W} ${c.H}" role="${choix?'group':'img'}" aria-label="Revenus et dépenses par mois">${choix?fondMois(c,sel):''}${lignesEch(c,Y,0,haut,pas)}${bars}${nomsMois(c,choix?sel:cur)}${choix?zonesMois(c,mm,sel):''}</svg>`;
+}
+/* montant gardé, cumulé depuis le premier mois inscrit ; s'arrête au mois actuel ou au dernier mois inscrit */
+function courbeGarde(el,mm,sel){
+  const c=cadreMois(el,220),act=mm.map((x,i)=>x.rev||x.dep?i:-1).filter(i=>i>=0),a=auj();
+  if(!act.length){el.innerHTML='<p class="cap">La courbe apparaîtra avec tes revenus et tes dépenses.</p>';return}
+  const cur=st.an===+a.slice(0,4)?+a.slice(5,7)-1:st.an<+a.slice(0,4)?11:-1,fin=Math.max(act.at(-1),cur);
+  let cu=0;const pts=[];for(let i=act[0];i<=fin;i++){cu+=mm[i].rev-mm[i].dep;pts.push([i,cu])}
+  const vs=pts.map(x=>x[1]),mx=Math.max(0,...vs),mn=Math.min(0,...vs),pas=pasEchelle(Math.max(1,mx-mn)),haut=Math.ceil(mx/pas)*pas,bas=Math.floor(mn/pas)*pas,sp=haut-bas||1;
+  const X=i=>c.l+c.gw*i+c.gw/2,Y=v=>c.tp+c.ih-(v-bas)/sp*c.ih,P=pts.map(x=>`${X(x[0])},${Y(x[1])}`).join(' ');
+  el.innerHTML=`<svg width="${c.W}" height="${c.H}" viewBox="0 0 ${c.W} ${c.H}" role="group" aria-label="Montant gardé cumulé, mois par mois">${fondMois(c,sel)}${lignesEch(c,Y,bas,haut,pas)}<polygon points="${X(act[0])},${Y(0)} ${P} ${X(fin)},${Y(0)}" style="fill:var(--c3);opacity:.14"/><polyline points="${P}" fill="none" style="stroke:var(--c3)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(x=>`<circle cx="${X(x[0])}" cy="${Y(x[1])}" r="${x[0]===sel?6:4}" style="fill:var(--c3);stroke:var(--bg)" stroke-width="2"/>`).join('')}${nomsMois(c,sel)}${zonesMois(c,mm,sel)}</svg>`;
+  return pts;
+}
+function dessinerAccAn(){const mm=graph.accAn;if(!mm||!$('accBar'))return;courbeGarde($('accCourbe'),mm,st.mo-1);barresMois($('accBar'),mm,st.mo-1)}
+function choisirMoisAn(e){const g=e.target.closest('[data-m]');if(!g)return;const m=+g.dataset.m,ch=g.closest('.chart').id;allerMois(st.an,m);rendre();if(e.type==='keydown')$(ch).querySelector(`[data-m="${m}"]`)?.focus()}
+$('cAn').addEventListener('click',choisirMoisAn);
+$('cAn').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('[data-m]')){e.preventDefault();choisirMoisAn(e)}});
 function dessinerAnnee(){
   const mm=graph.annee,el=$('aMois');if(!mm)return;
-  const W=Math.max(280,el.clientWidth||600),H=220,l=46,r=8,tp=10,b=26,ih=H-tp-b,iw=W-l-r;
-  const mx=Math.max(1,...mm.map(x=>Math.max(x.rev,x.dep)));
-  const st0=Math.pow(10,Math.floor(Math.log10(mx/3)));const pas=[1,2,2.5,5,10].map(k=>k*st0).find(v=>mx/v<=4)||st0*10;const top_=Math.ceil(mx/pas)*pas;
-  const Y=v=>tp+ih-v/top_*ih,gw=iw/12,bw=Math.min(14,gw*0.34);
-  const a=auj(),cur=st.an===+a.slice(0,4)?+a.slice(5,7)-1:-1;
-  let g='';for(let v=0;v<=top_;v+=pas)g+=`<line x1="${l}" x2="${W-r}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--line)"/><text x="${l-6}" y="${Y(v)+4}" text-anchor="end">${NS(v)}</text>`;
-  const bars=mm.map((x,i)=>{const cx=l+gw*i+gw/2;return `<rect x="${cx-bw-1}" y="${Y(x.rev)}" width="${bw}" height="${Math.max(0,tp+ih-Y(x.rev))}" rx="2" style="fill:var(--c1)"><title>${MOIS[i]} : revenus ${$$(x.rev)}</title></rect><rect x="${cx+1}" y="${Y(x.dep)}" width="${bw}" height="${Math.max(0,tp+ih-Y(x.dep))}" rx="2" style="fill:var(--ink)"><title>${MOIS[i]} : dépenses ${$$(x.dep)}, reste ${$$(x.rev-x.dep)}</title></rect><text x="${cx}" y="${H-8}" text-anchor="middle" class="${i===cur?'fort':''}">${W<480?ABR[i].slice(0,1).toUpperCase():ABR[i]}</text>`}).join('');
-  el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Revenus et dépenses par mois">${g}${bars}</svg>`;
+  barresMois(el,mm);
   const act=mm.map((x,i)=>({i,s:x.rev-x.dep,a:x.rev||x.dep})).filter(x=>x.a);
   if(act.length){const best=act.reduce((a,b)=>b.s>a.s?b:a),pire=act.reduce((a,b)=>b.s<a.s?b:a);$('aNote').textContent=act.length>1?`Meilleur mois : ${MOIS[best.i]} (il est resté ${$$(best.s)}). Mois le plus serré : ${MOIS[pire.i]} (${$$(pire.s)}).`:''}else $('aNote').textContent='';
 }
@@ -1663,19 +1707,20 @@ function dessinerVN(el0,rows0){
   const last=rows.at(-1);
   el.innerHTML=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Évolution de la valeur nette">${z}<polygon points="${X(0)},${Y(mn)} ${pts} ${X(rows.length-1)},${Y(mn)}" style="fill:var(--cepa);opacity:.15"/><polyline points="${pts}" fill="none" style="stroke:var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>${rows.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x[1])}" r="3.5" style="fill:var(--ink)"><title>${moisAn(x[0])} : ${$$(x[1])}</title></circle>`).join('')}<text x="${X(rows.length-1)}" y="${Y(last[1])-10}" text-anchor="end" class="fort">${esc($$(last[1]))}</text><text x="${X(0)}" y="${H-6}">${ABR[+rows[0][0].slice(5,7)-1]} ${rows[0][0].slice(2,4)}</text><text x="${W-r}" y="${H-6}" text-anchor="end">${ABR[+last[0].slice(5,7)-1]} ${last[0].slice(2,4)}</text></svg>`;
 }
-{const roA=new ResizeObserver(()=>dessinerAnnee());roA.observe($('aMois'));const roV=new ResizeObserver(()=>dessinerVN());roV.observe($('vnHist'))}
+{const roA=new ResizeObserver(()=>dessinerAnnee());roA.observe($('aMois'));const roV=new ResizeObserver(()=>dessinerVN());roV.observe($('vnHist'));let lAn=0;const roC=new ResizeObserver(()=>{const w=$('cAn').clientWidth;if(w!==lAn){lAn=w;dessinerAccAn()}});roC.observe($('cAn'))}
 
 /* ---------- accueil et menu ---------- */
 function rendreAccueil(){
   rendreRappels();
   const l=txPeriode(st.an,st.mo),t=totaux(l),dispo=t.rev-t.dep-t.epa;
-  $('accLab').textContent='Disponible en '+MOIS[st.mo-1]+' '+st.an;
   const d=$('accDispo');d.textContent=$$(dispo);d.classList.toggle('neg',dispo<0);
   $('accDep').textContent=$$(t.dep);$('accEpa').textContent=$$(t.epa);$('accRev').textContent=$$(t.rev);
   // jours restants
-  const a=auj(),courant=st.an===+a.slice(0,4)&&st.mo===+a.slice(5,7);
+  const a=auj(),courant=moisCle()===moisCour();
+  $('accNom').textContent=MOIS[st.mo-1]+' '+st.an;$('accActuel').hidden=courant;
+  $('accLab').textContent=courant?'Disponible ce mois-ci':'Disponible en '+MOIS[st.mo-1];
   const nj=new Date(st.an,st.mo,0).getDate(),reste=courant?nj-+a.slice(8,10)+1:0;
-  $('accJours').textContent=!t.rev?(l.length?'Ajoute ton revenu du mois pour voir ce qui reste.':''):dispo<0?`Tu as dépassé tes revenus de ${$$(-dispo)} ce mois-ci.`:courant?`Il reste ${reste} jour${reste>1?'s':''} en ${MOIS[st.mo-1]} : environ ${$$(Math.floor(dispo/reste/100)*100)} par jour.`:'';
+  $('accJours').textContent=!t.rev?(l.length?'Ajoute ton revenu du mois pour voir ce qui reste.':''):dispo<0?`Tu as dépassé tes revenus de ${$$(-dispo)} ${courant?'ce mois-ci':'en '+MOIS[st.mo-1]}.`:courant?`Il reste ${reste} jour${reste>1?'s':''} en ${MOIS[st.mo-1]} : environ ${$$(Math.floor(dispo/reste/100)*100)} par jour.`:'';
   // anneau
   const base=Math.max(t.rev,t.dep+t.epa),R0=46,C=2*Math.PI*R0;
   let arcs='',off=0;
@@ -1711,7 +1756,15 @@ function rendreAccueil(){
     <div class="lab" style="margin-top:12px">Valeur nette</div><div class="gros${cur.v<0?' neg':''}">${$$(cur.v)}</div><div class="cap">${prev.n?`${cur.v>=prev.v?'+':'−'}${$$(Math.abs(cur.v-prev.v))} depuis ${MOIS[+moisDecal(m,-1).slice(5,7)-1]}`:`Actifs ${$$(cur.a)} · Dettes ${$$(cur.d)}`}</div>${spark}<a class="voir" href="#comptes">Voir mes comptes →</a>`;
   // l'année
   const la=txPeriode(st.an),ta=totaux(la),garde=ta.rev-ta.dep;
-  $('cAn').innerHTML=!la.length?'':`<h2>Année ${st.an}</h2><div class="mini2"><span>Gardé (revenus − dépenses)</span><b class="${garde<0?'neg':''}">${$$(garde)}</b></div><div class="mini2"><span>Mis de côté</span><b>${$$(ta.epa)}</b></div><div class="mini2"><span>Taux d'épargne</span><b>${ta.rev?Math.round(garde/ta.rev*100)+' %':'—'}</b></div><a class="voir" href="#annee">Voir l'année →</a>`;
+  const mm=MOIS.map((_,i)=>totaux(la.filter(x=>+x.date.slice(5,7)===i+1))),x=mm[st.mo-1],gm=x.rev-x.dep,actifs=mm.filter(y=>y.rev||y.dep).length;
+  graph.accAn=la.length?mm:null;
+  $('cAn').innerHTML=!la.length?'':`<h2>Ton année ${st.an}</h2>
+    <div class="anChif"><div><span>Gardé (revenus − dépenses)</span><b class="${garde<0?'neg':''}">${$$(garde)}</b></div><div><span>Mis de côté</span><b>${$$(ta.epa)}</b></div><div><span>Taux d'épargne</span><b>${ta.rev?Math.round(garde/ta.rev*100)+' %':'—'}</b></div></div>
+    <div class="anGr"><div><h3>Ce que tu as gardé, mois après mois</h3><div class="leg">${actifs>1?'Total accumulé depuis le début de l\'année':'La courbe avancera avec chaque nouveau mois'}</div><div id="accCourbe" class="chart"></div></div>
+    <div><h3>Revenus et dépenses</h3><div class="leg"><span><i style="background:var(--c1)"></i>Revenus</span><span><i style="background:var(--ink)"></i>Dépenses</span></div><div id="accBar" class="chart"></div></div></div>
+    <p class="anMois"><b>${MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)}</b> : ${$$(x.rev)} de revenus, ${$$(x.dep)} de dépenses, ${gm<0?`${$$(-gm)} de plus que tes revenus`:`${$$(gm)} gardés`}. <span class="cap">Touche un mois pour l'afficher.</span></p>
+    <a class="voir" href="#annee">Voir l'année →</a>`;
+  dessinerAccAn();
   const pf=finMoisPrevue(st.an,st.mo);
   $('accPrev').innerHTML=pf?`Prévu à la fin du mois : <b class="${pf.fin<0?'neg':''}">${$$(pf.fin)}</b>`:'';
   const vide=!l.length&&!bud.length&&!venir.length&&!obj&&!cur.n&&!la.length;
@@ -2197,16 +2250,16 @@ $('feuille').addEventListener('submit',async e=>{
   else if(ancien?.rec)obj.rec=ancien.rec;
   fermer();
   if(parts){const g='g'+Date.now().toString(36);try{let i=0;for(const x of parts){const ar=arts.filter(a=>a.c===x.cat),o2={...obj,cat:x.cat,montant:x.m,groupe:g};if(ar.length)o2.articles=ar;else delete o2.articles;await ecrireTx(id+(i?'-'+i:''),o2);i++}
-      const [a,m]=[+date.slice(0,4),+date.slice(5,7)];if(a!==st.an||m!==st.mo){st.an=a;st.mo=m;abonnerAn()}rendre();
-      toast(`Dépense de ${$$(c)} répartie en ${parts.length} catégories.`,async()=>{for(let j=0;j<parts.length;j++)await supprTx(id+(j?'-'+j:''));rendre()})}
+      const [a,m]=[+date.slice(0,4),+date.slice(5,7)];const ou=suivreMois(a,m);rendre();
+      toast(`Dépense de ${$$(c)} répartie en ${parts.length} catégories${ou}.`,async()=>{for(let j=0;j<parts.length;j++)await supprTx(id+(j?'-'+j:''));rendre()})}
     catch(err){toast('Échec de l\'enregistrement. Réessaie.')}return}
   try{
     await ecrireTx(id,obj);
     if(repete)await sauverRecs([...st.recs,{id:obj.rec,type:obj.type,montant:c,cat:obj.cat,note:obj.note,...(obj.obj?{obj:obj.obj}:{}),...(obj.compte?{compte:obj.compte}:{}),...(obj.vers?{vers:obj.vers}:{}),jour:+date.slice(8,10),debut:date.slice(0,7),ignores:[]}]);
     const [a,m]=[+date.slice(0,4),+date.slice(5,7)];
-    if(a!==st.an||m!==st.mo){st.an=a;st.mo=m;abonnerAn()}
+    const ou=suivreMois(a,m);
     rendre();
-    toast(etaitEdit?'Opération modifiée.':`${TYPES[obj.type]} de ${$$(c)} ajoutée${repete?', répétée chaque mois':''}.`,etaitEdit?null:async()=>{await supprTx(id);rendre()});
+    toast(etaitEdit?'Opération modifiée.':`${TYPES[obj.type]} de ${$$(c)} ajoutée${ou}${repete?', répétée chaque mois':''}.`,etaitEdit?null:async()=>{await supprTx(id);rendre()});
   }catch(err){toast(err?.code==='quota_exceeded'?'Espace plein : exporte puis supprime de vieilles opérations.':'Échec de l\'enregistrement. Réessaie.')}
 });
 $('fAnnul').onclick=fermer;
@@ -2791,10 +2844,18 @@ window.addEventListener('beforeinstallprompt',e=>{
 });
 
 /* ---------- navigation ---------- */
-function decal(n){let m=st.mo+n,a=st.an;if(m<1){m=12;a--}if(m>12){m=1;a++}st.mo=m;st.an=a;abonnerAn();rendre()}
+function allerMois(a,m){if(a===st.an&&m===st.mo)return;st.an=a;st.mo=m;abonnerAn()}
+function allerMoisActuel(){const a=auj();allerMois(+a.slice(0,4),+a.slice(5,7))}
+/* après un enregistrement : la page Mois suit la date, l'accueil garde son mois et le message dit où est l'opération */
+function suivreMois(a,m){if(a===st.an&&m===st.mo)return '';if(st.vue==='accueil')return ` en ${MOIS[m-1]} ${a}`;allerMois(a,m);return ''}
+function decal(n){let m=st.mo+n,a=st.an;if(m<1){m=12;a--}if(m>12){m=1;a++}allerMois(a,m);rendre()}
+/* l'accueil s'ouvre toujours sur le mois actuel, même si l'appli est restée ouverte au changement de mois */
+let moisOuvert=moisCour();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'||moisOuvert===moisCour())return;moisOuvert=moisCour();if(st.vue==='accueil'){allerMoisActuel();rendre()}});
+$('accPrec').onclick=()=>decal(-1);$('accSuiv').onclick=()=>decal(1);$('accActuel').onclick=()=>{allerMoisActuel();rendre()};
 $('mPrec').onclick=()=>decal(-1);$('mSuiv').onclick=()=>decal(1);
 $('aPrec').onclick=()=>{st.an--;abonnerAn();rendre()};$('aSuiv').onclick=()=>{st.an++;abonnerAn();rendre()};
-function route(){const h=decodeURIComponent(location.hash.slice(1));const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','comptes','categories','nouveautes'].includes(h)?h:'accueil';rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','comptes','categories','nouveautes'].includes(h)?h:'accueil';if(st.vue==='accueil')allerMoisActuel();rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- export ---------- */

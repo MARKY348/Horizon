@@ -78,7 +78,7 @@ R['mise en page inconnue, sans titres : demande de confirmer'] = {
   await p.route(/jsdelivr/, r => r.fulfill({contentType: 'text/javascript', body: FAUX})); await p.route(/googleapis|gstatic/, r => r.abort());
   await p.goto(url);
   await p.evaluate(() => { localStorage.faux = JSON.stringify({u: {'a@x.ca': {p: 'motdepasse1', c: true}}, s: 'a@x.ca'}); }); await p.reload(); await p.waitForTimeout(600);
-  await p.evaluate(() => { location.hash = 'categories'; }); await p.click('[data-sp=import]');
+  await p.evaluate(() => { location.hash = 'importer'; });
   const charger = async (buffer, name = 'releve.pdf', mimeType = 'application/pdf') => { await p.evaluate(() => { document.getElementById('toast').classList.remove('on'); }); await p.setInputFiles('#impFile', {name, mimeType, buffer}); await p.waitForFunction(() => document.getElementById('impFileT').textContent.startsWith('Choisir')); await p.waitForTimeout(150); };
   let n = 0; const avant = demandes.length;
   for (const [nom, r] of Object.entries(R)) {

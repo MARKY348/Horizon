@@ -38,7 +38,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
     const avant = await solde();
     v(await N(p, '#accDispo') === '3 200 $' && await N(p, '#cHors') === '', 'sans réglage : rien ne change');
     // Réglage : la dépense, puis le revenu proposé
-    await aller(p, 'categories');
+    await aller(p, 'budgets');
     v(await p.isChecked('#ch-voy') && await p.isChecked('#ch-salaire') && !await p.$('#ch-epargne'), 'coché par défaut, pour les dépenses et les revenus');
     await p.click('label:has(#ch-voy)');
     v(await p.isDisabled('#cp-voy') && await p.isVisible('[data-addhors]'), 'décoché : budget mensuel désactivé et revenu hors budget proposé');
@@ -73,7 +73,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
     v(/^[-−] ?300 \$$/.test(await N(p, '#accDispo')), 'écart négatif : retiré du disponible de novembre');
     v(/payé 300 \$ de ta poche/.test(await N(p, '#cHors')), 'écart négatif : expliqué');
     // Retour en arrière
-    await aller(p, 'categories'); await p.click('label:has(#ch-voy)'); await p.click('label:has(#ch-' + per.id + ')'); await p.click('#catSave'); await p.waitForTimeout(200); await aller(p, 'accueil');
+    await aller(p, 'budgets'); await p.click('label:has(#ch-voy)'); await p.click('label:has(#ch-' + per.id + ')'); await p.click('#catSave'); await p.waitForTimeout(200); await aller(p, 'accueil');
     v(await N(p, '#accDispo') === '3 200 $' && await N(p, '#cHors') === '' && await p.evaluate(() => [...B.operations.values()].filter(o => !o.supprime).length) === 5, 'recoché : chiffres de départ, aucune opération perdue');
     v(await E(p, () => catDe('voy').plafond) === 50000, 'budget mensuel retrouvé');
   }

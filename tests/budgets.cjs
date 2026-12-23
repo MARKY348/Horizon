@@ -65,7 +65,7 @@ const serveur = j => {
   await a.reload(); await pause(a); await a.evaluate(() => { location.hash = 'budgets'; }); await pause(a);
   const liste = await T(a, '#budListe');
   v(/Qui a accès \(2\)/.test(liste) && /Béa <b>/.test(liste) && /b@x\.ca/.test(liste) && /a@x\.ca \(toi\)/.test(liste), 'créateur : voit nom et courriel des personnes'); await photo(a, 'page-ordi');
-  await a.click('#budPerso'); await pause(a);
+  await a.click('#budCreD summary'); await a.click('#budPerso'); await pause(a);
   v(await noms(a) === 'Personnel,Couple' && !await a.isVisible('#budPerso'), 'budget personnel créé après coup');
   await a.click(carte('Personnel') + ' [data-act=modifier]'); await a.fill('#budListe input', 'Mes affaires'); await a.click('[data-act=nom]'); await pause(a);
   v(await noms(a) === 'Mes affaires,Couple', 'budget personnel renommé');
@@ -88,14 +88,14 @@ const serveur = j => {
   v(!await p.isVisible('#choix') && /Pain/.test(await T(p, '#v-mois')), 'membre : le budget restauré revient');
 
   await a.evaluate(() => { location.hash = 'budgets'; }); await pause(a);
-  await a.fill('#budNom', 'Vacances'); await a.click('#budCreer'); await pause(a);
+  await a.evaluate(() => { document.getElementById('budCreD').open = true; }); await a.fill('#budNom', 'Vacances'); await a.click('#budCreer'); await pause(a);
   await a.click(carte('Vacances') + ' [data-act=demSup]'); await a.click('[data-act=supprimer]'); await pause(a); await a.click('#tUndo'); await pause(a);
   v(await noms(a) === 'Couple,Vacances' && /Vacances/.test(await a.$eval('#espSel', s => s.selectedOptions[0].textContent)), 'supprimer puis annuler remet le budget à l\'écran');
   await a.click(carte('Couple') + ' [data-act=demSup]'); await a.click('[data-act=quitter]'); await pause(a);
   v(await noms(a) === 'Vacances' && budgets.get(couple).proprio === 'id-b@x.ca' && !budgets.get(couple).sup, 'le créateur se retire : le budget reste à l\'autre personne');
   await p.evaluate(() => { location.hash = 'budgets'; }); await revenir(p); await photo(p, 'page-tel');
   await p.evaluate(() => { localStorage['boussole-sp'] = 'partage'; location.hash = 'categories'; }); await p.reload(); await pause(p);
-  v(await p.isVisible('#catEdit') && !/Partage/.test(await T(p, '#sousNav')), 'Réglages s\'ouvre bien, sans l\'onglet Partage');
+  v(await p.isVisible('#compteBox') && !/Partage|Catégories|Récurrentes|Importer/.test(await T(p, '#sousNav')), 'Réglages s\'ouvre sur le compte, même avec un ancien onglet en mémoire');
   v(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'aucun débordement sur téléphone');
   await b.close(); srv.close(); console.log(rates ? `${rates} échec(s)` : 'Tout passe'); process.exit(rates ? 1 : 0);
 })().catch(e => { console.error(e.message); process.exit(1); });

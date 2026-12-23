@@ -65,7 +65,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   v(/incorrect/.test(await T('#auErr')), 'ancien mot de passe refusé');
   await p.fill('#auMdp', 'nouveaumdp2'); await go(); await pause();
   v(!await vis('#auth'), 'connexion avec le nouveau mot de passe');
-  await p.evaluate(() => { location.hash = 'categories'; }); await p.click('[data-sp=donnees]');
+  await p.evaluate(() => { location.hash = 'categories'; }); await p.click('[data-sp=compte]');
   await p.click('#sbSup'); v(await p.isDisabled('#supGo'), 'suppression : bloquée sans confirmation');
   if (process.env.CAPTURE2) await p.screenshot({path: process.env.CAPTURE2});
   await p.fill('#supMot', 'supprimer'); await p.click('#supGo'); await p.waitForSelector('#auMail');

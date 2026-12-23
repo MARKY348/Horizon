@@ -55,7 +55,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   await E(p, () => { const o = [...B.operations.values()].find(o => o.donnees.empd === '2026-05-15'); return ecrireTx(o.id, {...o.donnees, montant: 50000}); });
   await p.click('[data-emod]'); await remplir(p, {efT: '8'}); await p.click('#efOk'); await p.waitForTimeout(300);
   l = await verse(p); const c8 = await calc(p, {montant: 1800000, taux: 8, nb: 60});
-  v(l.filter(o => c8.l.some(r => r.pay === o.montant)).length === 9 && l.filter(o => o.montant === 50000).length === 1 && new Set(l.map(o => o.empd)).size === 10, 'modifier le taux corrige les versements, sauf celui retouché à la main');
+  v(l.filter(o => o.montant === c8.p).length === 8 && l.at(-1).montant < c8.p && l.filter(o => o.montant === 50000).length === 1 && new Set(l.map(o => o.empd)).size === 10, 'modifier le taux corrige les versements, sauf celui retouché à la main');
   await p.click('#tUndo'); await p.waitForTimeout(300); l = await verse(p);
   v(l.length === 9 && l.filter(o => o.montant === 35634).length === 7, 'annuler la modification remet les versements');
   // Modifier une opération dans la feuille garde le lien

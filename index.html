@@ -524,6 +524,42 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .budtot .cap{margin:0}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:6px}
 .leg span{display:inline-flex;align-items:center;gap:5px}.leg span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--st)}
+/* 1.20 bilans par couleur */
+#rrApercu .trio .num{padding:0}
+#rrApercu h2{margin-top:28px;font-size:18px}
+.rrEt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.rrEt div{border-radius:12px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--st) 40%,transparent);background:color-mix(in srgb,var(--st) 10%,transparent);font-size:13px;line-height:1.3;color:var(--ink)}
+.rrEt b{display:block;font-size:24px;line-height:1.2;color:var(--st);font-variant-numeric:tabular-nums}
+.rrEt .zero{border-color:var(--line);background:none;color:var(--mute)}.rrEt .zero b{color:var(--mute)}
+.rrG{border:1px solid var(--line);border-left:5px solid var(--st,var(--mute));border-radius:12px;padding:12px 14px 0;margin-top:14px}
+.rrG h3{margin:0;font-size:16px;display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;color:var(--st,var(--ink))}
+.rrG h3 span{font-size:13px;font-weight:400;color:var(--mute)}
+.rrG.b-ko h3{color:var(--redink)}
+.rrG .row{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:12px 0;margin:0}
+.rrG .row:last-child{border-bottom:0}
+.rrG a{color:inherit}
+#rrApercu td:first-child{white-space:nowrap}
+.rrG .row a.mini{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;margin-top:8px;text-decoration:none;color:var(--ink);font-size:14px}
+/* 1.20 modifier plusieurs opérations */
+.filtre select{min-width:0}
+.lotBtn{margin:2px 0 6px}#opsT{scroll-margin-top:76px}
+#ops h3 label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+#ops h3 small{font-weight:400;color:var(--mute);margin-left:auto;text-align:right}
+#ops input[type=checkbox],#lotTous{width:22px;height:22px;accent-color:var(--red);margin:0;flex:none}
+.op.lot{grid-template-columns:auto auto minmax(0,1fr) auto;cursor:pointer}
+.op.lot:has(input:checked){background:color-mix(in srgb,var(--red) 9%,transparent)}
+#lotBar{position:sticky;bottom:0;z-index:6;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));margin-top:14px;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+#lotBar[hidden]{display:none}
+#lotBar .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#lotBar .hd .lien{padding-block:0}
+#lotBar .ch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:4px 0 8px}
+#lotBar select,#lotBar input{width:100%;min-width:0;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
+#lotBar .btn{width:100%}#lotBar .btn:disabled{opacity:.45}
+#lotBar .cap{margin:6px 0 0}
+#lotFait{display:flex;align-items:center;justify-content:space-between;gap:10px;background:color-mix(in srgb,var(--ok) 12%,transparent);border-radius:10px;padding:2px 6px 2px 12px;margin-bottom:8px;font-size:14px}
+#lotFait[hidden]{display:none}#lotFait button{color:var(--ink);font-weight:600}
+body.lot .fab,body.lot .fab2{display:none}
+.rrG>.cap{margin:4px 0 0}
 .cat .cb{grid-column:1/-1;display:flex;align-items:center;gap:10px;min-height:44px;margin-top:-4px;font-size:14px;color:var(--mute);cursor:pointer;justify-self:start}
 .cat .cb input{width:20px;height:20px;accent-color:var(--red);margin:0}
 .cat input:disabled{opacity:.7}
@@ -557,7 +593,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.19.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.20.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -678,9 +714,19 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     <div><div id="resume"></div><h2>Où va ton argent</h2><div id="donut" class="donut"></div><div id="budCap" class="cap" style="margin-top:-6px"></div><div id="parCat"></div>
       <div id="mHors" style="margin-top:28px"></div>
       <div id="annBox" style="margin-top:28px"></div></div>
-    <div><h2>Opérations du mois</h2>
-      <div class="filtre"><input type="search" id="q" placeholder="Rechercher : note, catégorie, montant" aria-label="Rechercher une opération" autocomplete="off"><select id="fc" aria-label="Filtrer par catégorie"></select></div>
-      <p id="res"></p><div id="ops"></div></div>
+    <div><h2 id="opsT">Opérations du mois</h2>
+      <div class="filtre"><input type="search" id="q" placeholder="Rechercher : note, catégorie, montant" aria-label="Rechercher une opération" autocomplete="off"><select id="fc" aria-label="Filtrer par catégorie"></select>
+        <select id="fTri" aria-label="Trier les opérations"><option value="">Plus récentes</option><option value="anc">Plus anciennes</option><option value="haut">Montant : du plus gros</option><option value="bas">Montant : du plus petit</option><option value="march">Par marchand</option><option value="cat">Par catégorie</option></select><select id="fPer" aria-label="Période affichée"></select></div>
+      <button type="button" class="mini lotBtn" id="lotBtn" aria-pressed="false">Modifier plusieurs opérations</button>
+      <label class="chk" id="lotTousL" hidden><input type="checkbox" id="lotTous"> <span>Tout sélectionner</span></label>
+      <p id="res"></p><div id="ops"></div>
+      <div id="lotBar" role="group" aria-label="Modifier les opérations sélectionnées" hidden>
+        <div id="lotFait" role="status" hidden><span></span><button type="button" class="lien" id="lotDefaire">Annuler</button></div>
+        <div class="hd"><span id="lotNb" aria-live="polite"></span><button type="button" class="lien" id="lotFin">Terminer</button></div>
+        <div class="ch"><select id="lotChamp" aria-label="Que veux-tu changer ?"><option value="cat">Catégorie</option><option value="compte">Compte</option><option value="tag">Étiquette</option></select>
+          <select id="lotVal" aria-label="Nouvelle valeur"></select><input id="lotTag" aria-label="Étiquette à ajouter" placeholder="ex. voyage" autocomplete="off" maxlength="24" hidden></div>
+        <button type="button" class="btn" id="lotGo" disabled>Modifier</button><p class="cap" id="lotNote"></p>
+      </div></div>
   </div>
 </section>
 
@@ -1040,6 +1086,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.20.0 · 23 décembre 2026</h3>
+    <ul><li>Rapports : les dépenses sont regroupées par couleur. Rouge = budget dépassé, orange = proche de la limite (80 à 100 %), vert = dans le budget (moins de 80 %).</li><li>En haut, tu vois combien de catégories sont dans chaque couleur et où en est ton budget total. Les catégories sans budget sont à part.</li><li>Le PDF montre aussi le pourcentage utilisé et l'état de chaque catégorie, en couleur.</li><li>Page Mois : trie les opérations par date, montant, marchand ou catégorie, pour le mois ou toute l'année.</li><li>« Modifier plusieurs opérations » : coche des opérations, ou tout un marchand d'un coup, puis change leur catégorie, leur compte ou ajoute une étiquette. Un bouton permet d'annuler.</li></ul>
     <h3>Version 1.19.0 · 23 décembre 2026</h3>
     <ul><li>Dans Réglages, Catégories et budget, décoche « Compter dans le budget » pour une catégorie de dépense ou de revenu, comme un voyage payé par ton employeur.</li><li>Ses opérations restent visibles et changent toujours le solde de tes comptes, mais elles ne comptent plus dans tes revenus, tes dépenses et tes budgets.</li><li>Un bloc « Hors budget » montre ce que tu as reçu, ce que tu as dépensé et l'écart, par mois et pour l'année. L'écart s'ajoute à ton disponible du mois et à ce que tu as gardé dans l'année ; s'il est négatif, il s'en retire.</li></ul>
     <h3>Version 1.18.0 · 23 décembre 2026</h3>
@@ -1209,12 +1257,12 @@ const DEFAUT=[
  {id:'epargne',nom:'Épargne',type:'epa',plafond:0},{id:'placements',nom:'Placements (CELI, REER)',type:'epa',plafond:0}];
 
 const hot=window.claude?.hot;
-const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],epa:new Map(),q:'',fc:'',mode:'attente',draft:null};
+const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],epa:new Map(),q:'',fc:'',fper:'',tri:'',mode:'attente',draft:null};
 let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.19.0';
+const VERSION='1.20.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -1781,7 +1829,8 @@ function montrerEcart(id,h){$(id+'L').hidden=!catsHors().length;$(id).textConten
 /* ---------- rendu ---------- */
 function rendre(){
   for(const v of ['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
-  if(st.vue==='mois')rendreMois();
+  document.body.classList.toggle('lot',st.vue==='mois'&&lot.actif);
+  if(st.vue==='mois'&&!lot.enCours)rendreMois();
   if(st.vue==='annee')rendreAnnee();
   if(st.vue==='accueil')rendreAccueil();
   if(st.vue==='epargne')rendreEpargne();
@@ -1839,22 +1888,103 @@ function rendreMois(){
   const fc=$('fc'),opts='<option value="">Toutes les catégories</option>'+st.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
   if(fc.dataset.o!==opts){fc.innerHTML=opts;fc.dataset.o=opts}
   fc.value=catDe(st.fc)?st.fc:'';
-  const qq=norm(st.q.trim()),filtre=qq||fc.value;
-  if(filtre){
-    l=txPeriode(st.an).filter(x=>(!fc.value||x.cat===fc.value)&&(!qq||norm([x.note,nomCat(x.cat),TYPES[x.type],(x.montant/100).toFixed(2).replace('.',','),(x.montant/100).toFixed(2),...(x.tags||[]).map(g=>'#'+g)].join(' ')).includes(qq)));
+  const qq=norm(st.q.trim()),filtre=qq||fc.value,per=st.fper||(filtre?'an':'mois'),surAn=per==='an',quand=surAn?st.an:MOIS[st.mo-1]+' '+st.an;
+  $('fPer').innerHTML=`<option value="mois">${esc(MOIS[st.mo-1][0].toUpperCase()+MOIS[st.mo-1].slice(1)+' '+st.an)}</option><option value="an">Année ${st.an}</option>`;$('fPer').value=per;$('fTri').value=st.tri;
+  $('opsT').textContent=surAn?'Opérations de '+st.an:'Opérations du mois';
+  if(filtre||surAn){
+    l=txPeriode(st.an,surAn?null:st.mo).filter(x=>(!fc.value||x.cat===fc.value)&&(!qq||norm([x.note,nomCat(x.cat),TYPES[x.type],(x.montant/100).toFixed(2).replace('.',','),(x.montant/100).toFixed(2),...(x.tags||[]).map(g=>'#'+g)].join(' ')).includes(qq)));
     const tt=totaux(l);
-    $('res').textContent=`${l.length} opération${l.length>1?'s':''} en ${st.an}`+(tt.dep?` · ${$$(tt.dep)} de dépenses`:'')+(tt.rev?` · ${$$(tt.rev)} de revenus`:'')+(tt.epa?` · ${$$(tt.epa)} mis de côté`:'')+(!fc.value&&l.some(horsBudget)?' (hors budget compris)':'');
+    $('res').textContent=`${l.length} opération${l.length>1?'s':''} en ${quand}`+(tt.dep?` · ${$$(tt.dep)} de dépenses`:'')+(tt.rev?` · ${$$(tt.rev)} de revenus`:'')+(tt.epa?` · ${$$(tt.epa)} mis de côté`:'')+(!fc.value&&l.some(horsBudget)?' (hors budget compris)':'');
   }else $('res').textContent='';
-  const tri=l.sort((a,b)=>(b.date+(b.cree||'')).localeCompare(a.date+(a.cree||'')));
-  let html='',jour='';
-  for(const x of tri){
-    if(x.date!==jour){jour=x.date;const dt=new Date(+x.date.slice(0,4),+x.date.slice(5,7)-1,+x.date.slice(8,10));html+=`<h3>${esc(dt.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'}))}</h3>`}
+  const groupes=grouperOps(l,st.tri),parJour=!st.tri||st.tri==='anc';
+  const vus=new Set(l.map(x=>x.id));for(const id of lot.sel)if(!vus.has(id))lot.sel.delete(id); // on ne modifie jamais une opération qui n'est pas affichée
+  let html='';
+  groupes.forEach((g,gi)=>{
+   if(g.titre)html+=lot.actif?`<h3><label><input type="checkbox" data-grp="${gi}" aria-label="Sélectionner : ${esc(g.titre)}">${esc(g.titre)}<small>${g.l.length} · ${$$(g.tot)}</small></label></h3>`:`<h3>${esc(g.titre)}${parJour?'':`<small> · ${plur(g.l.length,'opération')} · ${$$(g.tot)}</small>`}</h3>`;
+   for(const x of g.l){
     const sg=x.type==='rev'?'+ ':x.type==='epa'?'→ ':x.type==='vir'?'⇄ ':'− ';
     const cp=x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers))+(x.note?' · '+esc(x.note):''):x.compte?esc(x.note||TYPES[x.type]||'')+' · '+esc(nomCpt(x.compte)):'';
-    html+=`<button class="op" data-id="${esc(x.id)}">${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${x.type==='vir'?'Virement':esc(nomCat(x.cat))}</b><em>${cp||esc(x.note||TYPES[x.type]||'')}${x.groupe?' · fractionnée':''}${horsBudget(x)?' · hors budget':''}${(x.tags||[]).map(g=>' #'+esc(g)).join('')}${espace!=='perso'&&x.par?' · inscrit par '+esc(nomDe(x.par)):''}</em></span><span class="amt ${x.type==='rev'?'plus':''}">${sg}${$$(Math.round(+x.montant||0))}</span></button>`;
-  }
+    const [db,fn]=lot.actif?[`<label class="op lot"><input type="checkbox" data-sel="${esc(x.id)}" data-g="${gi}"${lot.sel.has(x.id)?' checked':''}>`,'label']:[`<button class="op" data-id="${esc(x.id)}">`,'button'];
+    html+=`${db}${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${x.type==='vir'?'Virement':esc(nomCat(x.cat))}</b><em>${parJour?'':jourCourt(x.date)+' · '}${cp||esc(x.note||TYPES[x.type]||'')}${x.groupe?' · fractionnée':''}${horsBudget(x)?' · hors budget':''}${(x.tags||[]).map(g=>' #'+esc(g)).join('')}${espace!=='perso'&&x.par?' · inscrit par '+esc(nomDe(x.par)):''}</em></span><span class="amt ${x.type==='rev'?'plus':''}">${sg}${$$(Math.round(+x.montant||0))}</span></${fn}>`;
+   }
+  });
   $('ops').innerHTML=html||(filtre?'<p class="vide">Aucune opération ne correspond.</p>':'')||'<p class="vide">Rien encore. Chaque opération que tu ajoutes s\'affiche ici, et tu peux la toucher pour la corriger.</p>';
+  majLot();
 }
+/* ---------- trier et modifier plusieurs opérations (1.20) ---------- */
+const jourCourt=d=>new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10)).toLocaleDateString('fr-CA',{day:'numeric',month:'short'});
+function grouperOps(l,tri){
+  const m=x=>Math.round(+x.montant||0),rec=(a,b)=>(b.date+(b.cree||'')).localeCompare(a.date+(a.cree||''));
+  if(tri==='haut'||tri==='bas')return l.length?[{titre:'',l:[...l].sort((a,b)=>(tri==='haut'?m(b)-m(a):m(a)-m(b))||rec(a,b))}]:[];
+  const G=new Map();
+  for(const x of [...l].sort(tri==='anc'?(a,b)=>-rec(a,b):rec)){
+    const k=tri==='march'?cleMarch(x.note):tri==='cat'?(x.type==='vir'?'virement':x.cat):x.date;
+    if(!G.has(k))G.set(k,{k,l:[],tot:0});const g=G.get(k);g.l.push(x);g.tot+=m(x)}
+  const r=[...G.values()];
+  for(const g of r)g.titre=tri==='march'?(g.k?g.k.split(' ').map(w=>w[0].toUpperCase()+w.slice(1)).join(' '):'Sans nom de marchand'):tri==='cat'?(g.k==='virement'?'Virements':nomCat(g.k)):new Date(+g.k.slice(0,4),+g.k.slice(5,7)-1,+g.k.slice(8,10)).toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'});
+  if(tri==='march'||tri==='cat')r.sort((a,b)=>(a.k?0:1)-(b.k?0:1)||b.tot-a.tot);
+  return r;
+}
+const lot={actif:false,sel:new Set(),fait:null,enCours:false};
+/* opérations sélectionnées que le changement choisi modifie vraiment : [id, champs à changer] */
+function ciblesLot(){
+  const ch=$('lotChamp').value,val=ch==='tag'?lireTags($('lotTag').value)[0]:$('lotVal').value,out=[];if(!val)return out;
+  const c=ch==='cat'?catDe(val):null;
+  for(const id of lot.sel){const t=st.tx.get(id);if(!t)continue;
+    if(ch==='cat'){if(c&&t.type===c.type&&t.cat!==val)out.push([id,{cat:val}])}
+    else if(ch==='compte'){if(cptDe(val)&&(t.type==='dep'||t.type==='rev')&&t.compte!==val)out.push([id,{compte:val,cpt:1}])}
+    else if(!(t.tags||[]).includes(val)&&(t.tags||[]).length<5)out.push([id,{tags:[...(t.tags||[]),val]}])}
+  return out;
+}
+function majLot(){
+  const on=lot.actif;$('lotBtn').hidden=on;$('lotBar').hidden=!on;$('lotTousL').hidden=!on;if(!on)return;
+  const cs=[...$('ops').querySelectorAll('[data-sel]')],nb=lot.sel.size,etatC=(el,l)=>{const k=l.filter(c=>c.checked).length;el.checked=l.length>0&&k===l.length;el.indeterminate=k>0&&k<l.length};
+  etatC($('lotTous'),cs);$('lotTous').disabled=!cs.length;$('lotTousL').querySelector('span').textContent=`Tout sélectionner (${cs.length})`;
+  for(const g of $('ops').querySelectorAll('[data-grp]'))etatC(g,cs.filter(c=>c.dataset.g===g.dataset.grp));
+  const txs=[...lot.sel].map(id=>st.tx.get(id)).filter(Boolean);
+  $('lotNb').innerHTML=nb?`<b>${nb} sélectionnée${nb>1?'s':''}</b> · ${$$(txs.reduce((a,t)=>a+Math.round(+t.montant||0),0))}`:'Coche les opérations à modifier';
+  const ch=$('lotChamp').value,V=$('lotVal');V.hidden=ch==='tag';$('lotTag').hidden=ch!=='tag';
+  if(ch!=='tag'){
+    const tys=new Set(txs.map(t=>t.type)),opt=x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`;
+    const o=ch==='compte'?'<option value="">Choisir le compte</option>'+st.cpts.map(opt).join(''):'<option value="">Choisir la catégorie</option>'+[['dep','Dépenses'],['rev','Revenus'],['epa','Mis de côté']].filter(([t])=>tys.size?tys.has(t):t==='dep').map(([t,n])=>`<optgroup label="${n}">${st.cats.filter(c=>c.type===t).map(opt).join('')}</optgroup>`).join('');
+    if(V.dataset.o!==o){const v=V.value;V.innerHTML=o;V.dataset.o=o;V.value=v;if(V.selectedIndex<0)V.value=''}
+  }
+  const n=ciblesLot().length,choisi=ch==='tag'?!!lireTags($('lotTag').value).length:!!V.value,b=$('lotGo');
+  b.disabled=!n||lot.enCours;b.textContent=lot.enCours?'Modification en cours…':n?`Modifier ${plur(n,'opération')}`:'Modifier';
+  $('lotNote').textContent=nb&&choisi&&n<nb?`${nb-n} ne changer${nb-n>1?'ont':'a'} pas : déjà à jour, ou d'un autre type.`:ch==='compte'&&nb&&choisi?'Le solde des comptes touchés sera recalculé.':'';
+  $('lotFait').hidden=!lot.fait;if(lot.fait){$('lotFait').firstElementChild.textContent=lot.fait.msg;$('lotDefaire').hidden=!lot.fait.l.length}
+}
+/* écrit chaque opération séparément ; renvoie celles qui ont réussi, pour pouvoir annuler même un lot incomplet */
+async function ecrireLot(l){const ok=[];lot.enCours=true;majLot();
+  try{await parLots(l,async([id,n,t])=>{try{await ecrireTx(id,n);ok.push([id,n,t])}catch(e){}})}finally{lot.enCours=false;appMemo.n=-1}
+  return ok}
+function finirLot(){lot.actif=false;lot.sel.clear();lot.fait=null;rendre()}
+function ouvrirLot(cat,per){st.q='';$('q').value='';st.fc=cat;st.fper=per;st.tri='march';lot.actif=true;lot.sel.clear();lot.fait=null;
+  if(st.vue==='mois')rendre();else location.hash='mois';setTimeout(()=>$('opsT').scrollIntoView({block:'start'}),80)}
+$('lotBtn').onclick=()=>{lot.actif=true;lot.fait=null;rendre()};
+$('lotFin').onclick=finirLot;
+$('lotTous').onchange=e=>{for(const c of $('ops').querySelectorAll('[data-sel]')){c.checked=e.target.checked;if(c.checked)lot.sel.add(c.dataset.sel);else lot.sel.delete(c.dataset.sel)}majLot()};
+$('ops').addEventListener('change',e=>{const x=e.target;
+  const l=x.dataset.grp!=null?[...$('ops').querySelectorAll(`[data-sel][data-g="${x.dataset.grp}"]`)]:x.dataset.sel!=null?[x]:[];
+  for(const c of l){c.checked=x.checked;if(c.checked)lot.sel.add(c.dataset.sel);else lot.sel.delete(c.dataset.sel)}majLot()});
+$('lotChamp').onchange=()=>{$('lotVal').value='';majLot()};$('lotVal').onchange=majLot;$('lotTag').oninput=majLot;
+$('lotGo').onclick=async()=>{
+  if(lot.enCours)return;const ou=espace,ch=$('lotChamp').value,val=ch==='tag'?'#'+lireTags($('lotTag').value)[0]:$('lotVal').selectedOptions[0]?.textContent;
+  const l=ciblesLot().map(([id,c])=>{const t=st.tx.get(id);return [id,{...t,...c},t,Object.keys(c)]});if(!l.length)return;
+  const cles=l[0][3],ok=await ecrireLot(l),rate=l.length-ok.length;
+  for(const [id] of ok)lot.sel.delete(id);
+  lot.fait={espace:ou,cles,l:ok,msg:rate?`${ok.length} sur ${l.length} modifiées. Les autres n'ont pas changé : réessaie.`:`${plur(ok.length,'opération')} : ${val}`};
+  if(!rate){$('lotVal').value='';$('lotTag').value=''}
+  rendre()};
+$('lotDefaire').onclick=async()=>{
+  const f=lot.fait;if(!f||lot.enCours)return;
+  if(f.espace!==espace){toast('Reviens au budget où tu as fait ce changement pour l\'annuler.');return}
+  // on remet seulement les champs changés, sans écraser une correction faite depuis ni recréer une opération supprimée
+  const l=[];for(const [id,n,t] of f.l){let act=st.tx.get(id);if(!act){if(n.date.startsWith(st.an+'-'))continue;act=n}
+    const r={...act};for(const k of f.cles){if(t[k]===undefined)delete r[k];else r[k]=t[k]}l.push([id,r,n])}
+  const ok=await ecrireLot(l),faits=new Set(ok.map(x=>x[0])),reste=f.l.filter(x=>l.some(y=>y[0]===x[0])&&!faits.has(x[0]));
+  lot.fait=reste.length?{...f,l:reste,msg:`${plur(reste.length,'opération')} pas encore remise${reste.length>1?'s':''} : réessaie.`}:{...f,l:[],msg:'Changement annulé.'};
+  rendre()};
 function rendreAnnee(){
   rendreCmp();rendreTags();
   const tous=txPeriode(st.an),l=dansBudget(tous),t=totauxBudget(tous),garde=t.garde;
@@ -1899,7 +2029,7 @@ function rendreTags(){
   $('aTags').innerHTML=l.length?`<table class="cmp tagtab"><thead><tr><th>Étiquette</th><th class="n">Opérations</th><th class="n">Dépensé</th></tr></thead><tbody>${l.map(([g,o])=>`<tr><td><a href="#mois" data-tag="${esc(g)}">#${esc(g)}</a><br><span class="cap">${+o.min.slice(8,10)} ${ABR[+o.min.slice(5,7)-1]} au ${+o.max.slice(8,10)} ${ABR[+o.max.slice(5,7)-1]}</span></td><td class="n">${o.n}</td><td class="n">${$$(o.dep)}</td></tr>`).join('')}</tbody></table><p class="cap">Touche une étiquette pour voir ses opérations.</p>`
     :'<p class="cap">Ajoute une étiquette (ex. voyage, rénos) en inscrivant une opération pour connaître le coût total d\'un projet, toutes catégories confondues.</p>';
 }
-$('aTags').addEventListener('click',e=>{const a=e.target.closest('[data-tag]');if(!a)return;e.preventDefault();st.q='#'+a.dataset.tag;$('q').value=st.q;st.fc='';location.hash='mois'});
+$('aTags').addEventListener('click',e=>{const a=e.target.closest('[data-tag]');if(!a)return;e.preventDefault();st.q='#'+a.dataset.tag;$('q').value=st.q;st.fc='';st.fper='';location.hash='mois'});
 function txMoisActifs(l){return Math.max(1,new Set(l.map(x=>x.date.slice(0,7))).size)}
 
 /* ---------- icônes et couleurs ---------- */
@@ -2427,8 +2557,11 @@ function rendreRecEdit(){
   $('recEdit').innerHTML=st.recs.length?st.recs.map(r=>`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">${TYPES[r.type]||''}, le ${r.jour} de chaque mois</span></span><span class="amt">${$$(r.montant)}</span><button data-rdel="${esc(r.id)}" aria-label="Arrêter cette opération récurrente">Arrêter</button></div>`).join(''):'<p class="vide">Aucune pour l\'instant.</p>';
 }
 $('recEdit').addEventListener('click',async e=>{const b=e.target.closest('[data-rdel]');if(!b)return;const old=st.recs;try{await sauverRecs(st.recs.filter(x=>x.id!==b.dataset.rdel));rendreRecEdit();toast('Opération récurrente arrêtée. Celles déjà inscrites restent.',async()=>{await sauverRecs(old);rendreRecEdit()})}catch(err){toast('Échec. Réessaie.')}});
-$('q').addEventListener('input',e=>{st.q=e.target.value;rendreMois()});
-$('fc').addEventListener('change',e=>{st.fc=e.target.value;rendreMois()});
+// sans filtre, la liste revient au mois ; un filtre cherche dans l'année, sauf si une période est choisie
+$('q').addEventListener('input',e=>{st.q=e.target.value;if(!st.q.trim()&&!st.fc)st.fper='';rendreMois()});
+$('fc').addEventListener('change',e=>{st.fc=e.target.value;if(!st.q.trim()&&!st.fc)st.fper='';rendreMois()});
+$('fTri').addEventListener('change',e=>{st.tri=e.target.value;rendreMois()});
+$('fPer').addEventListener('change',e=>{st.fper=e.target.value;rendreMois()});
 
 /* ---------- catégories ---------- */
 function rendreCats(){
@@ -2542,7 +2675,7 @@ $('fSuppr').onclick=async()=>{
 };
 $('fab').onclick=()=>ouvrir();
 $('fabRecu').onclick=()=>{ouvrir();$('recuF').click()};
-$('ops').onclick=e=>{const b=e.target.closest('.op');if(b)ouvrir(b.dataset.id)};
+$('ops').onclick=e=>{const b=e.target.closest('button.op');if(b)ouvrir(b.dataset.id)};
 
 
 /* ---------- reçu lu par l'IA (1.1) ---------- */
@@ -2713,6 +2846,19 @@ $('pdOk').onclick=async()=>{
 
 
 /* ---------- rapports PDF (1.5) ---------- */
+/* dépenses regroupées par état du budget, la plus avancée en premier ; sans budget à la fin */
+function etatsRapport(dep){
+  const G=[{c:'b-ko',nom:'Budget dépassé',lab:'Dépassé',aide:'plus de 100 %',rvb:[.77,.11,.07]},{c:'b-mi',nom:'Proche de la limite',lab:'Proche',aide:'80 à 100 %',rvb:[.71,.33,.04]},{c:'b-ok',nom:'Dans le budget',lab:'Correct',aide:'moins de 80 %',rvb:[.08,.5,.24]},{c:'',nom:'Sans budget',lab:'Sans budget',aide:'',rvb:null}];
+  return G.map(g=>({...g,l:dep.filter(x=>(x.b?etatBud(x.v,x.b).c:'')===g.c).sort((a,b)=>g.c?b.v/b.b-a.v/a.b:b.v-a.v)}));
+}
+function htmlEtats(D){
+  if(!D.dep.length)return '';
+  const bud=D.dep.filter(x=>x.b),bv=bud.reduce((a,x)=>a+x.v,0),bp=bud.reduce((a,x)=>a+x.b,0),e=etatBud(bv,bp),qd=D.mo?'du mois':'de l\'année';
+  const part=x=>x.v&&D.t.dep?`${pct(x.v,D.t.dep)} des dépenses`:'';
+  const tot=!bp?'':`<div class="rrEt">${D.etats.filter(g=>g.c).map(g=>`<div class="${g.l.length?g.c:'zero'}"><b>${g.l.length}</b>${g.nom}</div>`).join('')}</div>
+   <div class="budtot ${e.c}" style="margin-top:10px"><div class="hd"><span>Budget ${qd}</span><span class="pct">${e.pc} %</span></div><div class="bar" role="img" aria-label="Budget total : ${e.pc} % utilisé"><i style="width:${Math.min(100,e.pc)}%"></i></div><p class="cap"><b>${$$(bv)}</b> dépensé sur ${$$(bp)} prévus · ${bv>bp?'dépassé de':'reste'} <b>${$$(Math.abs(bp-bv))}</b>${D.mo?'':' · budget mensuel × 12'}</p></div>`;
+  return `<h2>Dépenses par catégorie</h2>${tot}`+D.etats.filter(g=>g.l.length).map(g=>`<div class="rrG ${g.c}"><h3>${g.nom}<span>${g.c?g.aide+' du budget':$$(g.l.reduce((a,x)=>a+x.v,0))+' au total'}</span></h3>${g.c?'':'<p class="cap">Pas de couleur sans budget à comparer. <a href="#categories">Fixer un budget</a></p>'}${g.l.map(x=>g.c?ligneBud({...x,p:x.b},part(x)?`<small>${part(x)}</small>`:''):`<div class="row"><span class="nm">${ic(x.id,1)}${esc(x.nom)}</span><span class="amt">${$$(x.v)}</span>${part(x)?`<small>${part(x)}</small>`:''}${x.v?`<a class="mini" href="#mois" data-rrclas="${esc(x.id)}">Voir et reclasser ces opérations</a>`:''}</div>`).join('')}</div>`).join('');
+}
 let rrType='mois';try{rrType=localStorage.getItem('boussole-rr')==='annee'?'annee':'mois'}catch(e){}
 function donneesRapport(){
   const an=st.an,mo=rrType==='mois'?st.mo:null,l=txPeriode(an,mo),lb=dansBudget(l),t=totauxBudget(l),k=mo?1:12,ho=bilanHors(l);
@@ -2721,8 +2867,10 @@ function donneesRapport(){
   const reg=['celi','reer','celiapp'].map(ty=>{const ids=st.cpts.filter(c=>typeDe(c)===ty).map(c=>c.id);let v=0;for(const [,x] of txComptes())if(typeof x.date==='string'&&x.date.startsWith(pref)&&ids.includes(x.vers)&&(x.type==='epa'||x.type==='vir'))v+=Math.round(+x.montant||0);return {nom:{celi:'CELI',reer:'REER',celiapp:'CELIAPP'}[ty],v,n:ids.length}});
   const tg=new Map();for(const x of l)if(x.type==='dep')for(const g of x.tags||[])tg.set(g,(tg.get(g)||0)+Math.round(+x.montant||0));
   const ops=mo?[...l].filter(x=>x.type!=='vir').sort((a,b)=>a.date.localeCompare(b.date)):lb.filter(x=>x.type==='dep').sort((a,b)=>b.montant-a.montant).slice(0,20);
-  const d=new Date();
-  return {an,mo,t,dispo:t.dispo,dep:parT('dep'),rev:parT('rev'),epa:parT('epa'),reg,sante:l.filter(x=>x.type==='dep'&&x.cat==='sante').reduce((s,x)=>s+Math.round(+x.montant||0),0),
+  const d=new Date(),dep=parT('dep');
+  // une catégorie budgétée sans dépense est dans le vert : elle fait partie du bilan
+  for(const c of catsBudgetees())if(!dep.some(x=>x.id===c.id))dep.push({id:c.id,nom:c.nom,v:0,b:c.plafond*k});
+  return {an,mo,t,dispo:t.dispo,dep,etats:etatsRapport(dep),rev:parT('rev'),epa:parT('epa'),reg,sante:l.filter(x=>x.type==='dep'&&x.cat==='sante').reduce((s,x)=>s+Math.round(+x.montant||0),0),
     tags:[...tg].sort((a,b)=>b[1]-a[1]),ops,mois:mo?null:MOIS.map((m,i)=>({m,...totauxBudget(txPeriode(an,i+1))})),
     hors:ho.parC.size?[...[...ho.parC].sort((a,b)=>b[1]-a[1]).map(([id,v])=>[nomCat(id),signe(v)]),['Écart',signe(ho.ecart)]]:[],
     titre:mo?MOIS[mo-1]+' '+an:'Année '+an,titreLong:mo?'Bilan de '+MOIS[mo-1]+' '+an:'Bilan de l\'année '+an,
@@ -2734,9 +2882,9 @@ function rendreRapport(){
   const D=donneesRapport();$('rrNom').textContent=D.titre;
   if(!D.n){$('rrApercu').innerHTML='<p class="vide">Aucune opération pour cette période.</p>';$('rrPdf').disabled=true;return}
   $('rrPdf').disabled=false;
-  const tab=(titre,cols,rows)=>rows.length?`<h2 style="margin-top:22px;font-size:17px">${esc(titre)}</h2><div class="scroll"><table><thead><tr>${cols.map(c=>`<th${c[1]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td${cols[i][1]?' class="n"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
+  const tab=(titre,cols,rows)=>rows.length?`<h2>${esc(titre)}</h2><div class="scroll"><table><thead><tr>${cols.map(c=>`<th${c[1]?' class="n"':''}>${esc(c[0])}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td${cols[i][1]?' class="n"':''}>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
   $('rrApercu').innerHTML=`<div class="trio" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))"><div><span class="lab">Revenus</span><div class="num">${$$(D.t.rev)}</div></div><div><span class="lab">Dépenses</span><div class="num">${$$(D.t.dep)}</div></div><div><span class="lab">Mis de côté</span><div class="num">${$$(D.t.epa)}</div></div><div><span class="lab">Disponible</span><div class="num${D.dispo<0?' neg':''}">${$$(D.dispo)}</div></div></div>`
-   +tab('Dépenses par catégorie',[['Catégorie'],['Montant',1],['Budget',1],['Part',1]],D.dep.map(x=>[x.nom,$$(x.v),x.b?$$(x.b):'',pct(x.v,D.t.dep)]))
+   +htmlEtats(D)
    +tab('Revenus',[['Catégorie'],['Montant',1]],D.rev.map(x=>[x.nom,$$(x.v)]))
    +tab('Épargne',[['Catégorie'],['Montant',1]],D.epa.map(x=>[x.nom,$$(x.v)]))
    +tab('Hors budget (l\'écart est inclus dans le disponible)',[['Catégorie'],['Montant',1]],D.hors)
@@ -2752,21 +2900,23 @@ function creerPDF(D){
   const cw=c=>/[0-9$]/.test(c)?556:/[ ,.\u00a0\u202f]/.test(c)?278:/[-()]/.test(c)?333:c==='%'?889:c==='+'?584:/[A-ZÀ-Ý]/.test(c)?667:/[mw]/.test(c)?833:/[ilj]/.test(c)?222:/[a-zà-ÿ]/.test(c)?520:556;
   const larg=(s,sz)=>[...String(s)].reduce((a,c)=>a+cw(c),0)*sz/1000;
   const page=()=>{ops=[];pages.push(ops);y=H-M};
-  const T=(x,yy,s,sz=10,b=false,al='l',g=0)=>{s=String(s);const w=larg(s,sz),xx=al==='r'?x-w:x;ops.push(`BT ${g} g /${b?'F2':'F1'} ${sz} Tf ${xx.toFixed(1)} ${yy.toFixed(1)} Td (${enc(s)}) Tj ET`)};
+  const T=(x,yy,s,sz=10,b=false,al='l',g=0)=>{s=String(s);const w=larg(s,sz),xx=al==='r'?x-w:x;ops.push(`BT ${Array.isArray(g)?g.join(' ')+' rg':g+' g'} /${b?'F2':'F1'} ${sz} Tf ${xx.toFixed(1)} ${yy.toFixed(1)} Td (${enc(s)}) Tj ET`)};
   const L=(x1,y1,x2,y2,g=.85)=>ops.push(`${g} G 0.5 w ${x1.toFixed(1)} ${y1.toFixed(1)} m ${x2.toFixed(1)} ${y2.toFixed(1)} l S`);
   const R=(x,yy,w,h,g=.93)=>ops.push(`${g} g ${x.toFixed(1)} ${yy.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)} re f`);
   const coupe=(s,max,sz)=>{s=String(s);if(larg(s,sz)<=max)return s;while(s.length>1&&larg(s+'…',sz)>max)s=s.slice(0,-1);return s+'…'};
-  const table=(titre,cols,rows,gras)=>{if(!rows.length)return;if(y-70<M+20)page();y-=10;T(M,y,titre,13,true);y-=20;
+  const table=(titre,cols,rows,gras,coul)=>{if(!rows.length)return;if(y-70<M+20)page();y-=10;T(M,y,titre,13,true);y-=20;
     const tete=()=>{R(M,y-5,W-2*M,17);let x=M;for(const c of cols){T(c[2]?x+c[1]-5:x+5,y,c[0],8.5,true,c[2]?'r':'l',.3);x+=c[1]}y-=18};
     tete();
-    rows.forEach((r,i)=>{if(y-16<M+20){page();tete()}let x=M;const b=gras&&i===rows.length-1;cols.forEach((c,k)=>{T(c[2]?x+c[1]-5:x+5,y,c[2]?r[k]:coupe(r[k],c[1]-10,9.5),9.5,b,c[2]?'r':'l');x+=c[1]});L(M,y-5,W-M,y-5);y-=16});
+    rows.forEach((r,i)=>{if(y-16<M+20){page();tete()}let x=M;const b=gras&&i===rows.length-1;cols.forEach((c,k)=>{const q=c[3]&&coul?.[i];T(c[2]?x+c[1]-5:x+5,y,c[2]?r[k]:coupe(r[k],c[1]-10,9.5),9.5,b||!!q,c[2]?'r':'l',q||0);x+=c[1]});L(M,y-5,W-M,y-5);y-=16});
     y-=6};
   page();
   T(M,y,'Horizon',11,true,'l',.4);T(W-M,y,D.budget,9,false,'r',.4);y-=28;
   T(M,y,D.titreLong,20,true);y-=16;T(M,y,'Produit le '+D.produit,9,false,'l',.4);y-=24;
   const bw=(W-2*M-30)/4;[['Revenus',D.t.rev],['Dépenses',D.t.dep],['Mis de côté',D.t.epa],['Disponible',D.dispo]].forEach((r,i)=>{const x=M+i*(bw+10);R(x,y-36,bw,48,.94);T(x+9,y-2,r[0],8.5,false,'l',.35);T(x+9,y-25,$$(r[1]),14,true,'l',r[1]<0?.2:0)});y-=56;
   const tot=(l,f)=>l.reduce((s,x)=>s+f(x),0);
-  if(D.dep.length)table('Dépenses par catégorie',[['Catégorie',250],['Montant',90,1],['Budget',90,1],['Part',86,1]],[...D.dep.map(x=>[x.nom,$$(x.v),x.b?$$(x.b):'',pct(x.v,D.t.dep)]),['Total',$$(D.t.dep),tot(D.dep,x=>x.b)?$$(tot(D.dep,x=>x.b)):'','100 %']],1);
+  if(D.dep.length){const l=D.etats.flatMap(g=>g.l.map(x=>({...x,g}))),tb=tot(l,x=>x.b);
+    table('Dépenses par catégorie',[['Catégorie',166],['Montant',85,1],['Budget',85,1],['Utilisé',55,1,1],['État',80,0,1],['Part',45,1]],[...l.map(x=>[x.nom,$$(x.v),x.b?$$(x.b):'',x.b?etatBud(x.v,x.b).pc+' %':'',x.g.lab,pct(x.v,D.t.dep)]),['Total',$$(D.t.dep),tb?$$(tb):'','','',D.t.dep?'100 %':'']],1,l.map(x=>x.g.rvb));
+    if(tb){if(y-14<M+20)page();T(M,y,'Correct : moins de 80 % du budget. Proche : 80 à 100 %. Dépassé : plus de 100 %.'+(D.mo?'':' Budget de l\'année = budget mensuel × 12.'),8.5,false,'l',.4);y-=14}}
   if(D.rev.length)table('Revenus',[['Catégorie',426],['Montant',90,1]],[...D.rev.map(x=>[x.nom,$$(x.v)]),['Total',$$(D.t.rev)]],1);
   if(D.epa.length)table('Épargne',[['Catégorie',426],['Montant',90,1]],[...D.epa.map(x=>[x.nom,$$(x.v)]),['Total',$$(D.t.epa)]],1);
   if(D.hors.length)table('Hors budget (l\'écart est inclus dans le disponible)',[['Catégorie',426],['Montant',90,1]],D.hors,1);
@@ -2786,6 +2936,7 @@ function creerPDF(D){
   const u=new Uint8Array(out.length);for(let i=0;i<out.length;i++)u[i]=out.charCodeAt(i)&255;return u;
 }
 $('rrType').onclick=e=>{const b=e.target.closest('button');if(!b)return;rrType=b.dataset.v;try{localStorage.setItem('boussole-rr',rrType)}catch(err){}rendreRapport()};
+$('rrApercu').addEventListener('click',e=>{const a=e.target.closest('[data-rrclas]');if(!a)return;e.preventDefault();ouvrirLot(a.dataset.rrclas,rrType==='annee'?'an':'mois')});
 $('rrPrec').onclick=()=>{if(rrType==='annee'){st.an--;abonnerAn();rendre()}else decal(-1)};
 $('rrSuiv').onclick=()=>{if(rrType==='annee'){st.an++;abonnerAn();rendre()}else decal(1)};
 $('rrPdf').onclick=async()=>{

@@ -524,8 +524,17 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute);margin-top:6px}
 .leg span{display:inline-flex;align-items:center;gap:5px}.leg span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--st)}
 .cat .use{grid-column:1/-1;font-size:13px;margin-top:-2px}
-#auth{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;padding:20px 16px;overflow:auto}
-#auth[hidden]{display:none}
+#auth,#choix{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;padding:20px 16px;overflow:auto}
+#auth[hidden],#choix[hidden]{display:none}
+.authBox .opt{display:flex;gap:12px;align-items:center;margin:8px 0 0;padding:10px 14px;min-height:60px;border:1px solid var(--line);border-radius:12px;background:var(--bg);cursor:pointer}
+.authBox .opt:has(:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.authBox .opt input{width:20px;height:20px;min-height:0;flex:none;accent-color:var(--red)}
+.authBox .opt .cap{display:block;margin:0}
+.bud h3{margin:0;font-size:18px;flex:1;min-width:0;overflow-wrap:anywhere}
+.bud .acces{list-style:none;margin:4px 0 12px;padding:0}
+.bud .acces li{padding:8px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.bud .acces .cap{display:block;margin:0}
+.bud .boite{margin:12px 0 0}
 .authBox{width:min(420px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:24px 20px}
 .authBox h2{margin:0 0 4px;font-size:24px}
 .authBox label{display:block;margin:14px 0 6px}
@@ -535,15 +544,15 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .authBox .voirMdp input{width:20px;height:20px;min-height:0;padding:0;accent-color:var(--red)}
 #auCode{letter-spacing:.3em;font-size:22px}
 .authBox .lien{display:block;padding:6px 0;min-height:36px;text-align:left}
-#auErr{color:var(--alerte);min-height:0;margin:8px 0 0}
-#auErr:empty{display:none}
+#auErr,#chErr{color:var(--alerte);min-height:0;margin:8px 0 0}
+#auErr:empty,#chErr:empty{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
 </head>
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.17.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.18.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -565,6 +574,22 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     <button class="lien" id="auOubli" type="button">Mot de passe oublié</button>
   </div>
 </div></div>
+<div id="choix" hidden><div class="authBox" role="dialog" aria-labelledby="chTitre">
+  <h2 id="chTitre">Quel budget veux-tu utiliser ?</h2>
+  <p class="cap">Tu pourras en créer d'autres, les renommer ou les supprimer dans le menu ☰, Budgets.</p>
+  <form id="chForm" novalidate>
+    <label class="opt"><input type="radio" name="ch" value="perso" checked><span><b>Mon budget personnel</b><span class="cap">Pour toi seul</span></span></label>
+    <label class="opt"><input type="radio" name="ch" value="partage"><span><b>Un budget à partager</b><span class="cap">En couple, en famille, pour une personne que tu aides</span></span></label>
+    <label class="opt"><input type="radio" name="ch" value="deux"><span><b>Les deux</b><span class="cap">Un personnel et un à partager</span></span></label>
+    <label class="opt"><input type="radio" name="ch" value="code"><span><b>J'ai reçu un code</b><span class="cap">Pour rejoindre le budget d'une autre personne</span></span></label>
+    <div id="chNomL" hidden><label class="lab" for="chNom">Nom du budget à partager</label><input type="text" id="chNom" maxlength="40" placeholder="Ex. Couple" autocomplete="off"></div>
+    <div id="chCodeL" hidden><label class="lab" for="chCode">Code du budget</label><input type="text" id="chCode" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false"><p class="cap">La personne qui a créé ce budget verra ton nom et ton courriel.</p></div>
+    <p class="cap" id="chErr" role="alert"></p>
+    <button class="btn" id="chGo" type="submit">Commencer</button>
+  </form>
+  <div id="chCorb"></div>
+  <button class="lien" id="chOut" type="button" style="margin-top:10px">Se déconnecter</button>
+</div></div>
 <nav id="menu" aria-label="Pages" hidden>
   <div class="espm" id="espMenu" hidden></div>
   <div class="mg">Au quotidien</div>
@@ -582,6 +607,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <a href="#comptes" id="n-comptes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="mt"><b>Comptes</b><span>Soldes par compte</span></span></a>
   <a href="#emprunts" id="n-emprunts"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/></svg></span><span class="mt"><b>Emprunts</b><span>Auto, prêts, versements</span></span></a>
   <div class="mg">Horizon</div>
+  <a href="#budgets" id="n-budgets"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/></svg></span><span class="mt"><b>Budgets</b><span>Créer, partager, supprimer</span></span></a>
   <a href="#categories" id="n-categories"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mt"><b>Réglages</b><span>Budget, rappels, thèmes</span></span></a>
   <a href="#nouveautes" id="n-nouveautes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt"><b>Nouveautés</b><span>Historique des versions</span></span></a>
 </nav>
@@ -888,6 +914,25 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div id="cDetail" hidden></div>
 </section>
 
+<section id="v-budgets" hidden>
+  <div class="wrap" id="partBox" style="padding-block:24px;max-width:760px;margin-inline:0">
+    <h2 style="font-size:26px">Budgets</h2>
+    <p class="cap" style="margin-top:0">Un budget pour toi seul, à deux ou pour une personne que tu aides : garde seulement ceux qui te servent. Chacun a ses propres opérations, catégories et comptes.</p>
+    <div id="budListe"></div>
+    <h2 style="margin-top:28px">Créer un budget</h2>
+    <p class="cap" style="margin-top:-6px">Toi seul y as accès tant que tu ne donnes pas son code.</p>
+    <div class="ligneF"><input type="text" id="budNom" placeholder="Ex. Couple, Budget de Léa" aria-label="Nom du nouveau budget" maxlength="40"><button class="btn" id="budCreer">Créer</button></div>
+    <div class="acts" id="budPersoL" hidden><button class="lien" id="budPerso" type="button">+ Créer mon budget personnel</button></div>
+    <h2 style="margin-top:28px">Rejoindre un budget</h2>
+    <p class="cap" style="margin-top:-6px">Entre le code que la personne t'a donné. Elle verra ton nom et ton courriel dans la liste des accès.</p>
+    <div class="ligneF"><input type="text" id="budCode" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Code du budget" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn2" id="budJoindre">Rejoindre</button></div>
+    <h2 style="margin-top:28px">Inviter quelqu'un</h2>
+    <ol class="steps cap" id="invSteps"><li>Touche Partager en haut de l'écran et invite la personne avec le niveau <b>Contributeur</b>.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle ouvre Horizon, va dans le menu ☰, Budgets, et entre le code.</li></ol>
+    <p class="cap">Une personne ne voit que les budgets dont elle a le code. Dans un budget partagé, chaque opération montre qui l'a inscrite.</p>
+    <div id="budCorb"></div>
+  </div>
+</section>
+
 <section id="v-categories" hidden>
   <div class="wrap" style="padding-block:20px">
     <h2 style="font-size:26px;margin-bottom:12px">Réglages</h2>
@@ -896,7 +941,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <button type="button" data-sp="annuelles">Dépenses annuelles</button>
       <button type="button" data-sp="recurrentes">Récurrentes</button>
       <button type="button" data-sp="rappels">Rappels</button>
-      <button type="button" data-sp="partage" id="spPartage">Partage</button>
       <button type="button" data-sp="import">Importer</button>
       <button type="button" data-sp="apparence">Apparence</button>
       <button type="button" data-sp="donnees">Appareils et données</button>
@@ -929,19 +973,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
       <div id="rpNotif" style="margin-top:10px"></div>
       <p class="cap">Sur ton téléphone, les rappels apparaissent quand tu ouvres Horizon. Les notifications ne sont possibles que dans l'appli de bureau (Réglages, Appareils et données).</p>
     </div>
-    <div class="grp" id="partBox" data-sp="partage" hidden>
-      <h2>Budgets partagés</h2>
-      <p class="cap">Ton budget personnel reste privé : personne d'autre ne le voit. Crée autant de budgets partagés que tu veux (couple, personne que tu aides…). Tu changes de budget avec le sélecteur en haut de l'écran ou dans le menu ☰.</p>
-      <div id="budListe"></div>
-      <h2 style="margin-top:22px;font-size:17px">Créer un budget partagé</h2>
-      <div class="ligneF"><input type="text" id="budNom" placeholder="Ex. Couple, Budget de Léa" aria-label="Nom du nouveau budget" maxlength="40"><button class="btn" id="budCreer">Créer</button></div>
-      <h2 style="margin-top:22px;font-size:17px">Rejoindre un budget</h2>
-      <p class="cap" style="margin-top:-6px">Entre le code que la personne t'a donné.</p>
-      <div class="ligneF"><input type="text" id="budCode" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Code du budget" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn2" id="budJoindre">Rejoindre</button></div>
-      <h2 style="margin-top:22px;font-size:17px">Inviter quelqu'un</h2>
-      <ol class="steps cap" id="invSteps"><li>Touche Partager en haut de l'écran et invite la personne avec le niveau <b>Contributeur</b>.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle ouvre Horizon, va dans Réglages, Partage, et entre le code.</li></ol>
-      <p class="cap">Chaque personne invitée a aussi son propre budget privé. Une personne ne voit que les budgets dont elle a le code. Dans un budget partagé, chaque opération montre qui l'a inscrite.</p>
-    </div>
     <div class="grp apparence" data-sp="apparence">
       <h2>Apparence</h2>
       <p class="cap">Ton choix s'applique sur cet appareil. Les autres personnes qui partagent un budget gardent le leur.</p>
@@ -955,7 +986,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
     </div>
     <div class="grp" data-sp="donnees">
       <div id="compteBox" hidden style="margin-bottom:26px"><h2>Ton compte</h2><p class="cap">Connecté avec <b id="sbMail"></b>. Tes données sont gardées dans ta base sécurisée (Supabase, Montréal) et te suivent sur tous tes appareils.</p><div class="acts"><button class="btn2" id="sbOut" type="button">Se déconnecter</button><button class="lien" id="sbSup" type="button">Supprimer mon compte</button></div>
-        <div id="supBox" class="boite" hidden style="margin-top:12px"><p><b>Supprimer ton compte pour toujours ?</b></p><p>Ton budget personnel et ses données seront effacés, sans retour possible. Un budget partagé reste aux autres membres. Télécharge d'abord une sauvegarde (plus bas) si tu veux garder une copie.</p><label class="lab" for="supMot">Écris SUPPRIMER pour confirmer</label><input type="text" id="supMot" autocomplete="off" autocapitalize="characters" style="display:block;width:100%;max-width:280px;min-height:44px;margin:6px 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><div class="acts"><button class="btn" id="supGo" type="button" disabled>Supprimer mon compte</button><button class="btn2" id="supAnn" type="button">Annuler</button></div></div></div>
+        <div id="supBox" class="boite" hidden style="margin-top:12px"><p><b>Supprimer ton compte pour toujours ?</b></p><p>Tes budgets et leurs données seront effacés, sans retour possible. Un budget partagé reste aux autres membres. Télécharge d'abord une sauvegarde (plus bas) si tu veux garder une copie.</p><label class="lab" for="supMot">Écris SUPPRIMER pour confirmer</label><input type="text" id="supMot" autocomplete="off" autocapitalize="characters" style="display:block;width:100%;max-width:280px;min-height:44px;margin:6px 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><div class="acts"><button class="btn" id="supGo" type="button" disabled>Supprimer mon compte</button><button class="btn2" id="supAnn" type="button">Annuler</button></div></div></div>
       <h2>Horizon sur tes appareils</h2>
       <p class="cap">Version d'Horizon : <b id="verNo"></b>. <a href="#nouveautes">Voir les nouveautés</a></p>
       <div id="instBox" hidden><p class="cap">Installe Horizon comme une appli, avec son icône et sa propre fenêtre.</p><div class="acts"><button class="btn2" id="inst">Installer l'appli de bureau</button></div></div>
@@ -998,6 +1029,8 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.18.0 · 23 décembre 2026</h3>
+    <ul><li>Nouvelle page Budgets dans le menu : crée, renomme ou supprime tes budgets, y compris le personnel. Le partage s'y trouve maintenant, au lieu des Réglages.</li><li>À la création d'un compte, tu choisis par quoi commencer : un budget personnel, un budget à partager, les deux, ou un code reçu.</li><li>Dans un budget que tu as créé, tu vois qui y a accès : nom, courriel et date. Les autres membres ne voient pas cette liste.</li><li>Seul le créateur peut supprimer un budget partagé. Un budget supprimé garde ses données et peut être restauré au bas de la page.</li></ul>
     <h3>Version 1.17.0 · 22 décembre 2026</h3>
     <ul><li>Nouvelle page Emprunts (menu, Avenir) pour un prêt auto, un prêt personnel, une hypothèque ou un achat financé, sans créer de compte.</li><li>Entre ce que tu connais : montant emprunté, taux d'intérêt, versement, nombre de versements. Horizon calcule ce qui manque et montre le solde, les intérêts et la date de fin.</li><li>Un emprunt déjà fini de payer s'ajoute aussi : ses versements de l'année vont dans tes dépenses. Ceux qui y sont déjà ne sont pas comptés deux fois.</li><li>Les prochains versements apparaissent dans le calendrier et dans « À confirmer ».</li></ul>
     <h3>Version 1.16.0 · 22 décembre 2026</h3>
@@ -1168,11 +1201,12 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.17.0';
+const VERSION='1.18.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
-let SB=null,sbPerso=null,sbDouce=true,sbMailU='',sbEspL=[];
+let SB=null,sbPerso=null,sbDouce=true,sbMailU='',sbEspL=[],sbInfos=new Map(),sbCorb=[];
+const estSb=()=>usr===sbUsr;
 const sbEspCb=new Set(),sbBudgets=new Map();
 const sbClone=o=>o==null?o:JSON.parse(JSON.stringify(o));
 const sbSnap=(id,d)=>({id,exists:d!=null,data:()=>sbClone(d)??undefined,metadata:{fromCache:false}});
@@ -1261,8 +1295,11 @@ function sbCol(path){
   return {...requete([]),doc:id=>sbRef(bid,String(id))};
 }
 async function sbChargerEspaces(){
-  const {data,error}=await SB.from('membres').select('budget_id,budgets(nom,perso)').eq('user_id',uid);if(error)throw error;
-  sbEspL=data.filter(r=>r.budgets&&!r.budgets.perso).map(r=>({id:r.budget_id,nom:r.budgets.nom}));
+  const {data,error}=await SB.rpc('mes_budgets');if(error)throw error;
+  const l=data||[],actifs=l.filter(r=>!r.supprime_le),pe=actifs.find(r=>r.perso);
+  sbPerso=pe?pe.id:null;if(pe)infos.set('perso',pe.nom);else infos.delete('perso');
+  sbInfos=new Map(actifs.map(r=>[r.perso?'perso':r.id,r]));sbCorb=l.filter(r=>r.supprime_le);
+  sbEspL=actifs.filter(r=>!r.perso).map(r=>({id:r.id,nom:r.nom}));for(const r of sbEspL)infos.set(r.id,r.nom);
   for(const f of [...sbEspCb])f();
 }
 const sbEspaces={
@@ -1313,14 +1350,15 @@ const sbMsg=e=>{const m=String(e?.message||'');return /invalid login|invalid cre
 async function sbEntrer(u){
   if(!u)return;if(uid===u.id){if(auM!=='nouveau')$('auth').hidden=true;return}
   etat('Chargement de tes données…');
-  const {data,error}=await SB.rpc('budget_perso');
-  if(error){etat('Impossible de joindre ton compte. Vérifie ta connexion puis recharge la page.',true);return}
-  uid=u.id;usr=sbUsr;sbMailU=u.email||'';sbPerso=data;db={collection:sbCol};st.mode='nuage';
+  try{await sbChargerEspaces()}catch(e){etat('Impossible de joindre ton compte. Vérifie ta connexion puis recharge la page.',true);return}
+  uid=u.id;usr=sbUsr;sbMailU=u.email||'';db={collection:sbCol};st.mode='nuage';
   try{const e=localStorage.getItem('boussole-espace');espace=e&&/^[A-Z0-9]{16}$/.test(e)?e:'perso'}catch(e){espace='perso'}
   $('auth').hidden=true;
   $('compteBox').hidden=false;$('sbMail').textContent=sbMailU;
-  $('invSteps').innerHTML='<li>La personne ouvre Horizon à la même adresse et se crée un compte.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle va dans Réglages, Partage, et entre le code.</li>';
-  abonnerEspaces();ouvrirEspace();
+  $('invSteps').innerHTML='<li>La personne ouvre Horizon à la même adresse et se crée un compte.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle choisit « J\'ai reçu un code » à sa première connexion, ou va dans le menu ☰, Budgets.</li>';
+  espaces=sbEspL;espOk=true;if(!budOk(espace))garderEspace(premierBud());
+  if(espace)ouvrirEspace();else montrerChoix();
+  abonnerEspaces();
 }
 async function sbDemarrer(){
   etat('Connexion…');
@@ -1380,7 +1418,7 @@ $('auForm').addEventListener('submit',async e=>{
   b.disabled=false;
 });
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState!=='visible'||!sbPerso)return;
+  if(document.visibilityState!=='visible'||!estSb())return;
   for(const c of sbBudgets.values())if(c.pret)c.charger().catch(()=>{});
   sbChargerEspaces().catch(()=>{});
 });
@@ -1406,6 +1444,7 @@ async function demarrer(){
 let charge={};
 function pret(n){if(st.mode==='nuage'&&!charge[n]){toast('Tes données finissent de charger. Réessaie dans un instant.');throw new Error('pas pret')}}
 function ouvrirEspace(){
+  budOuvert=reelBud(espace);
   for(const f of subs)try{f()}catch(e){}subs=[];charge={};unsubTx&&unsubTx();unsubTx=null;anAbonne=null;
   prevAbonne=null;Object.assign(st,{txPrev:null,cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],epa:new Map(),ctx:new Map(),plc:{}});
   col=db.collection(espace==='perso'?'data/users/'+uid:'budgets/'+espace+'/donnees');
@@ -1415,7 +1454,23 @@ function ouvrirEspace(){
 }
 /* ---------- budgets partagés ---------- */
 let espaces=[],espOk=false,infos=new Map();
-const nomBud=id=>id==='perso'?'Personnel':(infos.get(id)||espaces.find(x=>x.id===id)?.nom||'Budget partagé');
+let budOuvert=null,sansBud=false,choixOccupe=false; // budOuvert : vrai identifiant du budget à l'écran
+const aPerso=()=>!estSb()||!!sbPerso;
+const reelBud=id=>id==='perso'&&estSb()?sbPerso:id;
+const budOk=id=>id==='perso'?aPerso():espaces.some(x=>x.id===id);
+const premierBud=()=>aPerso()?'perso':espaces[0]?.id||null;
+function garderEspace(id){espace=id;try{if(id)localStorage.setItem('boussole-espace',id);else localStorage.removeItem('boussole-espace')}catch(e){}}
+// Le budget affiché peut disparaître : supprimé ici, sur un autre appareil ou par son créateur.
+function verifierEspace(){
+  if(choixOccupe)return;
+  if(budOk(espace)&&reelBud(espace)===budOuvert)return;
+  const perdu=!!budOuvert&&!budOk(espace),nom=perdu?nomBud(espace):'';
+  if(!budOk(espace))garderEspace(premierBud());
+  if(!espace){montrerChoix();return}
+  $('choix').hidden=true;sansBud=false;ouvrirEspace();
+  if(perdu)toast(`« ${nom} » n'est plus dans ta liste. Tu regardes « ${nomBud(espace)} ».`);
+}
+const nomBud=id=>id==='perso'?(infos.get('perso')||'Personnel'):(infos.get(id)||espaces.find(x=>x.id===id)?.nom||'Budget partagé');
 const fmtCode=id=>id.match(/.{4}/g).join('-');
 const lireCode=t=>String(t||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
 function nouveauCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',b=new Uint8Array(16);crypto.getRandomValues(b);return [...b].map(x=>A[x%32]).join('')}
@@ -1423,8 +1478,7 @@ function abonnerEspaces(){
   db.collection('data/users/'+uid).doc('espaces').onSnapshot(s=>{
     if(s.metadata?.fromCache&&!s.exists)return;
     const l=s.exists?s.data().items:[];espaces=Array.isArray(l)?l.filter(x=>x&&/^[A-Z0-9]{16}$/.test(x.id)).map(x=>({id:x.id,nom:String(x.nom||'').slice(0,40)})):[];espOk=true;
-    if(espace!=='perso'&&!espaces.some(x=>x.id===espace)){espace='perso';try{localStorage.setItem('boussole-espace','perso')}catch(e){}ouvrirEspace()}
-    majEspace();if(st.vue==='categories')rendreBudListe();
+    verifierEspace();majEspace();if(st.vue==='budgets')rendreBudgets();
   },()=>{});
 }
 async function sauverEspaces(l){
@@ -1433,57 +1487,161 @@ async function sauverEspaces(l){
 }
 function changerEspace(id){
   if(st.mode!=='nuage'||id===espace)return;
-  garderBrouillons();espace=id;try{localStorage.setItem('boussole-espace',id)}catch(e){}
-  ouvrirEspace();toast(id==='perso'?'Tu regardes ton budget personnel.':'Tu regardes « '+nomBud(id)+' ».');
+  garderBrouillons();garderEspace(id);
+  ouvrirEspace();toast('Tu regardes « '+nomBud(id)+' ».');
 }
 function majEspace(){
   const nuage=st.mode==='nuage';
-  $('partBox').hidden=!nuage;
+  $('n-budgets').hidden=!nuage;
   const sel=$('espSel');sel.hidden=!nuage;$('espMenu').hidden=!nuage;
   if(!nuage)return;
-  const l=[{id:'perso',nom:'Personnel'},...espaces.map(x=>({id:x.id,nom:nomBud(x.id)}))];
-  const h=l.map(x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`).join('')+`<option value="__gerer">＋ Créer ou rejoindre…</option>`;
+  const l=[...(aPerso()?['perso']:[]),...espaces.map(x=>x.id)].map(id=>({id,nom:nomBud(id)}));
+  const h=l.map(x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`).join('')+`<option value="__gerer">Gérer mes budgets…</option>`;
   if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h}
   sel.value=espace;
-  $('espMenu').innerHTML=`<span class="lab">Budget affiché</span>`+l.map(x=>`<button type="button" data-esp="${esc(x.id)}" aria-current="${x.id===espace}"><i></i>${esc(x.nom)}</button>`).join('')+`<button type="button" class="gerer" data-esp="__gerer">＋ Créer ou rejoindre un budget</button>`;
+  $('espMenu').innerHTML=`<span class="lab">Budget affiché</span>`+l.map(x=>`<button type="button" data-esp="${esc(x.id)}" aria-current="${x.id===espace}"><i></i>${esc(x.nom)}</button>`).join('')+`<button type="button" class="gerer" data-esp="__gerer">Gérer mes budgets</button>`;
 }
-function allerPartage(){sousPage='partage';try{localStorage.setItem('boussole-sp','partage')}catch(e){}if(location.hash!=='#categories')location.hash='categories';else rendre();setTimeout(()=>$('partBox').scrollIntoView({block:'start'}),50)}
+function allerPartage(){if(location.hash!=='#budgets')location.hash='budgets';else rendre();scrollTo(0,0)}
 $('espSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__gerer'){e.target.value=espace;allerPartage();return}changerEspace(v)});
 $('espMenu').addEventListener('click',e=>{const b=e.target.closest('[data-esp]');if(!b)return;const v=b.dataset.esp;if(v==='__gerer'){allerPartage();return}changerEspace(v)});
+let budEdit=null,budSup=null,budMembres=null; // budMembres : code du budget -> personnes, pour les budgets que j'ai créés
+const dateFr=t=>{const d=new Date(t);return isNaN(d)?'':d.getDate()+' '+MOIS[d.getMonth()]+' '+d.getFullYear()};
+let budMembresLu=0;
+function rendreBudgets(siVieux){
+  if(st.mode!=='nuage')return;
+  rendreBudListe();
+  if(siVieux&&Date.now()-budMembresLu<5000)return;budMembresLu=Date.now(); // rendre() passe souvent ici
+  if(estSb())SB.rpc('membres_de_mes_budgets').then(({data,error})=>{
+    if(error)throw error;const m=new Map();for(const r of data||[]){if(!m.has(r.budget_id))m.set(r.budget_id,[]);m.get(r.budget_id).push(r)}
+    budMembres=m;rendreBudListe();
+  }).catch(()=>{if(!budMembres){budMembres='erreur';rendreBudListe()}});
+}
+function accesHtml(id){
+  if(budMembres==='erreur')return '<p class="cap">La liste des accès n\'a pas pu être chargée. Rouvre cette page pour réessayer.</p>';
+  if(!budMembres)return '<p class="cap">Chargement des accès…</p>';
+  const l=budMembres.get(id)||[];
+  return `<div class="lab" style="margin-top:12px">Qui a accès (${l.length})</div><ul class="acces">`+l.map(m=>{
+    const moi=m.user_id===uid,mail=String(m.courriel||''),nom=String(m.nom||''),sans=!nom||nom===mail.split('@')[0];
+    return `<li><b>${esc(sans?mail:nom)}</b>${moi?' (toi)':''}<span class="cap">${sans?'':esc(mail)+' · '}${moi?'Créateur du budget':'A accès depuis le '+dateFr(m.ajoute)}</span></li>`}).join('')+'</ul>'+(l.length<2?'<p class="cap">Personne d\'autre pour l\'instant. Donne le code ci-dessous à la personne à inviter.</p>':'');
+}
 function rendreBudListe(){
   if(st.mode!=='nuage')return;
+  $('budPersoL').hidden=aPerso();rendreCorb();
   const el=$('budListe');if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
-  el.innerHTML=espaces.length?espaces.map(x=>`<div class="bud" data-id="${esc(x.id)}"><div class="haut"><input type="text" value="${esc(nomBud(x.id))}" maxlength="40" aria-label="Nom du budget"><button class="btn2" data-act="nom">Renommer</button></div><div class="cap" style="margin-top:8px">Code à donner aux personnes invitées :</div><span class="code">${fmtCode(x.id)}</span><div class="acts"><button class="mini" data-act="copier">Copier le code</button>${x.id===espace?'<span class="cap" style="align-self:center">Affiché en ce moment</span>':`<button class="mini" data-act="ouvrir">Afficher ce budget</button>`}<button class="mini" data-act="quitter">Retirer de ma liste</button></div></div>`).join(''):'<p class="cap">Aucun budget partagé pour l\'instant.</p>';
+  const ids=[...(aPerso()?['perso']:[]),...espaces.map(x=>x.id)];
+  el.innerHTML=ids.map(id=>{
+    const nom=esc(nomBud(id)),perso=id==='perso',mien=estSb()&&!!sbInfos.get(id)?.mien,nb=sbInfos.get(id)?.membres||1,autres=nb-1;
+    const sorte=perso?'Personnel, toi seul y as accès':!estSb()?'Partagé':!mien?'Partagé avec toi':autres?'Créé par toi, partagé avec '+autres+' personne'+(autres>1?'s':''):'Créé par toi, pas encore partagé';
+    const haut=budEdit===id?`<div class="haut"><input type="text" value="${nom}" maxlength="40" aria-label="Nom du budget"><button class="btn" data-act="nom">Enregistrer</button><button class="btn2" data-act="annuler">Annuler</button></div>`
+      :`<div class="haut"><h3>${nom}</h3>${id===espace?'<span class="cap" style="margin:0">Affiché en ce moment</span>':''}</div>`;
+    const sup=budSup!==id?'':mien
+      ?`<div class="boite"><p><b>Supprimer « ${nom} » ?</b></p><p>${autres?`${autres>1?autres+' autres personnes perdront':'1 autre personne perdra'} aussi l'accès. `:''}Le budget disparaît, mais rien n'est effacé : tu pourras le restaurer au bas de cette page.</p><div class="acts"><button class="btn" data-act="supprimer">Supprimer</button>${autres?'<button class="btn2" data-act="quitter">Me retirer et le laisser aux autres</button>':''}<button class="btn2" data-act="annuler">Annuler</button></div></div>`
+      :`<div class="boite"><p><b>Quitter « ${nom} » ?</b></p><p>Tu n'y auras plus accès. Les autres personnes le gardent, avec ce que tu y as inscrit. Pour revenir, il te faudra son code.</p><div class="acts"><button class="btn" data-act="quitter">Quitter</button><button class="btn2" data-act="annuler">Annuler</button></div></div>`;
+    return `<div class="bud" data-id="${esc(id)}">${haut}<p class="cap" style="margin:2px 0 8px">${sorte}</p>${mien&&!perso?accesHtml(id):''}${perso?'':`<div class="cap" style="margin-top:8px">Code à donner aux personnes invitées :</div><span class="code">${fmtCode(id)}</span>`}<div class="acts">${id===espace?'':'<button class="mini" data-act="ouvrir">Afficher</button>'}${perso?'':'<button class="mini" data-act="copier">Copier le code</button>'}${perso&&!estSb()?'':'<button class="mini" data-act="modifier">Renommer</button>'}${perso&&!estSb()?'':`<button class="mini" data-act="${mien?'demSup':'demQuit'}">${mien?'Supprimer':'Quitter'}</button>`}</div>${sup}</div>`}).join('');
 }
+const corbHtml=()=>!sbCorb.length?'':`<h2 style="margin-top:28px">Budgets supprimés</h2><p class="cap" style="margin-top:-6px">Restaure un budget pour le retrouver au complet. Les personnes qui y avaient accès le retrouvent aussi.</p>`+sbCorb.map(r=>`<div class="bud"><div class="haut"><h3>${esc(r.nom)}</h3><button class="mini" type="button" data-rest="${esc(r.id)}">Restaurer</button></div><p class="cap" style="margin:2px 0 0">Supprimé le ${dateFr(r.supprime_le)}</p></div>`).join('');
+function rendreCorb(){$('budCorb').innerHTML=$('chCorb').innerHTML=estSb()?corbHtml():''}
+async function rpcBud(f,a){const {data,error}=await SB.rpc(f,a);if(error)throw error;return data}
+const echecBud=err=>{if(err?.message==='pas pret')return;toast(/Trop de budgets/.test(err?.message||'')?'Tu as déjà 20 budgets, le maximum.':'Échec. Vérifie ta connexion et réessaie.')};
+async function restaurerBud(id,ouvre){
+  await rpcBud('restaurer_budget',{p_id:id});await sbBudgets.get(id)?.charger().catch(()=>{});
+  choixOccupe=true;try{await sbChargerEspaces()}finally{choixOccupe=false}
+  entrerBudget(ouvre||sansBud?(id===sbPerso?'perso':id):espace);
+  if(st.vue==='budgets')rendreBudgets();
+}
+for(const z of ['budCorb','chCorb'])$(z).addEventListener('click',async e=>{
+  const b=e.target.closest('[data-rest]');if(!b)return;b.disabled=true;
+  try{await restaurerBud(b.dataset.rest);toast('Budget restauré.')}catch(err){b.disabled=false;echecBud(err)}
+});
 $('budListe').addEventListener('click',async e=>{
   const b=e.target.closest('[data-act]');if(!b)return;const box=b.closest('.bud'),id=box.dataset.id,act=b.dataset.act;
+  const rendu=()=>{document.activeElement?.blur?.();rendreBudListe()};
   try{
     if(act==='copier'){try{await navigator.clipboard.writeText(fmtCode(id));toast('Code copié.')}catch(err){toast('Copie impossible : note le code affiché.')}}
     if(act==='ouvrir')changerEspace(id);
+    if(act==='modifier'){budEdit=id;budSup=null;rendu();const i=$('budListe').querySelector('input');i?.focus();i?.select()}
+    if(act==='demSup'||act==='demQuit'){budSup=id;budEdit=null;rendu();$('budListe').querySelector('.boite')?.scrollIntoView({block:'nearest'})}
+    if(act==='annuler'){budEdit=budSup=null;rendu()}
     if(act==='nom'){const n=box.querySelector('input').value.trim().slice(0,40);if(!n){toast('Donne un nom au budget.');return}
-      const c=db.collection('budgets/'+id+'/donnees').doc('info'),s=await c.get();await c.set({...(s.exists?s.data():{}),nom:n});infos.set(id,n);
-      box.querySelector('input').blur();await sauverEspaces(espaces.map(x=>x.id===id?{...x,nom:n}:x));toast('Budget renommé.')}
-    if(act==='quitter'){const old=espaces;if(id===espace)changerEspace('perso');await sauverEspaces(espaces.filter(x=>x.id!==id));toast('Budget retiré de ta liste. Ses données restent pour les autres membres.',async()=>{await sauverEspaces(old)})}
-  }catch(err){if(err?.message!=='pas pret')toast('Échec. Réessaie.')}
+      b.disabled=true;
+      if(estSb()){const {error}=await SB.from('budgets').update({nom:n}).eq('id',reelBud(id));if(error)throw error;infos.set(id,n);budEdit=null;document.activeElement?.blur?.();await sbChargerEspaces()}
+      else{const c=db.collection('budgets/'+id+'/donnees').doc('info'),s=await c.get();await c.set({...(s.exists?s.data():{}),nom:n});infos.set(id,n);budEdit=null;document.activeElement?.blur?.();await sauverEspaces(espaces.map(x=>x.id===id?{...x,nom:n}:x))}
+      rendu();toast('Budget renommé.')}
+    if(act==='supprimer'){
+      b.disabled=true;garderBrouillons();const nom=nomBud(id),vrai=reelBud(id),affiche=id===espace;await rpcBud('supprimer_budget',{p_id:vrai});
+      budSup=null;await sbChargerEspaces();rendu();
+      toast(`« ${nom} » est supprimé.`,()=>restaurerBud(vrai,affiche))}
+    if(act==='quitter'){
+      b.disabled=true;const nom=nomBud(id),mien=estSb()&&sbInfos.get(id)?.mien,old=espaces;budSup=null;
+      if(estSb()){await rpcBud('quitter_budget',{p_id:id});await sbChargerEspaces()}
+      else{if(id===espace)changerEspace('perso');await sauverEspaces(espaces.filter(x=>x.id!==id))}
+      rendu();toast(`Tu as quitté « ${nom} ». Les autres personnes le gardent.`,mien?null:async()=>{if(estSb()){await rpcBud('rejoindre_budget',{p_code:id});await sbChargerEspaces()}else await sauverEspaces(old)})}
+  }catch(err){b.disabled=false;echecBud(err)}
 });
+/* Création : partagée par la page Budgets et le premier choix */
+async function creerBud(n){
+  if(estSb())return rpcBud('creer_budget',{p_nom:n});
+  const id=nouveauCode();await db.collection('budgets/'+id+'/donnees').doc('info').set({nom:n,cree:new Date().toISOString(),par:uid});await sauverEspaces([...espaces,{id,nom:n}]);return id;
+}
+async function creerPerso(){
+  try{localStorage.removeItem('boussole-brouillons-perso');localStorage.removeItem('boussole-cpt-perso')}catch(e){} // ceux d'un ancien budget personnel
+  await rpcBud('budget_perso');
+}
+// Rend le nom du budget, ou null si le code est inconnu
+async function joindreBud(id){
+  const s=estSb()?await sbRejoindre(id):await db.collection('budgets/'+id+'/donnees').doc('info').get();if(!s.exists)return null;
+  const n=String(s.data().nom||'Budget partagé').slice(0,40);infos.set(id,n);if(!estSb())await sauverEspaces([...espaces,{id,nom:n}]);return n;
+}
+function entrerBudget(id){
+  $('choix').hidden=true;sansBud=false;if(!budOk(id))id=premierBud();if(!id){montrerChoix();return}
+  if(id===espace&&reelBud(id)===budOuvert){majEspace();return}
+  if(espace)garderBrouillons();garderEspace(id);ouvrirEspace();
+}
 $('budCreer').onclick=async()=>{
   const n=$('budNom').value.trim().slice(0,40);if(!n){toast('Donne un nom au budget, par exemple Couple.');$('budNom').focus();return}
-  if(st.mode!=='nuage')return;const b=$('budCreer');b.disabled=true;
-  try{if(!espOk){toast('Tes budgets finissent de charger. Réessaie dans un instant.');b.disabled=false;return}let id;if(sbPerso){const r=await SB.rpc('creer_budget',{p_nom:n});if(r.error)throw r.error;id=r.data}else{id=nouveauCode();await db.collection('budgets/'+id+'/donnees').doc('info').set({nom:n,cree:new Date().toISOString(),par:uid})}infos.set(id,n);await sauverEspaces([...espaces,{id,nom:n}]);$('budNom').value='';changerEspace(id);rendreBudListe();toast(`Budget « ${n} » créé. Donne son code aux personnes à inviter.`)}
-  catch(err){if(err?.message!=='pas pret')toast('Échec de la création. Réessaie.')}
+  if(st.mode!=='nuage')return;if(!espOk){toast('Tes budgets finissent de charger. Réessaie dans un instant.');return}
+  const b=$('budCreer');b.disabled=true;
+  try{const id=await creerBud(n);infos.set(id,n);if(estSb())await sbChargerEspaces();$('budNom').value='';entrerBudget(id);rendreBudgets();scrollTo(0,0);toast(`Budget « ${n} » créé.`)}catch(err){echecBud(err)}
+  b.disabled=false;
+};
+$('budPerso').onclick=async()=>{
+  const b=$('budPerso');b.disabled=true;
+  try{await creerPerso();await sbChargerEspaces();entrerBudget('perso');rendreBudgets();scrollTo(0,0);toast('Ton budget personnel est créé.')}catch(err){echecBud(err)}
   b.disabled=false;
 };
 $('budJoindre').onclick=async()=>{
   const id=lireCode($('budCode').value);if(id.length!==16){toast('Le code compte 16 caractères, par exemple ABCD-EFGH-JKLM-NPQR.');return}
   if(espaces.some(x=>x.id===id)){changerEspace(id);toast('Ce budget est déjà dans ta liste.');return}
+  if(!espOk){toast('Tes budgets finissent de charger. Réessaie dans un instant.');return}
   const b=$('budJoindre');b.disabled=true;
-  try{const s=sbPerso?await sbRejoindre(id):await db.collection('budgets/'+id+'/donnees').doc('info').get();
-    if(!s.exists){toast('Aucun budget ne correspond à ce code. Vérifie-le avec la personne.');b.disabled=false;return}
-    const n=String(s.data().nom||'Budget partagé').slice(0,40);infos.set(id,n);
-    await sauverEspaces([...espaces,{id,nom:n}]);$('budCode').value='';changerEspace(id);toast(`Tu as rejoint « ${n} ».`)}
-  catch(err){if(err?.message!=='pas pret')toast('Impossible de rejoindre pour le moment. Vérifie que tu as été invité comme Contributeur.')}
+  try{const n=await joindreBud(id);
+    if(n==null)toast('Aucun budget ne correspond à ce code. Vérifie-le avec la personne.');
+    else{$('budCode').value='';entrerBudget(id);rendreBudgets();scrollTo(0,0);toast(`Tu as rejoint « ${n} ».`)}}
+  catch(err){if(err?.message!=='pas pret')toast(estSb()?'Impossible de rejoindre pour le moment. Vérifie ta connexion et réessaie.':'Impossible de rejoindre pour le moment. Vérifie que tu as été invité comme Contributeur.')}
   b.disabled=false;
 };
+/* Aucun budget : première connexion, ou tous supprimés */
+function montrerChoix(){
+  sansBud=true;for(const f of subs)try{f()}catch(e){}subs=[];unsubTx&&unsubTx();unsubTx=null;prevAbonne=null;anAbonne=null;budOuvert=null;espace=null;
+  rendreCorb();chMaj();$('choix').hidden=false;etat('');
+}
+const chVal=()=>document.querySelector('input[name=ch]:checked').value;
+function chMaj(){const v=chVal();$('chNomL').hidden=v!=='partage'&&v!=='deux';$('chCodeL').hidden=v!=='code';$('chErr').textContent='';$('chGo').textContent=v==='code'?'Rejoindre':'Commencer'}
+for(const i of document.querySelectorAll('input[name=ch]'))i.onchange=chMaj;
+$('chOut').onclick=()=>$('sbOut').click();
+$('chForm').addEventListener('submit',async e=>{
+  e.preventDefault();const v=chVal(),n=$('chNom').value.trim().slice(0,40),code=lireCode($('chCode').value),err=t=>{$('chErr').textContent=t};err('');
+  if((v==='partage'||v==='deux')&&!n){err('Donne un nom au budget, par exemple Couple.');$('chNom').focus();return}
+  if(v==='code'&&code.length!==16){err('Le code compte 16 caractères, par exemple ABCD-EFGH-JKLM-NPQR.');$('chCode').focus();return}
+  const b=$('chGo');b.disabled=true;choixOccupe=true;let id='perso',fait='';
+  try{
+    if(v==='code'){const x=await joindreBud(code);if(x==null){err('Aucun budget ne correspond à ce code. Vérifie-le avec la personne.');return}id=code;fait=`Tu as rejoint « ${x} ».`}
+    if(v==='perso'||v==='deux')await creerPerso();
+    if(v==='partage'||v==='deux'){const c=await creerBud(n);if(v==='partage')id=c;fait=`« ${n} » est prêt. Son code est dans le menu ☰, Budgets.`}
+    await sbChargerEspaces();$('chNom').value=$('chCode').value='';entrerBudget(id);if(fait)toast(fait);
+  }catch(x){err('Impossible pour le moment. Vérifie ta connexion et réessaie.')}
+  finally{b.disabled=false;choixOccupe=false}
+});
 function nomDe(id){if(!id)return '';if(id===uid)return 'toi';const n=noms.get(id);if(n===undefined&&usr?.profiles){noms.set(id,'');usr.profiles([id]).then(ps=>{noms.set(id,ps?.[id]?.name||'');rendre()}).catch(()=>{})}return noms.get(id)||'une autre personne'}
 function modeLocal(){
   st.mode='local';
@@ -1592,7 +1750,7 @@ function totaux(l){const r={rev:0,dep:0,epa:0};for(const t of l)if(r[t.type]!=nu
 
 /* ---------- rendu ---------- */
 function rendre(){
-  for(const v of ['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
+  for(const v of ['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
   if(st.vue==='mois')rendreMois();
   if(st.vue==='annee')rendreAnnee();
   if(st.vue==='accueil')rendreAccueil();
@@ -1603,9 +1761,10 @@ function rendre(){
   if(st.vue==='emprunts')rendreEmprunts();
   if(st.vue==='rapports')rendreRapport();
   if(st.vue==='abonnements')rendreAbos();
+  if(st.vue==='budgets')rendreBudgets(true);
   if(st.vue==='assistant')rendreAssistant();
-  $('fab').hidden=st.vue==='assistant';$('fabRecu').hidden=!samp||st.vue==='assistant';$('fabAI').hidden=!samp||st.vue==='assistant'||!$('aiPop').hidden;if(st.vue==='assistant'&&!$('aiPop').hidden)fermerPop();
-  if(st.vue==='categories'){majSous();rendreBudListe();if(!st.catsDraft)rendreCats();if(!st.annsDraft)rendreAnnEdit();rendreRecEdit()}
+  $('fab').hidden=st.vue==='assistant'||st.vue==='budgets';$('fabRecu').hidden=!samp||st.vue==='assistant'||st.vue==='budgets';$('fabAI').hidden=!samp||st.vue==='assistant'||!$('aiPop').hidden;if(st.vue==='assistant'&&!$('aiPop').hidden)fermerPop();
+  if(st.vue==='categories'){majSous();if(!st.catsDraft)rendreCats();if(!st.annsDraft)rendreAnnEdit();rendreRecEdit()}
 }
 function rendreMois(){
   let l=txPeriode(st.an,st.mo);const t=totaux(l),dispo=t.rev-t.dep-t.epa;
@@ -1865,7 +2024,7 @@ function restaurerBrouillons(){
 }
 let brDernier='';
 function garderBrouillons(){
-  if(!brOk||st.mode==='attente')return;
+  if(!brOk||st.mode==='attente'||sansBud)return;
   const o={};for(const k in BR)if(st[BR[k]])o[k]=st[BR[k]];
   const j=JSON.stringify(o),cle=cleBr();if(cle+j===brDernier)return;brDernier=cle+j;
   try{if(Object.keys(o).length)localStorage.setItem(cle,j);else localStorage.removeItem(cle)}catch(e){}
@@ -2828,8 +2987,7 @@ function trierRecents(l){
 /* ---------- sous-pages des réglages ---------- */
 let sousPage='cats';try{sousPage=localStorage.getItem('boussole-sp')||'cats'}catch(e){}
 function majSous(){
-  $('spPartage').hidden=st.mode!=='nuage';
-  if(st.mode!=='nuage'&&sousPage==='partage')sousPage='cats';
+  if(sousPage==='partage')sousPage='cats'; // déménagé dans la page Budgets
   for(const b of $('sousNav').children)b.setAttribute('aria-current',b.dataset.sp===sousPage);
   for(const g of document.querySelectorAll('#v-categories .grp[data-sp]'))g.classList.toggle('off',g.dataset.sp!==sousPage);
 }
@@ -3142,7 +3300,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 $('accPrec').onclick=()=>decal(-1);$('accSuiv').onclick=()=>decal(1);$('accActuel').onclick=()=>{allerMoisActuel();rendre()};
 $('mPrec').onclick=()=>decal(-1);$('mSuiv').onclick=()=>decal(1);
 $('aPrec').onclick=()=>{st.an--;abonnerAn();rendre()};$('aSuiv').onclick=()=>{st.an++;abonnerAn();rendre()};
-function route(){const h=decodeURIComponent(location.hash.slice(1));const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','categories','nouveautes'].includes(h)?h:'accueil';if(st.vue==='accueil')allerMoisActuel();rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0)}
+function route(){const h=decodeURIComponent(location.hash.slice(1));const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes'].includes(h)?h:'accueil';if(st.vue==='accueil')allerMoisActuel();rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0)}
 addEventListener('hashchange',route);
 
 /* ---------- export ---------- */

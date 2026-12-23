@@ -593,7 +593,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.20.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.21.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -723,7 +723,7 @@ body.lot .fab,body.lot .fab2{display:none}
       <div id="lotBar" role="group" aria-label="Modifier les opérations sélectionnées" hidden>
         <div id="lotFait" role="status" hidden><span></span><button type="button" class="lien" id="lotDefaire">Annuler</button></div>
         <div class="hd"><span id="lotNb" aria-live="polite"></span><button type="button" class="lien" id="lotFin">Terminer</button></div>
-        <div class="ch"><select id="lotChamp" aria-label="Que veux-tu changer ?"><option value="cat">Catégorie</option><option value="compte">Compte</option><option value="tag">Étiquette</option></select>
+        <div class="ch"><select id="lotChamp" aria-label="Que veux-tu changer ?"><option value="cat">Catégorie</option><option value="compte">Compte</option><option value="tag">Étiquette</option><option value="emp" id="lotEmp">Relier à un emprunt</option></select>
           <select id="lotVal" aria-label="Nouvelle valeur"></select><input id="lotTag" aria-label="Étiquette à ajouter" placeholder="ex. voyage" autocomplete="off" maxlength="24" hidden></div>
         <button type="button" class="btn" id="lotGo" disabled>Modifier</button><p class="cap" id="lotNote"></p>
       </div></div>
@@ -934,7 +934,7 @@ body.lot .fab,body.lot .fab2{display:none}
       </div>
     </form>
     <div id="emListe" style="margin-top:24px"></div>
-    <p class="cap" style="margin-top:20px">Chaque versement compte dans tes dépenses. Les prochains apparaissent dans le calendrier et tu les confirmes d'un geste. Pas besoin de créer un compte ; le solde d'un emprunt n'entre donc pas dans ta valeur nette. Les intérêts sont une estimation : ton contrat fait foi.</p>
+    <p class="cap" style="margin-top:20px">Chaque versement compte dans tes dépenses. Les prochains apparaissent dans le calendrier et tu les confirmes d'un geste. Pour payer depuis un compte, fais un virement (bouton +, Virement) et choisis l'emprunt comme destination. Pas besoin de créer un compte ; le solde d'un emprunt n'entre donc pas dans ta valeur nette. Les intérêts sont une estimation : ton contrat fait foi.</p>
   </div>
 </section>
 
@@ -1086,6 +1086,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.21.0 · 23 décembre 2026</h3>
+    <ul><li>Dans un virement, tu peux choisir un emprunt comme destination, sous tes comptes. L'argent sort du compte de départ, le solde de l'emprunt baisse et le versement compte une seule fois dans tes dépenses.</li><li>Un montant plus élevé ou un paiement en plus réduit le solde et rapproche la fin de l'emprunt.</li><li>Pour un virement déjà inscrit : ouvre-le et choisis l'emprunt, ou coche-en plusieurs dans la page Mois (« Relier à un emprunt »). Il remplace le versement que Horizon avait inscrit pour la même date.</li><li>À l'import d'un relevé, un emprunt peut être choisi au lieu d'une catégorie.</li><li>Le solde d'un emprunt ne baisse plus tant qu'un versement dû est « à confirmer ».</li></ul>
     <h3>Version 1.20.0 · 23 décembre 2026</h3>
     <ul><li>Rapports : les dépenses sont regroupées par couleur. Rouge = budget dépassé, orange = proche de la limite (80 à 100 %), vert = dans le budget (moins de 80 %).</li><li>En haut, tu vois combien de catégories sont dans chaque couleur et où en est ton budget total. Les catégories sans budget sont à part.</li><li>Le PDF montre aussi le pourcentage utilisé et l'état de chaque catégorie, en couleur.</li><li>Page Mois : trie les opérations par date, montant, marchand ou catégorie, pour le mois ou toute l'année.</li><li>« Modifier plusieurs opérations » : coche des opérations, ou tout un marchand d'un coup, puis change leur catégorie, leur compte ou ajoute une étiquette. Un bouton permet d'annuler.</li></ul>
     <h3>Version 1.19.0 · 23 décembre 2026</h3>
@@ -1221,6 +1223,7 @@ body.lot .fab,body.lot .fab2{display:none}
       <div><label class="lab" for="fCpt" id="fCptLab">Compte</label><select id="fCpt"></select></div>
       <div id="fVersL"><label class="lab" for="fVers" id="fVersLab">Vers le compte</label><select id="fVers"></select></div>
     </div>
+    <p class="cap" id="fEmpCap" aria-live="polite" style="margin:8px 0 0" hidden></p>
     <div id="fObjL" hidden style="margin-top:8px"><label class="lab" for="fObj">Pour l'objectif (facultatif)</label><select id="fObj"></select></div>
     <label class="chk" id="fRecL"><input type="checkbox" id="fRec"> Répéter chaque mois</label>
     <p id="err" role="alert"></p>
@@ -1257,12 +1260,12 @@ const DEFAUT=[
  {id:'epargne',nom:'Épargne',type:'epa',plafond:0},{id:'placements',nom:'Placements (CELI, REER)',type:'epa',plafond:0}];
 
 const hot=window.claude?.hot;
-const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],epa:new Map(),q:'',fc:'',fper:'',tri:'',mode:'attente',draft:null};
+const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],eop:new Map(),epa:new Map(),q:'',fc:'',fper:'',tri:'',mode:'attente',draft:null};
 let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.20.0';
+const VERSION='1.21.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -1507,7 +1510,7 @@ function pret(n){if(st.mode==='nuage'&&!charge[n]){toast('Tes données finissent
 function ouvrirEspace(){
   budOuvert=reelBud(espace);
   for(const f of subs)try{f()}catch(e){}subs=[];charge={};unsubTx&&unsubTx();unsubTx=null;anAbonne=null;
-  prevAbonne=null;Object.assign(st,{txPrev:null,cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],epa:new Map(),ctx:new Map(),plc:{}});
+  prevAbonne=null;Object.assign(st,{txPrev:null,cats:DEFAUT.map(c=>({...c})),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],eop:new Map(),epa:new Map(),ctx:new Map(),plc:{}});
   col=db.collection(espace==='perso'?'data/users/'+uid:'budgets/'+espace+'/donnees');
   document.body.classList.toggle('commun',espace!=='perso');
   if(espace!=='perso')subs.push(col.doc('info').onSnapshot(s=>{if(!s.exists)return;const n=String(s.data().nom||'').slice(0,40);if(n&&n!==nomBud(espace)){infos.set(espace,n);majEspace();if(espOk&&espaces.some(x=>x.id===espace&&x.nom!==n))sauverEspaces(espaces.map(x=>x.id===espace?{...x,nom:n}:x)).catch(()=>{})}},()=>{}));
@@ -1738,6 +1741,7 @@ function abonner(){
   subs.push(col.where('cpt','==',1).onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.ctx=m;if(st.vue==='comptes'||st.vue==='accueil'||st.vue==='epargne')rendre()},()=>{}));
   subs.push(col.where('type','==','epa').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.epa=m;if(st.vue==='epargne'||st.vue==='accueil')rendre()},()=>{}));
   subs.push(col.doc('placements').onSnapshot(s=>{charge.placements=true;st.plc=s.exists?{...s.data()}:{};if(st.vue==='placements')rendre()},()=>{}));
+  subs.push(col.where('emp','>=','emp').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.eop=m;if(st.vue!=='categories')rendre()},()=>{})); // les identifiants d'emprunt commencent par « emp »
   subs.push(col.doc('emprunts').onSnapshot(s=>{charge.emprunts=true;const l=s.exists?s.data().items:[];st.emps=Array.isArray(l)?l.filter(x=>x&&x.id&&FREMP[x.freq]).map(x=>({...x})):[];rendre()},()=>{}));
   subs.push(col.doc('recurrents').onSnapshot(s=>{
     charge.recurrents=true;
@@ -1903,7 +1907,7 @@ function rendreMois(){
    if(g.titre)html+=lot.actif?`<h3><label><input type="checkbox" data-grp="${gi}" aria-label="Sélectionner : ${esc(g.titre)}">${esc(g.titre)}<small>${g.l.length} · ${$$(g.tot)}</small></label></h3>`:`<h3>${esc(g.titre)}${parJour?'':`<small> · ${plur(g.l.length,'opération')} · ${$$(g.tot)}</small>`}</h3>`;
    for(const x of g.l){
     const sg=x.type==='rev'?'+ ':x.type==='epa'?'→ ':x.type==='vir'?'⇄ ':'− ';
-    const cp=x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers))+(x.note?' · '+esc(x.note):''):x.compte?esc(x.note||TYPES[x.type]||'')+' · '+esc(nomCpt(x.compte)):'';
+    const cp=empDe(x.emp)?esc(versTxt(x)):x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers))+(x.note?' · '+esc(x.note):''):x.compte?esc(x.note||TYPES[x.type]||'')+' · '+esc(nomCpt(x.compte)):'';
     const [db,fn]=lot.actif?[`<label class="op lot"><input type="checkbox" data-sel="${esc(x.id)}" data-g="${gi}"${lot.sel.has(x.id)?' checked':''}>`,'label']:[`<button class="op" data-id="${esc(x.id)}">`,'button'];
     html+=`${db}${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${x.type==='vir'?'Virement':esc(nomCat(x.cat))}</b><em>${parJour?'':jourCourt(x.date)+' · '}${cp||esc(x.note||TYPES[x.type]||'')}${x.groupe?' · fractionnée':''}${horsBudget(x)?' · hors budget':''}${(x.tags||[]).map(g=>' #'+esc(g)).join('')}${espace!=='perso'&&x.par?' · inscrit par '+esc(nomDe(x.par)):''}</em></span><span class="amt ${x.type==='rev'?'plus':''}">${sg}${$$(Math.round(+x.montant||0))}</span></${fn}>`;
    }
@@ -1931,7 +1935,8 @@ function ciblesLot(){
   const ch=$('lotChamp').value,val=ch==='tag'?lireTags($('lotTag').value)[0]:$('lotVal').value,out=[];if(!val)return out;
   const c=ch==='cat'?catDe(val):null;
   for(const id of lot.sel){const t=st.tx.get(id);if(!t)continue;
-    if(ch==='cat'){if(c&&t.type===c.type&&t.cat!==val)out.push([id,{cat:val}])}
+    if(ch==='emp'){if(empDe(val)&&(t.type==='dep'||t.type==='vir')&&t.emp!==val)out.push([id,{}])}
+    else if(ch==='cat'){if(c&&t.type===c.type&&t.cat!==val)out.push([id,{cat:val}])}
     else if(ch==='compte'){if(cptDe(val)&&(t.type==='dep'||t.type==='rev')&&t.compte!==val)out.push([id,{compte:val,cpt:1}])}
     else if(!(t.tags||[]).includes(val)&&(t.tags||[]).length<5)out.push([id,{tags:[...(t.tags||[]),val]}])}
   return out;
@@ -1943,15 +1948,16 @@ function majLot(){
   for(const g of $('ops').querySelectorAll('[data-grp]'))etatC(g,cs.filter(c=>c.dataset.g===g.dataset.grp));
   const txs=[...lot.sel].map(id=>st.tx.get(id)).filter(Boolean);
   $('lotNb').innerHTML=nb?`<b>${nb} sélectionnée${nb>1?'s':''}</b> · ${$$(txs.reduce((a,t)=>a+Math.round(+t.montant||0),0))}`:'Coche les opérations à modifier';
+  $('lotEmp').hidden=$('lotEmp').disabled=!st.emps.length;if(!st.emps.length&&$('lotChamp').value==='emp')$('lotChamp').value='cat';
   const ch=$('lotChamp').value,V=$('lotVal');V.hidden=ch==='tag';$('lotTag').hidden=ch!=='tag';
   if(ch!=='tag'){
     const tys=new Set(txs.map(t=>t.type)),opt=x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`;
-    const o=ch==='compte'?'<option value="">Choisir le compte</option>'+st.cpts.map(opt).join(''):'<option value="">Choisir la catégorie</option>'+[['dep','Dépenses'],['rev','Revenus'],['epa','Mis de côté']].filter(([t])=>tys.size?tys.has(t):t==='dep').map(([t,n])=>`<optgroup label="${n}">${st.cats.filter(c=>c.type===t).map(opt).join('')}</optgroup>`).join('');
+    const o=ch==='emp'?'<option value="">Choisir l\'emprunt</option>'+optEmps():ch==='compte'?'<option value="">Choisir le compte</option>'+st.cpts.map(opt).join(''):'<option value="">Choisir la catégorie</option>'+[['dep','Dépenses'],['rev','Revenus'],['epa','Mis de côté']].filter(([t])=>tys.size?tys.has(t):t==='dep').map(([t,n])=>`<optgroup label="${n}">${st.cats.filter(c=>c.type===t).map(opt).join('')}</optgroup>`).join('');
     if(V.dataset.o!==o){const v=V.value;V.innerHTML=o;V.dataset.o=o;V.value=v;if(V.selectedIndex<0)V.value=''}
   }
   const n=ciblesLot().length,choisi=ch==='tag'?!!lireTags($('lotTag').value).length:!!V.value,b=$('lotGo');
   b.disabled=!n||lot.enCours;b.textContent=lot.enCours?'Modification en cours…':n?`Modifier ${plur(n,'opération')}`:'Modifier';
-  $('lotNote').textContent=nb&&choisi&&n<nb?`${nb-n} ne changer${nb-n>1?'ont':'a'} pas : déjà à jour, ou d'un autre type.`:ch==='compte'&&nb&&choisi?'Le solde des comptes touchés sera recalculé.':'';
+  $('lotNote').textContent=nb&&choisi&&n<nb?`${nb-n} ne changer${nb-n>1?'ont':'a'} pas : déjà à jour, ou d'un autre type.`:ch==='emp'&&nb&&choisi?'Chaque opération devient un versement, compté une fois dans tes dépenses. Elle remplace celui que Horizon avait inscrit pour la même date.':ch==='compte'&&nb&&choisi?'Le solde des comptes touchés sera recalculé.':'';
   $('lotFait').hidden=!lot.fait;if(lot.fait){$('lotFait').firstElementChild.textContent=lot.fait.msg;$('lotDefaire').hidden=!lot.fait.l.length}
 }
 /* écrit chaque opération séparément ; renvoie celles qui ont réussi, pour pouvoir annuler même un lot incomplet */
@@ -1970,10 +1976,12 @@ $('ops').addEventListener('change',e=>{const x=e.target;
 $('lotChamp').onchange=()=>{$('lotVal').value='';majLot()};$('lotVal').onchange=majLot;$('lotTag').oninput=majLot;
 $('lotGo').onclick=async()=>{
   if(lot.enCours)return;const ou=espace,ch=$('lotChamp').value,val=ch==='tag'?'#'+lireTags($('lotTag').value)[0]:$('lotVal').selectedOptions[0]?.textContent;
-  const l=ciblesLot().map(([id,c])=>{const t=st.tx.get(id);return [id,{...t,...c},t,Object.keys(c)]});if(!l.length)return;
-  const cles=l[0][3],ok=await ecrireLot(l),rate=l.length-ok.length;
+  const cib=ciblesLot(),liens=ch==='emp'?planLien(empDe($('lotVal').value),cib.map(([id])=>[id,st.tx.get(id)])):[];
+  const l=ch==='emp'?liens.map(x=>[x.id,x.n,x.t,['type','cat','emp','empd','vers','obj','compte','cpt']]):cib.map(([id,c])=>{const t=st.tx.get(id);return [id,{...t,...c},t,Object.keys(c)]});if(!l.length)return;
+  const cles=l[0][3],ok=await ecrireLot(l),rate=l.length-ok.length,faitsL=new Set(ok.map(x=>x[0])),sup=[];
+  for(const x of liens)if(x.sup&&faitsL.has(x.id))try{await supprTx(x.sup[0]);sup.push(x.sup)}catch(e){toast('Un versement remplacé n\'a pas pu être retiré. Vérifie les doublons de cet emprunt.')}
   for(const [id] of ok)lot.sel.delete(id);
-  lot.fait={espace:ou,cles,l:ok,msg:rate?`${ok.length} sur ${l.length} modifiées. Les autres n'ont pas changé : réessaie.`:`${plur(ok.length,'opération')} : ${val}`};
+  lot.fait={espace:ou,cles,l:ok,sup,msg:rate?`${ok.length} sur ${l.length} modifiées. Les autres n'ont pas changé : réessaie.`:`${plur(ok.length,'opération')} : ${val}`};
   if(!rate){$('lotVal').value='';$('lotTag').value=''}
   rendre()};
 $('lotDefaire').onclick=async()=>{
@@ -1982,7 +1990,9 @@ $('lotDefaire').onclick=async()=>{
   // on remet seulement les champs changés, sans écraser une correction faite depuis ni recréer une opération supprimée
   const l=[];for(const [id,n,t] of f.l){let act=st.tx.get(id);if(!act){if(n.date.startsWith(st.an+'-'))continue;act=n}
     const r={...act};for(const k of f.cles){if(t[k]===undefined)delete r[k];else r[k]=t[k]}l.push([id,r,n])}
-  const ok=await ecrireLot(l),faits=new Set(ok.map(x=>x[0])),reste=f.l.filter(x=>l.some(y=>y[0]===x[0])&&!faits.has(x[0]));
+  const ok=await ecrireLot(l),remis=ok.length===l.length&&f.sup?.length?new Set((await ecrireLot(f.sup.map(([id,t])=>[id,t,t]))).map(x=>x[0])):new Set();
+  if(ok.length===l.length&&(f.sup||[]).some(([id])=>!remis.has(id)))toast('Un versement remplacé n\'a pas pu être remis. Il apparaît dans les versements à confirmer.');
+  const faits=new Set(ok.map(x=>x[0])),reste=f.l.filter(x=>l.some(y=>y[0]===x[0])&&!faits.has(x[0]));
   lot.fait=reste.length?{...f,l:reste,msg:`${plur(reste.length,'opération')} pas encore remise${reste.length>1?'s':''} : réessaie.`}:{...f,l:[],msg:'Changement annulé.'};
   rendre()};
 function rendreAnnee(){
@@ -2326,7 +2336,7 @@ const TYPCPT={cheque:['Compte chèque','actif','CH'],epargne:['Compte épargne',
 const typeDe=c=>TYPCPT[c.type]?c.type:(c.genre==='dette'?'autreD':'autreA');
 const cptDe=id=>st.cpts.find(c=>c.id===id);
 const nomCpt=id=>cptDe(id)?.nom||'Compte supprimé';
-function getTx(id){return st.tx.get(id)||st.ctx?.get(id)||null}
+function getTx(id){return st.tx.get(id)||st.ctx?.get(id)||st.eop.get(id)||null}
 function txComptes(){return st.mode==='nuage'?[...st.ctx]:[...st.tx].filter(([,t])=>t.cpt)}
 function ajustsDe(c){const l=Array.isArray(c.ajust)?c.ajust:Object.entries(c.soldes||{}).map(([m,v])=>({date:m+'-01',montant:Math.round(+v||0)}));return l.filter(a=>a&&typeof a.date==='string').sort((a,b)=>a.date.localeCompare(b.date))}
 function deltaTx(t,c){const m=Math.round(+t.montant||0);let d=0;if(t.compte===c.id)d+=t.type==='rev'?m:-m;if(t.vers===c.id&&(t.type==='epa'||t.type==='vir'))d+=m;return c.genre==='dette'?-d:d}
@@ -2338,18 +2348,37 @@ function soldeAu(c,D){
 function cptDefaut(){try{const v=localStorage.getItem('boussole-cpt-'+(st.mode==='nuage'?espace:'local'));return v&&cptDe(v)?v:''}catch(e){return ''}}
 function garderCptDefaut(id){try{localStorage.setItem('boussole-cpt-'+(st.mode==='nuage'?espace:'local'),id)}catch(e){}}
 function optCpts(sel,v,vide){return (vide?`<option value="">${vide}</option>`:'')+['actif','dette'].map(g=>{const l=st.cpts.filter(c=>c.genre===g);return l.length?`<optgroup label="${g==='dette'?'Dettes':'Comptes'}">${l.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('')}</optgroup>`:''}).join('')}
+const virPossible=()=>st.cpts.length>1||st.emps.length>0;
+/* emprunts offerts comme destination, sous les comptes ; ceux en cours d'abord */
+function optEmps(sel){const l=st.emps.map(e=>({e,f:infoEmp(e).fini})).sort((a,b)=>a.f-b.f);return l.length?`<optgroup label="Emprunts">${l.map(({e,f})=>`<option value="${esc(e.id)}"${e.id===sel?' selected':''}>${esc(e.nom)}${f?' (terminé)':''}</option>`).join('')}</optgroup>`:''}
+/* virement vers un emprunt : ce que l'enregistrement va faire */
+function majEmpSaisie(){
+  const d=st.draft,b=$('fEmpCap'),e=d?.type==='vir'?empDe(d.vers):null;b.hidden=!e;$('fRecL').hidden=!!edit||!!e;if(!e){$('montant').placeholder='0,00';return}
+  $('fRec').checked=false;d.rec=false;
+  const p=infoEmp(e).prochain;$('montant').placeholder=p?'Prochain versement : '+String(p.pay/100).replace('.',','):'0,00';
+  const m=cents($('montant').value),date=$('fDate').value||auj();
+  if(!(m>0)){b.textContent='Ce virement comptera comme un versement : une dépense, et le solde de l\'emprunt baisse.';return}
+  const [x]=planLien(e,[[edit||'nouveau',{...(edit?getTx(edit):{}),date,montant:m}]]),cat=esc(nomCat(x.n.cat));
+  let h=x.n.empd?`Compte comme le versement du ${jourAn(x.n.empd)}, une seule fois dans tes dépenses (${cat}).`:`Paiement en plus des versements prévus : il baisse directement le solde et compte dans tes dépenses (${cat}).`;
+  if(x.sup)h+=' Il remplace celui que Horizon avait inscrit.';
+  const memes=[...st.tx].filter(([id,t])=>id!==edit&&t.type==='dep'&&!empDe(t.emp)&&Math.abs(t.montant-m)<=2&&Math.abs(jours(t.date,date))<=4);
+  if(memes.length)h+=` <span class="neg">Attention : une dépense de ${$$(memes[0][1].montant)} est déjà inscrite le ${jourAn(memes[0][1].date)}. Si c'est le même paiement, ouvre-la et choisis Virement vers cet emprunt au lieu d'en ajouter un autre.</span>`;
+  b.innerHTML=h;
+}
 function majCptSaisie(){
   const d=st.draft;if(!d)return;const n=st.cpts.length;
-  $('fVirB').hidden=n<2;$('fType').style.gridTemplateColumns=n<2?'':'repeat(4,minmax(0,1fr))';
-  $('fCptL').hidden=!n;if(!n)return;
-  const ty=d.type;
+  const vir=virPossible(),ty=d.type,emp=ty==='vir'&&st.emps.length;
+  $('fVirB').hidden=!vir;$('fType').style.gridTemplateColumns=vir?'repeat(4,minmax(0,1fr))':'';
+  $('fCptL').hidden=!n&&!emp;$('fCpt').parentElement.hidden=!n;if(!n&&!emp){majEmpSaisie();return}
   $('fCptLab').textContent=ty==='rev'?'Reçu dans le compte':ty==='dep'?'Payé avec':ty==='epa'?'Depuis le compte':'Du compte';
   $('fCpt').innerHTML=optCpts(null,null,ty==='vir'?'Choisir…':'Aucun compte');$('fCpt').value=cptDe(d.compte)?d.compte:'';d.compte=$('fCpt').value;
   const vers=ty==='epa'||ty==='vir';$('fVersL').hidden=!vers;
-  if(vers){$('fVersLab').textContent=ty==='vir'?'Vers le compte':'Placé dans (facultatif)';$('fVers').innerHTML=optCpts(null,null,ty==='vir'?'Choisir…':'Aucun compte');$('fVers').value=cptDe(d.vers)?d.vers:'';d.vers=$('fVers').value}else d.vers='';
+  if(vers){$('fVersLab').textContent=ty==='vir'?(emp?'Vers':'Vers le compte'):'Placé dans (facultatif)';$('fVers').innerHTML=optCpts(null,null,ty==='vir'?'Choisir…':'Aucun compte')+(emp?optEmps():'');$('fVers').value=cptDe(d.vers)||emp&&empDe(d.vers)?d.vers:'';d.vers=$('fVers').value}else d.vers='';
+  majEmpSaisie();
 }
 $('fCpt').addEventListener('change',e=>{if(st.draft)st.draft.compte=e.target.value});
-$('fVers').addEventListener('change',e=>{if(st.draft)st.draft.vers=e.target.value});
+$('fVers').addEventListener('change',e=>{if(!st.draft)return;st.draft.vers=e.target.value;$('err').textContent='';majEmpSaisie()});
+for(const i of ['montant','fDate'])$(i).addEventListener('input',()=>{if(st.draft?.type==='vir')majEmpSaisie()});
 $('cfType').innerHTML=['actif','dette'].map(g=>`<optgroup label="${g==='dette'?'Dettes':'Comptes et avoirs'}">${Object.entries(TYPCPT).filter(([,v])=>v[1]===g).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('')}</optgroup>`).join('');
 const majCfLab=()=>{$('cfSoldeLab').textContent=TYPCPT[$('cfType').value][1]==='dette'?'Montant dû au départ ($)':'Solde de départ ($)'};
 const tsAjust=d=>d>=auj()?new Date().toISOString():'';
@@ -2397,7 +2426,7 @@ function rendreCompte(c){
   h+=`<h2 style="margin-top:24px">Opérations du compte</h2><div id="cOps">`;
   let jour='';for(const x of ops.slice(0,150)){
     if(x.date!==jour){jour=x.date;h+=`<h3>${esc(dateLongue(x.date))}</h3>`}
-    const dl=deltaTx(x,c),lab=x.type==='vir'?'Virement':esc(nomCat(x.cat)),sous=x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers)):esc(x.note||TYPES[x.type]||'');
+    const dl=deltaTx(x,c),lab=x.type==='vir'?'Virement':esc(nomCat(x.cat)),sous=empDe(x.emp)?esc(versTxt(x)):x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers)):esc(x.note||TYPES[x.type]||'');
     h+=`<button class="op" data-id="${esc(x.id)}">${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${lab}</b><em>${sous}</em></span><span class="amt ${(dette?-dl:dl)>0?'plus':''}">${dl>0?'+ ':'− '}${$$(Math.abs(dl))}</span></button>`}
   h+=ops.length?(ops.length>150?`<p class="cap">Les 150 plus récentes sont affichées.</p>`:''):'<p class="vide">Aucune opération rattachée à ce compte. Choisis-le dans la saisie (bouton +) pour suivre son solde.</p>';
   h+='</div></div>';
@@ -2595,7 +2624,7 @@ function ouvrir(id,brouillon){
   $('toast').classList.remove('on');
   edit=id||null;
   const t=id?getTx(id):null;
-  const d=brouillon||(t?{type:t.type,montant:String(t.montant/100).replace('.',','),cat:t.cat,date:t.date,note:t.note||'',obj:t.obj||'',compte:t.compte||'',vers:t.vers||'',tags:(t.tags||[]).join(', '),groupe:t.groupe||''}:{type:'dep',montant:'',cat:null,date:defDate(),note:'',compte:cptDefaut(),vers:'',tags:''});
+  const d=brouillon||(t?{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',','),cat:t.cat,date:t.date,note:t.note||'',obj:t.obj||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||'',tags:(t.tags||[]).join(', '),groupe:t.groupe||''}:{type:'dep',montant:'',cat:null,date:defDate(),note:'',compte:cptDefaut(),vers:'',tags:''});
   if(!brouillon)d.recu=t?.articles?.length?{articles:t.articles.map(a=>({nom:a.n,m:a.m,cat:a.c})),total:t.montant}:null;
   st.draft=d;$('recuCap').textContent=RECU_TXT;
   $('fTitre').textContent=id?'Modifier l\'opération':'Nouvelle opération';
@@ -2610,7 +2639,7 @@ function ouvrir(id,brouillon){
 function defDate(){const a=auj();return (+a.slice(0,4)===st.an&&+a.slice(5,7)===st.mo)?a:st.an+'-'+pad(st.mo)+'-01'}
 function fermer(){$('voile').classList.remove('ouvert');$('voile').setAttribute('aria-hidden','true');st.draft=null;edit=null;$('fab').focus()}
 function setType(ty,cat){
-  if(ty==='vir'&&st.cpts.length<2)ty='dep';
+  if(ty==='vir'&&!virPossible())ty='dep';
   st.draft.type=ty;
   setTimeout(majObjSelect);majCptSaisie();
   $('fSplitL').hidden=!(ty==='dep'&&!edit);if(ty!=='dep'&&st.draft.parts){st.draft.parts=null;$('fSplit').hidden=true;$('fSplitB').textContent='Répartir entre plusieurs catégories'}
@@ -2635,10 +2664,11 @@ $('feuille').addEventListener('submit',async e=>{
   if(!st.draft.cat){$('err').textContent='Choisis une catégorie.';return}
   const date=$('fDate').value||auj();
   const ancien=edit?getTx(edit):null;
-  if(st.draft.type==='vir'){if(!st.draft.compte||!st.draft.vers){$('err').textContent='Choisis le compte de départ et le compte d\'arrivée.';return}if(st.draft.compte===st.draft.vers){$('err').textContent='Choisis deux comptes différents.';return}}
+  const versE=st.draft.type==='vir'?empDe(st.draft.vers):null;
+  if(st.draft.type==='vir'&&!versE){if(!st.draft.compte||!st.draft.vers){$('err').textContent='Choisis d\'où part l\'argent et où il va.';return}if(st.draft.compte===st.draft.vers){$('err').textContent='Choisis deux comptes différents.';return}}
   const id=edit||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const obj={...(uid?{par:ancien?.par||uid}:{}),type:st.draft.type,montant:c,cat:st.draft.cat,date,note:$('fNote').value.trim().slice(0,120),cree:ancien?.cree||new Date().toISOString()};
-  const etaitEdit=!!edit,repete=!etaitEdit&&$('fRec').checked;
+  const etaitEdit=!!edit,repete=!etaitEdit&&!versE&&$('fRec').checked;
   if(obj.type==='epa'&&st.draft.obj&&st.objs.some(o=>o.id===st.draft.obj))obj.obj=st.draft.obj;
   if(st.draft.compte&&cptDe(st.draft.compte))obj.compte=st.draft.compte;
   if((obj.type==='epa'||obj.type==='vir')&&st.draft.vers&&cptDe(st.draft.vers)&&st.draft.vers!==obj.compte)obj.vers=st.draft.vers;
@@ -2649,8 +2679,15 @@ $('feuille').addEventListener('submit',async e=>{
   if(obj.compte)garderCptDefaut(obj.compte);
   if(repete)obj.rec='r'+Date.now().toString(36);
   else if(ancien?.rec)obj.rec=ancien.rec;
-  if(ancien?.emp){obj.emp=ancien.emp;obj.empd=ancien.empd;if(ancien.source)obj.source=ancien.source}
+  if(ancien?.source&&(versE||ancien.source!=='emprunt'))obj.source=ancien.source;
+  if(ancien?.emp&&!empDe(ancien.emp)){obj.emp=ancien.emp;if(ancien.empd)obj.empd=ancien.empd}
   fermer();
+  if(versE){
+    if(ancien?.emp===versE.id){obj.emp=ancien.emp;obj.cat=ancien.cat}
+    const [x]=planLien(versE,[[id,obj]]);if(!x.n.note)x.n.note=versE.nom;
+    try{await enregistrerLiens([x]);const ou=suivreMois(+date.slice(0,4),+date.slice(5,7));rendre();
+      toast(`Versement de ${$$(c)} sur « ${versE.nom} » ${etaitEdit?'enregistré':'ajouté'}${ou}.${x.sup?' Il remplace celui que Horizon avait inscrit.':''}`,async()=>{if(ancien)await ecrireTx(id,ancien);else await supprTx(id);if(x.sup)await ecrireTx(...x.sup);rendre()})}
+    catch(err){toast('Échec de l\'enregistrement. Réessaie.')}return}
   if(parts){const g='g'+Date.now().toString(36);try{let i=0;for(const x of parts){const ar=arts.filter(a=>a.c===x.cat),o2={...obj,cat:x.cat,montant:x.m,groupe:g};if(ar.length)o2.articles=ar;else delete o2.articles;await ecrireTx(id+(i?'-'+i:''),o2);i++}
       const [a,m]=[+date.slice(0,4),+date.slice(5,7)];const ou=suivreMois(a,m);rendre();
       toast(`Dépense de ${$$(c)} répartie en ${parts.length} catégories${ou}.`,async()=>{for(let j=0;j<parts.length;j++)await supprTx(id+(j?'-'+j:''));rendre()})}
@@ -2668,7 +2705,7 @@ $('fAnnul').onclick=fermer;
 $('voile').addEventListener('click',e=>{if(e.target===$('voile'))fermer()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('voile').classList.contains('ouvert'))fermer()});
 $('fRec').addEventListener('change',e=>{if(st.draft)st.draft.rec=e.target.checked});
-$('fDup').onclick=()=>{const t=getTx(edit);if(!t)return;fermer();ouvrir(null,{type:t.type,montant:String(t.montant/100).replace('.',','),cat:t.cat,date:defDate(),note:t.note||'',compte:t.compte||'',vers:t.vers||''});$('fTitre').textContent='Copie de l\'opération'};
+$('fDup').onclick=()=>{const t=getTx(edit);if(!t)return;fermer();ouvrir(null,{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',','),cat:t.cat,date:defDate(),note:t.note||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||''});$('fTitre').textContent='Copie de l\'opération'};
 $('fSuppr').onclick=async()=>{
   const id=edit,t=getTx(id);fermer();
   try{await supprTx(id);rendre();toast('Opération supprimée.',async()=>{await ecrireTx(id,t);rendre()})}catch(e){toast('Échec de la suppression.')}
@@ -3026,7 +3063,7 @@ const AITOOLS=[
     recurrents:st.recs.map(r=>({note:r.note||'',categorie:nomCat(r.cat),type:TYPES[r.type],montant:d$(r.montant),jour:r.jour})),depenses_annuelles:st.anns.map(x=>({nom:x.nom,montant:d$(x.montant),mois:MOIS[(+x.mois||1)-1]})),
     prevus_restants_ce_mois:prevusMois(an,mo).filter(x=>x.date>=a).map(x=>({date:x.date,note:x.ann?x.note:nomCat(x.cat)+(x.note?' · '+x.note:''),montant:d$(x.montant),type:TYPES[x.type]})),fin_de_mois_prevue:f?d$(f.fin):null}}},
  {name:'emprunts',description:'Emprunts (auto, prêts, achats financés) : solde estimé, taux, versement, versements faits, intérêts et date de fin.',inputSchema:{type:'object',properties:{}},
-  execute:()=>st.emps.map(e=>{const x=infoEmp(e);return {nom:e.nom,type:TYPEMP[e.type]?.[0],emprunte:d$(x.s.m||0),taux_annuel:e.taux??x.s.taux??null,versement:d$(x.s.p||0),frequence:FREMP[e.freq][0],versements_faits:x.faits.length,versements_total:x.l.length,solde:d$(x.sol),paye_cette_annee:d$(x.an),interets_total:d$(x.intTot),fin:x.dernier?.date||null,termine:x.fini}})},
+  execute:()=>st.emps.map(e=>{const x=infoEmp(e);return {nom:e.nom,type:TYPEMP[e.type]?.[0],emprunte:d$(x.s.m||0),taux_annuel:e.taux??x.s.taux??null,versement:d$(x.s.p||0),frequence:FREMP[e.freq][0],versements_faits:x.nb,versements_total:x.nbTot,paiements_en_plus:x.nbPlus,solde:d$(x.sol),paye_cette_annee:d$(x.an),interets_total:d$(x.intTot),fin:x.dernier?.date||null,termine:x.fini}})},
  {name:'comptes_et_objectifs',description:'Soldes des comptes, valeur nette, objectifs d\'épargne et cotisations CELI, REER, CELIAPP de l\'année.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),v=valeurA(moisCour());return {valeur_nette:d$(v.v),actifs:d$(v.a),dettes:d$(v.d),comptes:st.cpts.map(c=>({nom:c.nom,type:TYPCPT[typeDe(c)]?.[0],solde:soldeAu(c,a)==null?null:d$(soldeAu(c,a))})),
     objectifs:st.objs.map(o=>({nom:o.nom,cible:d$(o.cible),epargne:d$(epargneObj(o)),date_visee:o.date||null})),
@@ -3214,7 +3251,7 @@ function rendreJour(x){
   $('kJourT').textContent=dt.toLocaleDateString('fr-CA',{weekday:'long',day:'numeric',month:'long'});
   let h='';
   for(const t of x.f.sort((a,b)=>(a.cree||'').localeCompare(b.cree||''))){const sg=t.type==='rev'?'+ ':t.type==='epa'?'→ ':t.type==='vir'?'⇄ ':'− ';
-    h+=`<button class="op" data-id="${esc(t.id)}">${t.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(t.cat)}<span class="txt"><b style="font-weight:500">${t.type==='vir'?'Virement':esc(nomCat(t.cat))}</b><em>${esc(t.note||TYPES[t.type]||'')}${t.compte?' · '+esc(nomCpt(t.compte)):''}</em></span><span class="amt ${t.type==='rev'?'plus':''}">${sg}${$$(Math.round(+t.montant||0))}</span></button>`}
+    h+=`<button class="op" data-id="${esc(t.id)}">${t.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(t.cat)}<span class="txt"><b style="font-weight:500">${t.type==='vir'?'Virement':esc(nomCat(t.cat))}</b><em>${empDe(t.emp)?esc(versTxt(t)):esc(t.note||TYPES[t.type]||'')+(t.compte?' · '+esc(nomCpt(t.compte)):'')}</em></span><span class="amt ${t.type==='rev'?'plus':''}">${sg}${$$(Math.round(+t.montant||0))}</span></button>`}
   for(const t of x.p){h+=`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${t.ann?esc(t.note):esc(nomCat(t.cat))}</b><em>${t.ann?'Dépense annuelle prévue ce mois-ci':(t.rec?.emp?'Versement prévu':'Prévue (récurrente)')+(t.note?' · '+esc(t.note):'')}</em></span><span class="amt">${t.type==='rev'?'+ ':'− '}${$$(t.montant)}</span>${t.rec?`<button class="mini" data-krec="${esc(t.rec.id)}">Ajouter</button>`:'<span></span>'}</div>`}
   $('kJour').innerHTML=h||'<p class="vide">Rien ce jour-là.</p>';
 }
@@ -3296,22 +3333,55 @@ function resoudre(e){
   return {m,p,n,i:r,calc:sansTaux?'t':null,taux:an,ecart:!sansTaux&&Math.abs(att-p)>p*.02?Math.round(att):0};
 }
 const empMemo=new WeakMap();
-/* tous les versements : {date, pay, int, cap, sol} */
-function versements(e){
-  if(empMemo.has(e))return empMemo.get(e);
+/* opérations reliées à un emprunt, toutes années confondues : [id, opération] */
+const opsEmp=e=>[...(st.mode==='nuage'?st.eop:st.tx)].filter(([,t])=>t.emp===e.id);
+const datesEmp=e=>versements(e,[]).map(r=>r.date);
+/* tous les versements : {date, pay, int, cap, sol}. Une opération reliée à une date (empd) remplace le montant prévu (paye:true) ;
+   une opération reliée sans date est un paiement en plus (plus:true), qui va au capital. */
+function versements(e,ops=opsEmp(e)){
+  const cle=ops.map(([,t])=>[t.empd||'',t.date,t.montant].join()).sort().join('|');let mem=empMemo.get(e);if(!mem||mem.size>8)empMemo.set(e,mem=new Map());
+  if(mem.has(cle))return mem.get(cle);
   const s=resoudre(e),l=[];
   if(!s.err&&/^\d{4}-\d{2}-\d{2}$/.test(e.debut||'')){
-    let sol=s.m;
-    for(let k=0;k<s.n;k++){
-      const date=dateVers(e.debut,e.freq,k,e.jour);if(e.fin&&date>=e.fin.date)break;
-      let int=Math.round(sol*s.i),pay=s.p;
-      if(k===s.n-1){if(s.calc==='p'||s.calc==='n')pay=sol+int;else int=Math.max(0,pay-sol)}
-      const cap=k===s.n-1?sol:Math.min(sol,pay-int);sol-=cap;l.push({date,pay,int,cap,sol});
-    }
-    if(e.fin&&sol>0){const pay=e.fin.montant>0?e.fin.montant:sol;l.push({date:e.fin.date,pay,int:Math.max(0,pay-sol),cap:sol,sol:0,fin:true})}
+    const dates=[];for(let k=0;k<s.n;k++){const d=dateVers(e.debut,e.freq,k,e.jour);if(e.fin&&d>=e.fin.date)break;dates.push(d)}
+    const connues=new Set(dates);if(e.fin)connues.add(e.fin.date);
+    const lien=new Map(),plus=[];for(const [,t] of ops){const m=Math.round(+t.montant||0);if(connues.has(t.empd))lien.set(t.empd,(lien.get(t.empd)||0)+m);else plus.push({date:t.date,m})}
+    plus.sort((a,b)=>a.date.localeCompare(b.date));
+    let sol=s.m,devie=false; // devie : les vrais paiements s'écartent du calendrier prévu
+    const extras=d=>{while(plus.length&&(!d||plus[0].date<=d)){const x=plus.shift(),cap=Math.min(sol,x.m);sol-=cap;devie=true;l.push({date:x.date,pay:x.m,int:x.m-cap,cap,sol,plus:true,paye:true})}};
+    dates.forEach((date,k)=>{
+      extras(date);const paye=lien.has(date);if(sol<=0&&devie&&!paye)return;
+      const der=k===s.n-1;let int=Math.round(sol*s.i),pay=s.p,cap;
+      if(devie?der||sol+int<=pay:der&&(s.calc==='p'||s.calc==='n'))pay=sol+int;else if(der)int=Math.max(0,pay-sol);
+      if(paye){const m=lien.get(date);if(Math.abs(m-pay)>2)devie=true;pay=m;cap=Math.min(sol,Math.max(0,pay-int));if(der&&sol-cap<s.p)cap=sol;int=Math.max(0,pay-cap)}
+      else cap=der?sol:Math.min(sol,pay-int);
+      sol-=cap;l.push({date,pay,int,cap,sol,paye});
+    });
+    if(e.fin){extras(e.fin.date);const paye=lien.has(e.fin.date);if(sol>0||paye){const pay=paye?lien.get(e.fin.date):e.fin.montant>0?e.fin.montant:sol;l.push({date:e.fin.date,pay,int:Math.max(0,pay-sol),cap:sol,sol:0,fin:true,paye});sol=0}}
+    extras();
   }
-  empMemo.set(e,l);return l;
+  mem.set(cle,l);return l;
 }
+/* à quel versement correspond un paiement : le plus proche encore libre ; ou celui que Horizon avait inscrit lui-même, qui est alors remplacé */
+function rattacher(e,date,montant,ops){
+  const tol={mois:15,deux:7,sem:3}[e.freq],pris=new Map(ops.filter(([,t])=>t.empd).map(x=>[x[1].empd,x]));
+  for(const d of datesEmp(e).filter(d=>Math.abs(jours(d,date))<=tol).sort((a,b)=>Math.abs(jours(a,date))-Math.abs(jours(b,date)))){
+    const x=pris.get(d);if(!x)return {empd:d};
+    if(x[1].source==='emprunt'&&Math.abs(x[1].montant-montant)<=Math.max(2,montant*.05))return {empd:d,remplace:x};
+  }
+  return {};
+}
+/* transforme des opérations en versements de l'emprunt : une dépense (comptée une fois), payée depuis le compte de départ.
+   items : [id, opération] ; renvoie [{id, n: nouvelle, t: ancienne, sup: versement remplacé}] */
+function planLien(e,items){
+  const ids=new Set(items.map(x=>x[0]));let ops=opsEmp(e).filter(([id])=>!ids.has(id));
+  return [...items].sort((a,b)=>a[1].date.localeCompare(b[1].date)).map(([id,t])=>{
+    const n={...t,type:'dep',cat:t.emp===e.id&&catDe(t.cat)?.type==='dep'?t.cat:catEmp(e),emp:e.id};for(const k of ['vers','obj','empd','cpt'])delete n[k];if(n.compte)n.cpt=1;
+    const x=rattacher(e,t.date,t.montant,ops);if(x.empd)n.empd=x.empd;
+    if(x.remplace)ops=ops.filter(o=>o[0]!==x.remplace[0]);ops.push([id,n]);
+    return {id,n,t,sup:x.remplace||null}});
+}
+const versTxt=x=>(x.compte?nomCpt(x.compte)+' → ':'Versement · ')+empDe(x.emp).nom+(x.note&&x.note!==empDe(x.emp).nom?' · '+x.note:'');
 const empDe=id=>st.emps.find(e=>e.id===id);
 /* versement déjà inscrit : par Horizon, ou une dépense du même montant à quelques jours près (saisie à la main, relevé importé) */
 function dejaInscrits(e,rows,txs){
@@ -3319,7 +3389,7 @@ function dejaInscrits(e,rows,txs){
   for(const [id,t] of txs)if(t.emp===e.id){pris.add(id);if(t.empd)faits.set(t.empd,id)}
   for(const r of rows){
     if(faits.has(r.date))continue;let best=null,bd=99;
-    for(const [id,t] of txs){if(pris.has(id)||t.emp||t.type!=='dep'||typeof t.date!=='string'||Math.abs(Math.round(+t.montant||0)-r.pay)>2)continue;const d=Math.abs(jours(t.date,r.date));if(d<=tol&&d<bd){bd=d;best=id}}
+    for(const [id,t] of txs){if(pris.has(id)||empDe(t.emp)||t.type!=='dep'||typeof t.date!=='string'||Math.abs(Math.round(+t.montant||0)-r.pay)>2)continue;const d=Math.abs(jours(t.date,r.date));if(d<=tol&&d<bd){bd=d;best=id}}
     if(best){pris.add(best);faits.set(r.date,best)}
   }
   return faits;
@@ -3328,7 +3398,7 @@ function dejaInscrits(e,rows,txs){
 function lignesEmp(an,mo){
   const k=an+'-'+pad(mo),out=[];
   for(const e of st.emps){
-    const tous=versements(e),rows=tous.filter(r=>r.date.startsWith(k)&&r.date>=(e.inscr||''));if(!rows.length)continue;
+    const tous=versements(e).filter(r=>!r.plus),rows=tous.filter(r=>r.date.startsWith(k)&&r.date>=(e.inscr||''));if(!rows.length)continue;
     const faits=dejaInscrits(e,tous.filter(r=>r.date>=dPlus(k+'-01',-20)&&r.date<=dPlus(finMois(k),20)),[...st.tx]);
     for(const r of rows){
       const j=+r.date.slice(8,10);if(faits.has(r.date)||(e.ignores||[]).includes(r.date))continue;
@@ -3356,28 +3426,44 @@ function lireOps(filtres){
     u=filtres.reduce((q,[f,op,v])=>q.where(f,op,v),col).onSnapshot(s=>{if(!s.metadata?.fromCache)fin(bon,s.docs.map(d=>[d.id,d.data()]))},e=>fin(ko,e))});
 }
 /* ce qu'il faut écrire pour que les versements passés de e soient inscrits ; vieux = l'emprunt avant modification */
+/* versements ajoutés par Horizon et jamais retouchés : ils suivent une modification de l'emprunt ; les autres restent tels quels */
+function retouchees(vieux,miens){const avant=new Map(versements(vieux,[]).map(r=>[r.date,r.pay]));return miens.filter(([,t])=>!(t.source==='emprunt'&&t.date===t.empd&&t.montant===avant.get(t.empd)))}
+/* après un changement de dates, les paiements réels se replacent sur le versement le plus proche : [id, nouvelle, ancienne] */
+function replacer(e,l){const d=new Set(datesEmp(e)),ok=l.filter(([,t])=>d.has(t.empd)),out=ok.map(([id,t])=>[id,t,t]);
+  for(const [id,t] of l){if(d.has(t.empd))continue;const {empd}=rattacher(e,t.date,t.montant,ok),n={...t};if(empd)n.empd=empd;else delete n.empd;ok.push([id,n]);out.push([id,n,t])}
+  return out}
 async function planEmp(e,vieux){
-  const a=auj(),rows=versements(e).filter(r=>r.date>=e.inscr&&r.date<=a),miens=vieux?await lireOps([['emp','==',e.id]]):[];
+  const a=auj(),miens=vieux?await lireOps([['emp','==',e.id]]):[],reels=vieux?replacer(e,retouchees(vieux,miens)):[],fixes=new Set(reels.map(x=>x[0])),remplies=new Set(reels.map(x=>x[1].empd));
+  const rows=versements(e,reels).filter(r=>!r.plus&&r.date>=e.inscr&&r.date<=a);
   const txs=new Map(miens);if(rows.length)for(const [id,t] of await lireOps([['date','>=',dPlus(e.inscr,-5)],['date','<=',dPlus(a,5)]]))txs.set(id,t);
-  // les versements ajoutés par Horizon et jamais retouchés suivent la modification ; les autres restent tels quels
-  const avant=new Map((vieux?versements(vieux):[]).map(r=>[r.date,r.pay])),intact=t=>t.source==='emprunt'&&t.date===t.empd&&t.montant===avant.get(t.empd);
   const voulu=new Map(rows.map(r=>[r.date,r])),suppr=[],maj=[],vus=new Set();
-  for(const [id,t] of miens){if(!intact(t))continue;const r=voulu.get(t.empd);if(!r||vus.has(t.empd)){suppr.push([id,t]);txs.delete(id);continue}vus.add(t.empd);
+  for(const [id,n,t] of reels){txs.set(id,n);if(n.empd!==t.empd)maj.push([id,n,t])}
+  for(const [id,t] of miens){if(fixes.has(id))continue;const r=voulu.get(t.empd);if(!r||vus.has(t.empd)||remplies.has(t.empd)){suppr.push([id,t]);txs.delete(id);continue}vus.add(t.empd);
     const n={...t,montant:r.pay};if(t.cat===catEmp(vieux))n.cat=catEmp(e);if(t.note===vieux.nom)n.note=e.nom;
     if((t.compte||'')===(vieux.compte||'')){delete n.compte;delete n.cpt;if(e.compte&&cptDe(e.compte)){n.compte=e.compte;n.cpt=1}}
     if(JSON.stringify(n)!==JSON.stringify(t))maj.push([id,n,t])}
   const faits=dejaInscrits(e,rows,txs),ajout=rows.filter(r=>!faits.has(r.date)&&!(e.ignores||[]).includes(r.date)).map(r=>[idVers(e,r.date),opVers(e,r)]);
   return {ajout,maj,suppr,deja:rows.filter(r=>faits.has(r.date)&&txs.get(faits.get(r.date))?.emp!==e.id).length};
 }
+/* écrit d'abord le paiement relié, puis retire le versement qu'il remplace : jamais de perte si la connexion coupe */
+async function enregistrerLiens(l){for(const x of l){await ecrireTx(x.id,x.n);if(x.sup)await supprTx(x.sup[0])}}
 async function parLots(l,f){for(let i=0;i<l.length;i+=8)await Promise.all(l.slice(i,i+8).map(f))}
 async function appliquerPlan(p){await parLots(p.ajout,([id,t])=>ecrireTx(id,t));await parLots(p.maj,([id,t])=>ecrireTx(id,t));await parLots(p.suppr,([id])=>supprTx(id))}
 async function defairePlan(p){await parLots(p.ajout,([id])=>supprTx(id));await parLots(p.maj,([id,,t])=>ecrireTx(id,t));await parLots(p.suppr,([id,t])=>ecrireTx(id,t))}
 
 const plur=(n,s)=>`${n} ${s}${n>1?'s':''}`;
 const jourAn=d=>`${+d.slice(8,10)} ${MOIS[+d.slice(5,7)-1]} ${d.slice(0,4)}`;
-function infoEmp(e){
-  const l=versements(e),a=auj(),an=a.slice(0,4),som=(x,k)=>x.reduce((s,r)=>s+r[k],0),faits=l.filter(r=>r.date<=a),cette=faits.filter(r=>r.date.startsWith(an)),s=resoudre(e);
-  return {l,s,faits,fini:!!l.length&&faits.length===l.length,sol:faits.length?faits.at(-1).sol:s.m||0,paye:som(faits,'pay'),total:som(l,'pay'),intTot:som(l,'int'),an:som(cette,'pay'),intAn:som(cette,'int'),nAn:cette.length,parMois:Math.round((s.p||0)*FREMP[e.freq][1]/12),prochain:l.find(r=>r.date>a),dernier:l.at(-1)};
+/* versements dus cette année et pas encore inscrits : le solde ne baisse qu'une fois le paiement confirmé */
+const empAtt=new Map();
+function attente(e,l){
+  const a=auj(),an=a.slice(0,4);
+  if(st.an===+an){const rows=l.filter(r=>!r.plus&&r.date.startsWith(an)),faits=dejaInscrits(e,rows,[...st.tx]);empAtt.set(e.id,new Set(rows.filter(r=>r.date<=a&&r.date>=(e.inscr||'')&&!r.paye&&!faits.has(r.date)&&!(e.ignores||[]).includes(r.date)).map(r=>r.date)))}
+  return empAtt.get(e.id)||new Set();
+}
+function infoEmp(e,ops){
+  const l=versements(e,ops),a=auj(),an=a.slice(0,4),som=(x,k)=>x.reduce((s,r)=>s+r[k],0),att=ops?new Set():attente(e,l),dus=l.filter(r=>r.date<=a||r.paye),enAtt=dus.filter(r=>!r.plus&&!r.paye&&att.has(r.date)),faits=dus.filter(r=>!enAtt.includes(r)),cette=faits.filter(r=>r.date.startsWith(an)),s=resoudre(e);
+  const sol=(dus.length?dus.at(-1).sol:s.m||0)+som(enAtt,'cap');
+  return {l,s,faits,att:enAtt.length,fini:!!l.length&&faits.length===l.length&&sol<=0,sol,nb:faits.filter(r=>!r.plus).length,nbTot:l.filter(r=>!r.plus).length,nbPlus:faits.filter(r=>r.plus).length,total:som(l,'pay'),intTot:som(l,'int'),an:som(cette,'pay'),intAn:som(cette,'int'),parMois:Math.round((s.p||0)*FREMP[e.freq][1]/12),prochain:l.find(r=>!faits.includes(r)),dernier:l.at(-1)};
 }
 const tauxTxt=t=>(Math.round(t*100)/100).toString().replace('.',',')+' %';
 function carteEmp(e){
@@ -3385,11 +3471,11 @@ function carteEmp(e){
   const parAn=new Map();for(const r of x.l){const k=r.date.slice(0,4),v=parAn.get(k)||{pay:0,int:0,sol:0,n:0};v.pay+=r.pay;v.int+=r.int;v.sol=r.sol;v.n++;parAn.set(k,v)}
   const li=(a,b)=>`<div class="mini2"><span>${a}</span><b>${b}</b></div>`;
   return `<div class="carte empc"><h2>${esc(e.nom)} <span class="badge${x.fini?' ok':''}">${x.fini?'Terminé':'En cours'}</span></h2><div class="cap">${esc(TYPEMP[e.type]?.[0]||'Emprunt')}</div>
-    <div class="gros">${x.fini?'Payé au complet':$$(x.sol)}</div><div class="cap">${x.fini?`Dernier versement le ${jourAn(x.dernier.date)}.`:`à rembourser sur ${$$(x.s.m)}. Prochain versement : ${$$(x.prochain?.pay||0)} le ${jourAn(x.prochain?.date||x.dernier.date)}.`}</div>
+    <div class="gros">${x.fini?'Payé au complet':$$(x.sol)}</div><div class="cap">${x.fini?`Dernier versement le ${jourAn(x.dernier.date)}.`:`à rembourser sur ${$$(x.s.m)}. ${x.att?`${plur(x.att,'versement')} à confirmer.`:x.prochain?`Prochain versement : ${$$(x.prochain.pay)} le ${jourAn(x.prochain.date)}.`:'Tous les versements prévus sont faits, mais ils ne couvrent pas tout le montant.'}`}</div>
     <div class="jauge" role="img" aria-label="${pct} % remboursé"><i style="width:${pct}%"></i></div>
-    ${li('Montant emprunté',$$(x.s.m))}${li("Taux d'intérêt",x.s.sansTaux?'Non indiqué':tauxTxt(e.taux!=null?+e.taux:x.s.taux))}${li('Versement',`${$$(x.s.p)} ${FREMP[e.freq][0]}`)}${li('Versements faits',`${x.faits.length} sur ${x.l.length}`)}${li(`Payé en ${an}`,$$(x.an))}${x.intTot?li('Intérêts sur toute la durée',$$(x.intTot)):''}${x.fini?'':li('Dernier versement',jourAn(x.dernier.date))}
+    ${li('Montant emprunté',$$(x.s.m))}${li("Taux d'intérêt",x.s.sansTaux?'Non indiqué':tauxTxt(e.taux!=null?+e.taux:x.s.taux))}${li('Versement',`${$$(x.s.p)} ${FREMP[e.freq][0]}`)}${li('Versements faits',`${x.nb} sur ${x.nbTot}${x.nbPlus?` et ${x.nbPlus} en plus`:''}`)}${li(`Payé en ${an}`,$$(x.an))}${x.intTot?li('Intérêts sur toute la durée',$$(x.intTot)):''}${x.fini?'':li('Dernier versement',jourAn(x.dernier.date))}
     <details><summary class="lien">Détail par année</summary><div class="empt"><table><thead><tr><th>Année</th><th>Payé</th><th>Intérêts</th><th>Solde</th></tr></thead><tbody>${[...parAn].map(([k,v])=>`<tr><td>${k}</td><td>${$$(v.pay)}</td><td>${$$(v.int)}</td><td>${$$(v.sol)}</td></tr>`).join('')}</tbody></table></div></details>
-    <div class="acts"><button type="button" class="mini" data-emod="${esc(e.id)}">Modifier</button><button type="button" class="mini" data-edel="${esc(e.id)}">Supprimer</button></div>
+    <div class="acts"><button type="button" class="mini" data-evir="${esc(e.id)}">Faire un virement</button><button type="button" class="mini" data-emod="${esc(e.id)}">Modifier</button><button type="button" class="mini" data-edel="${esc(e.id)}">Supprimer</button></div>
     ${empSup===e.id?`<div class="boite" style="margin:12px 0 0"><p><b>Supprimer « ${esc(e.nom)} » ?</b> Tu peux garder ses versements dans tes dépenses, pour que tes chiffres ne changent pas.</p><div class="acts"><button type="button" class="btn2" data-esup="garder">Garder les versements</button><button type="button" class="btn2" data-esup="tout">Retirer aussi les versements ajoutés</button><button type="button" class="lien" data-esup="non">Annuler</button></div></div>`:''}</div>`;
 }
 let empSup=null,empEd=null,empCle=0;
@@ -3404,6 +3490,7 @@ function rendreCEmp(){
   const act=l.filter(o=>!o.x.fini),t=l.reduce((s,o)=>s+o.x.an,0);
   $('cEmp').innerHTML=`<h2>Emprunts</h2><div class="gros">${$$(act.reduce((s,o)=>s+o.x.sol,0))} <span class="lab">à rembourser</span></div><div class="cap">${$$(t)} payés en ${an}</div>${l.slice(0,4).map(o=>`<div class="mini2"><span>${esc(o.e.nom)}</span><b>${o.x.fini?'Terminé':$$(o.x.sol)}</b></div>`).join('')}<a class="voir" href="#emprunts">Voir mes emprunts →</a>`;
 }
+function virerEmp(e){ouvrir(null,{type:'vir',montant:'',cat:null,date:auj(),note:'',compte:cptDe(e.compte)?e.compte:cptDefaut(),vers:e.id,tags:''})}
 /* formulaire */
 function ouvrirEmp(e){
   empEd=e||null;$('emForm').hidden=false;$('emNouv').hidden=true;$('emFT').textContent=e?'Modifier l\'emprunt':'Nouvel emprunt';
@@ -3443,7 +3530,7 @@ function majEmpForm(){
   const {e,s}=o,f=FREMP[$('efF').value],h=[],t={p:'Versement calculé',n:'Nombre de versements calculé',m:'Montant emprunté calculé',t:'Taux calculé'}[s.calc];
   if(t)h.push(`<b>${t} : ${{p:$$(s.p)+' '+f[0],n:s.n,m:$$(s.m),t:tauxTxt(s.taux||0)}[s.calc]}.</b>`);
   if(o.err)h.push(esc(o.err));
-  else{const x=infoEmp(e);h.push(`${plur(x.l.length,'versement')}, ${$$(x.total)} en tout, dont ${$$(x.intTot)} d'intérêts. ${x.fini?'Emprunt terminé le':'Dernier versement le'} ${jourAn(x.dernier.date)}.`)}
+  else{const x=infoEmp(e,empEd?replacer(e,retouchees(empEd,opsEmp(empEd))):[]);h.push(`${plur(x.l.length,'versement')}, ${$$(x.total)} en tout, dont ${$$(x.intTot)} d'intérêts. ${x.fini?'Emprunt terminé le':'Dernier versement le'} ${jourAn(x.dernier.date)}.`)}
   if(s.sansTaux)h.push('Sans taux d\'intérêt, Horizon compte 0 %.');
   if(s.ecart)h.push(`<span class="neg">Avec ${tauxTxt(+e.taux)}, le versement serait plutôt de ${$$(s.ecart)}. Horizon garde ton versement de ${$$(s.p)}, mais vérifie le taux.</span>`);
   b.innerHTML=`<p>${h.join(' ')}</p><p id="efPlan"></p>`;if(o.err)return;
@@ -3471,6 +3558,7 @@ $('emForm').addEventListener('submit',async ev=>{
 });
 $('emListe').addEventListener('click',async ev=>{
   const m=ev.target.closest('[data-emod]'),d=ev.target.closest('[data-edel]'),s=ev.target.closest('[data-esup]');
+  const w=ev.target.closest('[data-evir]');if(w){const e=empDe(w.dataset.evir);if(e)virerEmp(e);return}
   if(m){const e=empDe(m.dataset.emod);if(e)ouvrirEmp(e);return}
   if(d){empSup=d.dataset.edel;rendreEmprunts();$('emListe').querySelector('[data-esup]')?.focus();return}
   if(!s)return;const e=empDe(empSup),act=s.dataset.esup;if(act==='non'||!e){empSup=null;rendreEmprunts();return}
@@ -3595,8 +3683,9 @@ function rendreImp(){
   const it=imp.items,n=it.filter(x=>x.ok).length,nd=it.filter(x=>x.dbl).length,np=it.filter(x=>x.paie&&!x.dbl).length;
   $('impCap').textContent=it.length?`${it.length} lignes lues, ${n} cochées pour l'import${nd?`, ${nd} déjà inscrites (décochées)`:''}${np?`, ${np} paiement${np>1?'s':''} de carte (décoché${np>1?'s':''})`:''}. Vérifie les catégories avant d'importer. ${imp.pdf?'':`Les dates comme 03/04/2026 sont lues ${moisDabord?'mois/jour':'jour/mois'}.`}`:'Aucune ligne lisible. Vérifie les colonnes de date et de montant ci-dessus.';
   const catOpts=(cat)=>[['dep','Dépenses'],['epa','Épargne'],['rev','Revenus']].map(([ty,lab])=>`<optgroup label="${lab}">${st.cats.filter(c=>c.type===ty).map(c=>`<option value="${esc(c.id)}"${c.id===cat?' selected':''}>${esc(c.nom)}</option>`).join('')}</optgroup>`).join('');
+  const impOpt=x=>x.emp?catOpts(null)+optEmps(x.emp):catOpts(x.cat)+optEmps();
   const marque=x=>x.dbl?'déjà inscrite':x.paie?(imp.pdf?imp.pdf.carte:$('impInv').checked)?'paiement de ta carte, pas un revenu':'paiement de carte : les achats sont sur le relevé de la carte':x.ia?'classée par l\'IA':!x.sur?'à vérifier':'';
-  $('impTab').innerHTML=it.length?`<thead><tr><th></th><th>Date</th><th>Description</th><th class="n">Montant</th><th>Catégorie</th></tr></thead><tbody>${it.slice(0,1500).map((x,i)=>`<tr class="${x.dbl||x.paie?'dbl':''}"><td><input type="checkbox" data-ok="${i}" ${x.ok?'checked':''} aria-label="Importer cette ligne"></td><td style="white-space:nowrap">${esc(x.date)}</td><td><input type="text" class="impD" data-t="${i}" maxlength="120" value="${esc(x.desc)}" aria-label="Description">${marque(x)?`<span class="cap">${marque(x)}</span>`:''}</td><td class="n" data-m="${i}">${x.type==='rev'?'+ ':'− '}${$$(x.montant)}</td><td><select data-c="${i}" aria-label="Catégorie">${catOpts(x.cat)}</select></td></tr>`).join('')}</tbody>`:'';
+  $('impTab').innerHTML=it.length?`<thead><tr><th></th><th>Date</th><th>Description</th><th class="n">Montant</th><th>Catégorie</th></tr></thead><tbody>${it.slice(0,1500).map((x,i)=>`<tr class="${x.dbl||x.paie?'dbl':''}"><td><input type="checkbox" data-ok="${i}" ${x.ok?'checked':''} aria-label="Importer cette ligne"></td><td style="white-space:nowrap">${esc(x.date)}</td><td><input type="text" class="impD" data-t="${i}" maxlength="120" value="${esc(x.desc)}" aria-label="Description">${marque(x)?`<span class="cap">${marque(x)}</span>`:''}</td><td class="n" data-m="${i}">${x.type==='rev'?'+ ':'− '}${$$(x.montant)}</td><td><select data-c="${i}" aria-label="Catégorie ou emprunt">${impOpt(x)}</select></td></tr>`).join('')}</tbody>`:'';
   majImpGo();$('impConf').hidden=!imp.aConf;
   if(imp.pdf&&it.length){const s=ty=>$$(it.filter(x=>x.type===ty).reduce((a,x)=>a+x.montant,0));
     $('impCap').textContent+=` Total lu : ${s('dep')} de ${imp.pdf.carte?'dépenses':'sorties'} et ${s('rev')} ${imp.pdf.carte?'de paiements et remboursements':'d\'entrées'}. ${imp.pdf.verifie?'Les montants concordent avec les soldes du relevé.':imp.pdf.douteux?'Attention : les montants ne concordent pas avec les soldes du relevé.':'Compare ces totaux avec ceux de ton relevé.'}${imp.pdf.annee?'':' L\'année n\'est pas écrite sur le relevé : vérifie les dates.'}`}
@@ -3646,7 +3735,7 @@ $('impFile').addEventListener('change',async e=>{
 $('impMap').addEventListener('change',e=>{const k=e.target.dataset.k;if(!k)return;imp.forc=null;imp.map[k]=+e.target.value;if(k==='m'&&+e.target.value>=0){imp.map.deb=-1;imp.map.cre=-1}rendreImp()});
 $('impInv').addEventListener('change',()=>imp&&rendreImp());
 $('impIA').onclick=()=>imp&&classerIA();
-$('impTab').addEventListener('change',e=>{const {ok:o,c,t}=e.target.dataset;if(o!=null){imp.items[+o].ok=e.target.checked;majImpGo()}if(t!=null)imp.items[+t].desc=e.target.value.trim();if(c!=null){const x=imp.items[+c];x.cat=e.target.value;const cc=catDe(x.cat);if(cc)x.type=cc.type;const m=$('impTab').querySelector(`[data-m="${+c}"]`);if(m)m.textContent=(x.type==='rev'?'+ ':'− ')+$$(x.montant)}});
+$('impTab').addEventListener('change',e=>{const {ok:o,c,t}=e.target.dataset;if(o!=null){imp.items[+o].ok=e.target.checked;majImpGo()}if(t!=null)imp.items[+t].desc=e.target.value.trim();if(c!=null){const x=imp.items[+c],em=empDe(e.target.value);x.emp=em?em.id:null;x.cat=em?catEmp(em):e.target.value;const cc=catDe(x.cat);if(cc)x.type=cc.type;const m=$('impTab').querySelector(`[data-m="${+c}"]`);if(m)m.textContent=(x.type==='rev'?'+ ':'− ')+$$(x.montant)}});
 $('impConfGo').onclick=()=>{if(!imp)return;imp.aConf=false;$('impConf').hidden=true;$('impCols').open=false;majImpGo()};
 $('impAnn').onclick=()=>{imp=null;$('impBox').hidden=true};
 /* formats de relevé reconnus (1.3) */
@@ -3697,7 +3786,8 @@ ${l.map(o=>`${o.i} | ${o.x.type} | ${o.x.desc.slice(0,80)} | ${(o.x.montant/100)
 $('impGo').onclick=async()=>{
   const l=imp.items.filter(x=>x.ok);$('impGo').disabled=true;let k=0;
   const ic_=$('impCpt').value&&cptDe($('impCpt').value)?{compte:$('impCpt').value,cpt:1}:{};
-  try{for(const x of l){const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);await ecrireTx(id,{...(uid?{par:uid}:{}),type:x.type,montant:x.montant,cat:x.cat,date:x.date,note:x.desc.slice(0,120),source:'import',...ic_,cree:new Date().toISOString()});k++;if(k%10===0)$('impGo').textContent=`Import… ${k}/${l.length}`}
+  const liensI=[];try{for(const x of l){const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);const o={...(uid?{par:uid}:{}),type:x.type,montant:x.montant,cat:x.cat,date:x.date,note:x.desc.slice(0,120),source:'import',...ic_,cree:new Date().toISOString()},em=empDe(x.emp);if(em){liensI.push([em,id,o,x]);continue}await ecrireTx(id,o);x.ok=false;k++;if(k%10===0)$('impGo').textContent=`Import… ${k}/${l.length}`}
+    for(const em of new Set(liensI.map(y=>y[0])))for(const y of planLien(em,liensI.filter(z=>z[0]===em).map(z=>[z[1],z[2]]))){await enregistrerLiens([y]);liensI.find(z=>z[1]===y.id)[3].ok=false;k++}
     garderFormat();imp=null;$('impBox').hidden=true;rendre();toast(`${k} opérations importées.`)}
   catch(err){toast(`Import arrêté après ${k} opérations. Réessaie pour le reste.`);$('impGo').disabled=false}
 };

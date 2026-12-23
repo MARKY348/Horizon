@@ -435,6 +435,16 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 @media(min-width:900px){body.menu main{margin-left:272px}}
 @media(max-width:899px){#menu:not([hidden]){box-shadow:0 0 0 100vmax rgba(10,12,14,.38)}}
 @media(max-width:420px){#menu{width:min(272px,84vw)}}
+/* réglages rangés 1.22 */
+.pli{border-top:1px solid var(--line)}.pli:last-of-type{border-bottom:1px solid var(--line)}
+.pli>summary{min-height:52px;font-weight:600;list-style:none}.pli>summary::-webkit-details-marker{display:none}.pli>summary::before{content:"+";width:26px;font-size:22px;font-weight:400;line-height:1}.pli[open]>summary::before{content:"−"}
+.pli[open]{padding-bottom:18px}
+#catBox{scroll-margin-top:70px}#catActs.colle{position:sticky;bottom:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding:12px 0 calc(12px + env(safe-area-inset-bottom))}
+.cptL{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cptL>span{min-width:0;display:flex;flex-direction:column;gap:2px}.cptL b{font-weight:600;overflow-wrap:anywhere}.cptL .cap{margin:0}.cptL .cap[hidden]{display:none}.cptL .btn2{flex:none}
+#compteBox .formc{max-width:560px}#compteBox .formc input:not([type=checkbox]){font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+#rcForm{margin-bottom:8px}.formc>label[hidden],.formc>p[hidden]{display:none}
+.recG{margin:18px 0 0;display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line)}.recG span:last-child{font-variant-numeric:tabular-nums}
 /* onglets de Réglages 1.6 */
 .sousnav{flex-wrap:wrap;overflow:visible;gap:8px 8px;padding:4px 0 18px;margin-bottom:22px}
 .sousnav button{min-height:42px;padding:0 16px}
@@ -593,7 +603,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.21.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.22.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -637,10 +647,11 @@ body.lot .fab,body.lot .fab2{display:none}
   <a href="#accueil" id="n-accueil"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="mt"><b>Accueil</b><span>Résumé de tout</span></span></a>
   <a href="#mois" id="n-mois"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Mois</b><span>Disponible et opérations</span></span></a>
   <a href="#calendrier" id="n-calendrier"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1"/><circle cx="12" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg></span><span class="mt"><b>Calendrier</b><span>Jour par jour</span></span></a>
+  <a href="#recurrentes" id="n-recurrentes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><span class="mt"><b>Récurrentes</b><span>Factures, paies, abonnements</span></span></a>
+  <a href="#importer" id="n-importer"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></span><span class="mt"><b>Importer</b><span>Relevé bancaire PDF ou CSV</span></span></a>
   <a href="#assistant" id="n-assistant"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="mt"><b>Assistant</b><span>Pose tes questions</span></span></a>
   <div class="mg">Bilans</div>
   <a href="#annee" id="n-annee"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mt"><b>Année</b><span>Mois par mois</span></span></a>
-  <a href="#abonnements" id="n-abonnements"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><span class="mt"><b>Abonnements</b><span>Dépenses récurrentes détectées</span></span></a>
   <a href="#rapports" id="n-rapports"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="mt"><b>Rapports</b><span>Bilans en PDF</span></span></a>
   <div class="mg">Avenir</div>
   <a href="#epargne" id="n-epargne"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mt"><b>Épargne</b><span>Objectifs</span></span></a>
@@ -648,8 +659,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <a href="#comptes" id="n-comptes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="mt"><b>Comptes</b><span>Soldes par compte</span></span></a>
   <a href="#emprunts" id="n-emprunts"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/></svg></span><span class="mt"><b>Emprunts</b><span>Auto, prêts, versements</span></span></a>
   <div class="mg">Horizon</div>
-  <a href="#budgets" id="n-budgets"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/></svg></span><span class="mt"><b>Budgets</b><span>Créer, partager, supprimer</span></span></a>
-  <a href="#categories" id="n-categories"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mt"><b>Réglages</b><span>Budget, rappels, thèmes</span></span></a>
+  <a href="#budgets" id="n-budgets"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/></svg></span><span class="mt"><b>Budgets</b><span>Catégories, montants, partage</span></span></a>
+  <a href="#categories" id="n-categories"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mt"><b>Réglages</b><span>Compte, apparence, rappels</span></span></a>
   <a href="#nouveautes" id="n-nouveautes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt"><b>Nouveautés</b><span>Historique des versions</span></span></a>
 </nav>
 
@@ -783,18 +794,47 @@ body.lot .fab,body.lot .fab2{display:none}
     <div><h2>Étiquettes et projets</h2><div id="aTags"></div></div>
   </div>
   <div class="wrap" id="aHorsB" style="padding-top:0;padding-bottom:28px" hidden><h2>Hors budget</h2><div id="aHors" style="max-width:640px"></div></div>
+  <div class="wrap" style="padding-top:0;padding-bottom:28px"><h2>Exporter l'année</h2><p class="cap" style="margin-top:-6px">Toutes les opérations de l'année affichée dans un fichier CSV, lisible dans Excel ou Numbers.</p><button class="btn2" id="export">Exporter l'année en CSV</button></div>
 </section>
 
-<section id="v-abonnements" hidden>
+<section id="v-recurrentes" hidden>
   <div class="band"><div class="wrap">
     <div class="lab">Tes dépenses récurrentes te coûtent</div>
     <div class="big num" id="abMois">0 $</div>
     <div class="cap" id="abCap"></div>
   </div></div>
   <div class="wrap" style="padding-block:22px;max-width:860px;margin-inline:0">
+    <h2>Chaque mois</h2>
+    <p class="cap">Horizon te les propose chaque mois sur l'accueil et dans le calendrier : tu confirmes d'un geste. <span id="rcEmp" hidden>Les versements de tes emprunts sont dans la page <a href="#emprunts">Emprunts</a>.</span></p>
+    <button type="button" class="btn" id="rcNouv">+ Ajouter une récurrente</button>
+    <form id="rcForm" class="formc" hidden novalidate>
+      <h3 id="rcT" style="grid-column:1/-1;margin:0;font-size:18px"></h3>
+      <label>Type<select id="rcType"></select></label>
+      <label>Montant ($)<input inputmode="decimal" id="rcM" autocomplete="off" placeholder="Ex. 21,99"></label>
+      <label>Description<input type="text" id="rcNote" maxlength="120" autocomplete="off" placeholder="Ex. Loyer, Netflix"></label>
+      <label id="rcCatL">Catégorie<select id="rcCat"></select></label>
+      <label>Jour du mois<input inputmode="numeric" id="rcJour" maxlength="2" autocomplete="off" placeholder="1 à 31"></label>
+      <label id="rcDebL">À partir de<select id="rcDeb"></select></label>
+      <label id="rcCptL"><span id="rcCptT">Compte</span><select id="rcCpt"></select></label>
+      <label id="rcVersL">Vers<select id="rcVers"></select></label>
+      <label id="rcObjL">Pour l'objectif<select id="rcObj"></select></label>
+      <p class="cap" id="rcNoteE" style="grid-column:1/-1;margin:0">Les opérations déjà inscrites ne changent pas.</p>
+      <p id="rcErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
+      <div class="acts"><button class="btn" id="rcOk"></button><button type="button" class="btn2" id="rcAnn">Annuler</button></div>
+    </form>
+    <div id="recEdit" style="margin-top:14px"></div>
+    <div style="margin-top:34px">
+      <h2>Une fois par année</h2>
+      <p class="cap">Les dépenses qui arrivent une fois par année (assurances, immatriculation, cadeaux…). Horizon calcule combien mettre de côté chaque mois pour ne pas être pris de court.</p>
+      <div id="annEdit"></div>
+      <div class="acts"><button class="lien" id="annAdd">+ Ajouter une dépense annuelle</button></div>
+      <div class="acts"><button class="btn" id="annSave">Enregistrer les dépenses annuelles</button><button class="btn2" id="annReset">Annuler les changements</button></div>
+    </div>
+    <h2 style="margin-top:34px">Repérées par Horizon</h2>
+    <p class="cap" id="abRep"></p>
     <div id="abListe"></div>
     <details id="abIgnD" hidden style="margin-top:14px"><summary class="lien" style="display:inline-block" id="abIgnT"></summary><div id="abIgn"></div></details>
-    <p class="cap" style="margin-top:18px">Horizon repère les dépenses qui reviennent au même commerce à intervalle régulier (chaque semaine, aux deux semaines, chaque mois, trimestre ou année), dans tes opérations de cette année et de l'an dernier. « Suivre » l'ajoute à tes opérations récurrentes : elle apparaîtra dans le calendrier et les rappels.</p>
+    <p class="cap" style="margin-top:18px">Horizon repère les dépenses qui reviennent au même commerce à intervalle régulier (chaque semaine, aux deux semaines, chaque mois, trimestre ou année), dans tes opérations de cette année et de l'an dernier. « Suivre » l'ajoute à ta liste « Chaque mois », avec ses rappels.</p>
   </div>
 </section>
 
@@ -976,48 +1016,84 @@ body.lot .fab,body.lot .fab2{display:none}
     <h2 style="font-size:26px">Budgets</h2>
     <p class="cap" style="margin-top:0">Un budget pour toi seul, à deux ou pour une personne que tu aides : garde seulement ceux qui te servent. Chacun a ses propres opérations, catégories et comptes.</p>
     <div id="budListe"></div>
-    <h2 style="margin-top:28px">Créer un budget</h2>
-    <p class="cap" style="margin-top:-6px">Toi seul y as accès tant que tu ne donnes pas son code.</p>
+    <details class="pli" id="budCreD"><summary>Créer un budget</summary>
+    <p class="cap" style="margin-top:0">Toi seul y as accès tant que tu ne donnes pas son code.</p>
     <div class="ligneF"><input type="text" id="budNom" placeholder="Ex. Couple, Budget de Léa" aria-label="Nom du nouveau budget" maxlength="40"><button class="btn" id="budCreer">Créer</button></div>
     <div class="acts" id="budPersoL" hidden><button class="lien" id="budPerso" type="button">+ Créer mon budget personnel</button></div>
-    <h2 style="margin-top:28px">Rejoindre un budget</h2>
-    <p class="cap" style="margin-top:-6px">Entre le code que la personne t'a donné. Elle verra ton nom et ton courriel dans la liste des accès.</p>
+    </details>
+    <details class="pli" id="budJoiD"><summary>Rejoindre un budget avec un code</summary>
+    <p class="cap" style="margin-top:0">Entre le code que la personne t'a donné. Elle verra ton nom et ton courriel dans la liste des accès.</p>
     <div class="ligneF"><input type="text" id="budCode" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Code du budget" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn2" id="budJoindre">Rejoindre</button></div>
-    <h2 style="margin-top:28px">Inviter quelqu'un</h2>
+    </details>
+    <details class="pli"><summary>Inviter quelqu'un</summary>
     <ol class="steps cap" id="invSteps"><li>Touche Partager en haut de l'écran et invite la personne avec le niveau <b>Contributeur</b>.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle ouvre Horizon, va dans le menu ☰, Budgets, et entre le code.</li></ol>
     <p class="cap">Une personne ne voit que les budgets dont elle a le code. Dans un budget partagé, chaque opération montre qui l'a inscrite.</p>
+    </details>
     <div id="budCorb"></div>
+  </div>
+  <div class="wrap" id="catBox" style="padding-block:4px 28px;max-width:760px;margin-inline:0">
+    <h2 style="font-size:22px" id="catTitre">Catégories et montants</h2>
+    <p class="cap" style="margin-top:0">Donne un montant par mois aux catégories que tu veux suivre : Horizon montre ce qui reste et t'avertit à 80 %.</p>
+    <p class="cap">Décoche « Compter dans le budget » pour ce qui ne vient pas de ta poche, comme un voyage payé par ton employeur. Seul l'écart entre le reçu et le dépensé change alors ton disponible.</p>
+    <div id="catEdit"></div>
+    <div class="acts" id="catActs"><button class="btn" id="catSave">Enregistrer</button><button class="btn2" id="catReset">Annuler</button></div>
   </div>
 </section>
 
+<section id="v-importer" hidden>
+  <div class="wrap" style="padding-block:24px">
+      <h2 style="font-size:26px">Importer un relevé bancaire</h2>
+      <p class="cap">Télécharge le relevé de ton compte ou de ta carte depuis le site de ta banque, en PDF ou en CSV, puis choisis-le ici. Horizon propose une catégorie pour chaque ligne et met de côté celles déjà inscrites. Rien n'est ajouté avant que tu confirmes.</p>
+      <p class="cap"><b>Le fichier reste sur ton appareil.</b> Horizon ne retient que la date, la description et le montant des opérations. Ton nom, ton adresse et tes numéros de compte dans l'en-tête sont ignorés. Une description peut contenir un nom, par exemple celui d'un virement : tu peux la modifier dans la liste.</p>
+      <label class="btn2" style="display:inline-flex;align-items:center;cursor:pointer"><span id="impFileT">Choisir un relevé (PDF ou CSV)</span><input type="file" id="impFile" accept=".pdf,.csv,.txt,application/pdf,text/csv" style="position:absolute;opacity:0;width:1px;height:1px"></label>
+      <div id="impBox" hidden>
+        <details id="impCols"><summary>Colonnes du relevé</summary>
+          <div class="impmap" id="impMap"></div>
+          <label class="chk"><input type="checkbox" id="impInv"> Mes dépenses sont des montants positifs dans ce fichier</label>
+        </details>
+        <div class="boite" id="impConf" hidden style="margin:12px 0"><p style="margin-top:0"><b>Je ne suis pas certain de bien lire ce relevé.</b> Compare la liste avec ton relevé. Au besoin, change les colonnes ci-dessus, puis confirme.</p><button type="button" class="btn2" id="impConfGo">Les colonnes sont bonnes</button></div>
+        <div id="impCptL" hidden style="margin:8px 0;max-width:360px"><label class="lab" for="impCpt">Compte de ce relevé</label><select id="impCpt" style="width:100%"></select></div>
+        <p class="cap" id="impCap"></p>
+        <div class="acts" style="margin:4px 0 10px"><button class="btn2" id="impIA" hidden></button></div>
+        <p class="cap" id="impIACap" style="margin-top:0">Pour le classement par l'IA, seules la description et le montant de chaque ligne sont envoyés à Claude.</p>
+        <div class="scroll"><table id="impTab"></table></div>
+        <div class="acts"><button class="btn" id="impGo">Importer</button><button class="btn2" id="impAnn">Annuler</button></div>
+      </div>
+  </div>
+</section>
 <section id="v-categories" hidden>
   <div class="wrap" style="padding-block:20px">
     <h2 style="font-size:26px;margin-bottom:12px">Réglages</h2>
     <div class="sousnav" id="sousNav">
-      <button type="button" data-sp="cats">Catégories et budget</button>
-      <button type="button" data-sp="annuelles">Dépenses annuelles</button>
-      <button type="button" data-sp="recurrentes">Récurrentes</button>
-      <button type="button" data-sp="rappels">Rappels</button>
-      <button type="button" data-sp="import">Importer</button>
+      <button type="button" data-sp="compte">Compte</button>
       <button type="button" data-sp="apparence">Apparence</button>
+      <button type="button" data-sp="rappels">Rappels</button>
       <button type="button" data-sp="donnees">Appareils et données</button>
     </div>
-    <div class="grp" data-sp="cats">
-    <p class="cap" style="margin-top:0">Renomme, ajoute ou retire des catégories. Le budget mensuel (facultatif) de chaque catégorie te montre ce qui reste à dépenser et t'avertit à 80 %. Décoche « Compter dans le budget » pour une catégorie qui ne vient pas de ta poche, comme un voyage payé par ton employeur : elle ne compte plus dans tes revenus, tes dépenses et tes budgets. Seul l'écart entre le reçu et le dépensé s'ajoute à ton disponible, ou s'en retire. Les changements s'enregistrent quand tu touches « Enregistrer ».</p>
-    <div id="catEdit"></div>
-    <div class="acts"><button class="btn" id="catSave">Enregistrer les catégories</button><button class="btn2" id="catReset">Annuler les changements</button></div>
-    </div>
-    <div class="grp" data-sp="annuelles">
-      <h2>Dépenses annuelles</h2>
-      <p class="cap">Les dépenses qui arrivent une fois par année (assurances, immatriculation, cadeaux…). Horizon calcule combien mettre de côté chaque mois pour ne pas être pris de court.</p>
-      <div id="annEdit"></div>
-      <div class="acts"><button class="lien" id="annAdd">+ Ajouter une dépense annuelle</button></div>
-      <div class="acts"><button class="btn" id="annSave">Enregistrer les dépenses annuelles</button><button class="btn2" id="annReset">Annuler les changements</button></div>
-    </div>
-    <div class="grp" data-sp="recurrentes">
-      <h2>Opérations récurrentes</h2>
-      <p class="cap">Elles sont proposées chaque mois sur l'accueil : tu confirmes d'un geste. Pour en créer une, coche « Répéter chaque mois » en ajoutant une opération.</p>
-      <div id="recEdit"></div>
+    <div class="grp" data-sp="compte">
+      <div id="compteBox" hidden>
+        <h2>Ton compte</h2>
+        <p class="cap">Tes données sont gardées dans ta base sécurisée (Supabase, Montréal) et te suivent sur tous tes appareils.</p>
+        <div class="cptL"><span><span class="lab">Adresse courriel</span><b id="sbMail"></b><span class="cap" id="sbMailAtt" hidden></span></span><button class="btn2" type="button" id="cmOuv" aria-expanded="false">Changer</button></div>
+        <form id="cmForm" class="formc" hidden novalidate>
+          <label>Nouvelle adresse courriel<input type="email" id="cmMail" autocomplete="email" autocapitalize="none" spellcheck="false"></label>
+          <label>Mot de passe actuel<input type="password" id="cmMdp" autocomplete="current-password"></label>
+          <p class="cap" style="grid-column:1/-1;margin:0">Un courriel de confirmation sera envoyé. Ton adresse change seulement quand tu touches le lien reçu.</p>
+          <p id="cmErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
+          <div class="acts"><button class="btn" id="cmGo">Changer mon adresse</button><button class="btn2" type="button" id="cmAnn">Annuler</button></div>
+        </form>
+        <div class="cptL"><span><span class="lab">Mot de passe</span><b aria-label="Masqué">••••••••</b></span><button class="btn2" type="button" id="mpOuv" aria-expanded="false">Changer</button></div>
+        <form id="mpForm" class="formc" hidden novalidate>
+          <input type="email" id="mpMail" autocomplete="username" hidden>
+          <label>Mot de passe actuel<input type="password" id="mpAct" autocomplete="current-password"></label>
+          <label>Nouveau mot de passe (8 caractères ou plus)<input type="password" id="mpNouv" autocomplete="new-password"></label>
+          <label class="chk" style="grid-column:1/-1;flex-direction:row;font-size:15px;color:var(--ink)"><input type="checkbox" id="mpVoir" style="width:auto"> Afficher les mots de passe</label>
+          <p id="mpErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
+          <div class="acts"><button class="btn" id="mpGo">Changer mon mot de passe</button><button class="btn2" type="button" id="mpAnn">Annuler</button></div>
+        </form>
+        <div class="acts" style="margin-top:22px"><button class="btn2" id="sbOut" type="button">Se déconnecter</button><button class="lien" id="sbSup" type="button">Supprimer mon compte</button></div>
+        <div id="supBox" class="boite" hidden style="margin-top:12px"><p><b>Supprimer ton compte pour toujours ?</b></p><p>Tes budgets et leurs données seront effacés, sans retour possible. Un budget partagé reste aux autres membres. Télécharge d'abord une sauvegarde (Appareils et données) si tu veux garder une copie.</p><label class="lab" for="supMot">Écris SUPPRIMER pour confirmer</label><input type="text" id="supMot" autocomplete="off" autocapitalize="characters" style="display:block;width:100%;max-width:280px;min-height:44px;margin:6px 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><div class="acts"><button class="btn" id="supGo" type="button" disabled>Supprimer mon compte</button><button class="btn2" id="supAnn" type="button">Annuler</button></div></div>
+      </div>
     </div>
     <div class="grp" data-sp="rappels">
       <h2>Rappels et alertes</h2>
@@ -1042,37 +1118,11 @@ body.lot .fab,body.lot .fab2{display:none}
       <div class="acts"><button class="btn2" id="thReset">Revenir au thème d'origine</button></div>
     </div>
     <div class="grp" data-sp="donnees">
-      <div id="compteBox" hidden style="margin-bottom:26px"><h2>Ton compte</h2><p class="cap">Connecté avec <b id="sbMail"></b>. Tes données sont gardées dans ta base sécurisée (Supabase, Montréal) et te suivent sur tous tes appareils.</p><div class="acts"><button class="btn2" id="sbOut" type="button">Se déconnecter</button><button class="lien" id="sbSup" type="button">Supprimer mon compte</button></div>
-        <div id="supBox" class="boite" hidden style="margin-top:12px"><p><b>Supprimer ton compte pour toujours ?</b></p><p>Tes budgets et leurs données seront effacés, sans retour possible. Un budget partagé reste aux autres membres. Télécharge d'abord une sauvegarde (plus bas) si tu veux garder une copie.</p><label class="lab" for="supMot">Écris SUPPRIMER pour confirmer</label><input type="text" id="supMot" autocomplete="off" autocapitalize="characters" style="display:block;width:100%;max-width:280px;min-height:44px;margin:6px 0 12px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg)"><div class="acts"><button class="btn" id="supGo" type="button" disabled>Supprimer mon compte</button><button class="btn2" id="supAnn" type="button">Annuler</button></div></div></div>
       <h2>Horizon sur tes appareils</h2>
       <p class="cap">Version d'Horizon : <b id="verNo"></b>. <a href="#nouveautes">Voir les nouveautés</a></p>
       <div id="instBox" hidden><p class="cap">Installe Horizon comme une appli, avec son icône et sa propre fenêtre.</p><div class="acts"><button class="btn2" id="inst">Installer l'appli de bureau</button></div></div>
       <p class="cap">Sur ton téléphone, ajoute une icône sur l'écran d'accueil :</p>
       <ul class="steps cap"><li><b>iPhone :</b> ouvre le lien de Horizon dans Safari, touche Partager, puis « Sur l'écran d'accueil ».</li><li><b>Android :</b> ouvre le lien dans Chrome, touche ⋮, puis « Ajouter à l'écran d'accueil ».</li></ul>
-    </div>
-    <div class="grp" data-sp="import">
-      <h2>Importer un relevé bancaire</h2>
-      <p class="cap">Télécharge le relevé de ton compte ou de ta carte depuis le site de ta banque, en PDF ou en CSV, puis choisis-le ici. Horizon propose une catégorie pour chaque ligne et met de côté celles déjà inscrites. Rien n'est ajouté avant que tu confirmes.</p>
-      <p class="cap"><b>Le fichier reste sur ton appareil.</b> Horizon ne retient que la date, la description et le montant des opérations. Ton nom, ton adresse et tes numéros de compte dans l'en-tête sont ignorés. Une description peut contenir un nom, par exemple celui d'un virement : tu peux la modifier dans la liste.</p>
-      <label class="btn2" style="display:inline-flex;align-items:center;cursor:pointer"><span id="impFileT">Choisir un relevé (PDF ou CSV)</span><input type="file" id="impFile" accept=".pdf,.csv,.txt,application/pdf,text/csv" style="position:absolute;opacity:0;width:1px;height:1px"></label>
-      <div id="impBox" hidden>
-        <details id="impCols"><summary>Colonnes du relevé</summary>
-          <div class="impmap" id="impMap"></div>
-          <label class="chk"><input type="checkbox" id="impInv"> Mes dépenses sont des montants positifs dans ce fichier</label>
-        </details>
-        <div class="boite" id="impConf" hidden style="margin:12px 0"><p style="margin-top:0"><b>Je ne suis pas certain de bien lire ce relevé.</b> Compare la liste avec ton relevé. Au besoin, change les colonnes ci-dessus, puis confirme.</p><button type="button" class="btn2" id="impConfGo">Les colonnes sont bonnes</button></div>
-        <div id="impCptL" hidden style="margin:8px 0;max-width:360px"><label class="lab" for="impCpt">Compte de ce relevé</label><select id="impCpt" style="width:100%"></select></div>
-        <p class="cap" id="impCap"></p>
-        <div class="acts" style="margin:4px 0 10px"><button class="btn2" id="impIA" hidden></button></div>
-        <p class="cap" id="impIACap" style="margin-top:0">Pour le classement par l'IA, seules la description et le montant de chaque ligne sont envoyés à Claude.</p>
-        <div class="scroll"><table id="impTab"></table></div>
-        <div class="acts"><button class="btn" id="impGo">Importer</button><button class="btn2" id="impAnn">Annuler</button></div>
-      </div>
-    </div>
-    <div class="grp" data-sp="donnees">
-      <h2>Tes données</h2>
-      <p class="cap">Exporte toutes tes opérations de l'année affichée en fichier CSV, lisible dans Excel ou Numbers.</p>
-      <div class="acts"><button class="btn2" id="export">Exporter l'année en CSV</button></div>
     </div>
     <div class="grp" data-sp="donnees">
       <h2>Sauvegarde complète</h2>
@@ -1086,6 +1136,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.22.0 · 23 décembre 2026</h3>
+    <ul><li>Nouvelle page Récurrentes dans le menu : tes opérations de chaque mois, tes dépenses annuelles et les abonnements repérés par Horizon sont au même endroit. Tu peux maintenant ajouter ou modifier une récurrente directement.</li><li>Page Budgets : les catégories et les montants du budget affiché se modifient sous la liste de tes budgets.</li><li>Réglages : seulement ton compte, l'apparence, les rappels, tes appareils et ta sauvegarde. Tu peux y changer ton adresse courriel et ton mot de passe.</li><li>L'import d'un relevé a sa page dans le menu, et l'export CSV est au bas de la page Année.</li></ul>
     <h3>Version 1.21.0 · 23 décembre 2026</h3>
     <ul><li>Dans un virement, tu peux choisir un emprunt comme destination, sous tes comptes. L'argent sort du compte de départ, le solde de l'emprunt baisse et le versement compte une seule fois dans tes dépenses.</li><li>Un montant plus élevé ou un paiement en plus réduit le solde et rapproche la fin de l'emprunt.</li><li>Pour un virement déjà inscrit : ouvre-le et choisis l'emprunt, ou coche-en plusieurs dans la page Mois (« Relier à un emprunt »). Il remplace le versement que Horizon avait inscrit pour la même date.</li><li>À l'import d'un relevé, un emprunt peut être choisi au lieu d'une catégorie.</li><li>Le solde d'un emprunt ne baisse plus tant qu'un versement dû est « à confirmer ».</li></ul>
     <h3>Version 1.20.0 · 23 décembre 2026</h3>
@@ -1265,7 +1317,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.21.0';
+const VERSION='1.22.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -1410,7 +1462,7 @@ function authMode(m){
   $('auBascule').textContent=m==='signup'?'Déjà un compte ? Se connecter':m==='code'||m==='oubli'?'Retour à la connexion':'Pas encore de compte ? Créer un compte';
   $('auBascule').hidden=$('auOubli').hidden=m==='nouveau';$('auOubli').hidden=m!=='login';
 }
-const sbMsg=e=>{const m=String(e?.message||'');return /invalid login|invalid credentials/i.test(m)?'Courriel ou mot de passe incorrect.':/not confirmed/i.test(m)?'Ton adresse n\'est pas encore confirmée : entre le code du courriel ou touche son lien.':/code incomplet/.test(m)?'Entre les 6 chiffres du code.':/token.*(expired|invalid)|otp/i.test(m)?'Ce code est incorrect ou expiré. Demande-en un nouveau.':/already (been )?registered|already exists/i.test(m)?'Un compte existe déjà avec ce courriel. Connecte-toi.':/rate limit|security purposes|too many/i.test(m)?'Trop d\'essais. Attends une minute et réessaie.':/weak|pwned|at least/i.test(m)?'Ce mot de passe est trop faible. Choisis-en un plus long.':/email.*invalid|invalid.*email/i.test(m)?'Ce courriel ne semble pas valide.':/fetch|network/i.test(m)?'Pas de connexion Internet.':'Impossible pour le moment. Réessaie.'};
+const sbMsg=e=>{const m=String(e?.message||'');return /not authorized|error sending/i.test(m)?'Le courriel n\'a pas pu être envoyé à cette adresse.':/different from the old/i.test(m)?'Choisis un mot de passe différent de l\'actuel.':/invalid login|invalid credentials/i.test(m)?'Courriel ou mot de passe incorrect.':/not confirmed/i.test(m)?'Ton adresse n\'est pas encore confirmée : entre le code du courriel ou touche son lien.':/code incomplet/.test(m)?'Entre les 6 chiffres du code.':/token.*(expired|invalid)|otp/i.test(m)?'Ce code est incorrect ou expiré. Demande-en un nouveau.':/already (been )?registered|already exists/i.test(m)?'Un compte existe déjà avec ce courriel. Connecte-toi.':/rate limit|security purposes|too many/i.test(m)?'Trop d\'essais. Attends une minute et réessaie.':/weak|pwned|at least/i.test(m)?'Ce mot de passe est trop faible. Choisis-en un plus long.':/email.*invalid|invalid.*email/i.test(m)?'Ce courriel ne semble pas valide.':/fetch|network/i.test(m)?'Pas de connexion Internet.':'Impossible pour le moment. Réessaie.'};
 async function sbEntrer(u){
   if(!u)return;if(uid===u.id){if(auM!=='nouveau')$('auth').hidden=true;return}
   etat('Chargement de tes données…');
@@ -1418,7 +1470,7 @@ async function sbEntrer(u){
   uid=u.id;usr=sbUsr;sbMailU=u.email||'';db={collection:sbCol};st.mode='nuage';
   try{const e=localStorage.getItem('boussole-espace');espace=e&&/^[A-Z0-9]{16}$/.test(e)?e:'perso'}catch(e){espace='perso'}
   $('auth').hidden=true;
-  $('compteBox').hidden=false;$('sbMail').textContent=sbMailU;
+  $('compteBox').hidden=false;majCompte(u);if(st.vue==='categories')majSous();
   $('invSteps').innerHTML='<li>La personne ouvre Horizon à la même adresse et se crée un compte.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle choisit « J\'ai reçu un code » à sa première connexion, ou va dans le menu ☰, Budgets.</li>';
   espaces=sbEspL;espOk=true;if(!budOk(espace))garderEspace(premierBud());
   if(espace)ouvrirEspace();else montrerChoix();
@@ -1432,6 +1484,7 @@ async function sbDemarrer(){
   });
   let session=null;try{session=(await SB.auth.getSession()).data.session}catch(e){}
   if(location.hash.includes('access_token')||location.hash.includes('error_description')){const h=location.hash;history.replaceState(null,'',location.pathname);if(/error_description/.test(h))toast('Ce lien a expiré. Demande-en un nouveau.')}
+  else if(/^#message=/.test(location.hash)){history.replaceState(null,'',location.pathname);setTimeout(()=>toast('Première confirmation reçue. Touche aussi le lien envoyé à ton autre adresse.'),600)}
   if(session)await sbEntrer(session.user);
   else{if(auM!=='nouveau')authMode('login');$('auIci').hidden=!donneesIci();$('auth').hidden=false;etat('')}
 }
@@ -1455,6 +1508,36 @@ $('supGo').onclick=async()=>{
   try{Object.keys(localStorage).filter(k=>k.startsWith('boussole-brouillons-')).forEach(k=>localStorage.removeItem(k))}catch(e){}
   try{await SB.auth.signOut({scope:'local'})}catch(e){}location.reload();
 };
+/* Adresse courriel et mot de passe, dans Réglages > Compte. Le mot de passe actuel est toujours vérifié d'abord. */
+function majCompte(u){sbMailU=u.email||'';$('sbMail').textContent=$('mpMail').value=sbMailU;$('sbMailAtt').hidden=!u.new_email;$('sbMailAtt').textContent=u.new_email?'En attente de confirmation : '+u.new_email:''}
+function pliCompte(f,ouv){
+  for(const [x,b] of [['cmForm','cmOuv'],['mpForm','mpOuv']]){const o=x===f&&ouv;$(x).reset();$(x).hidden=!o;$(b).hidden=o;$(b).setAttribute('aria-expanded',o)}
+  $('cmErr').textContent=$('mpErr').textContent='';$('mpAct').type=$('mpNouv').type='password';if(ouv)$(f==='cmForm'?'cmMail':'mpAct').focus();
+}
+$('cmOuv').onclick=()=>pliCompte('cmForm',true);$('mpOuv').onclick=()=>pliCompte('mpForm',true);$('cmAnn').onclick=$('mpAnn').onclick=()=>pliCompte('',false);
+$('mpVoir').onchange=()=>{$('mpAct').type=$('mpNouv').type=$('mpVoir').checked?'text':'password'};
+async function verifierMdp(mdp){const {error}=await SB.auth.signInWithPassword({email:sbMailU,password:mdp});if(error)throw /invalid/i.test(error.message)?new Error('mdp actuel'):error}
+const msgCompte=e=>e?.message==='mdp actuel'?'Ton mot de passe actuel est incorrect.':sbMsg(e);
+$('cmForm').addEventListener('submit',async e=>{
+  e.preventDefault();const mail=$('cmMail').value.trim(),err=t=>{$('cmErr').textContent=t};err('');
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail))return err('Entre ta nouvelle adresse courriel.');
+  if(mail.toLowerCase()===sbMailU.toLowerCase())return err('C\'est déjà ton adresse actuelle.');
+  if(!$('cmMdp').value)return err('Entre ton mot de passe actuel.');
+  $('cmGo').disabled=true;
+  try{await verifierMdp($('cmMdp').value);const {data,error}=await SB.auth.updateUser({email:mail},{emailRedirectTo:location.origin+location.pathname});if(error)throw error;
+    majCompte(data.user);pliCompte('',false);toast(data.user.new_email?'Touche le lien envoyé à '+mail+'. Si ton adresse actuelle reçoit aussi un lien, touche les deux.':'Adresse courriel changée.')}
+  catch(x){err(/already/i.test(x?.message||'')?'Un autre compte utilise déjà cette adresse.':msgCompte(x)+(x?.message==='mdp actuel'?'':' Ton adresse n\'a pas changé.'))}
+  $('cmGo').disabled=false;
+});
+$('mpForm').addEventListener('submit',async e=>{
+  e.preventDefault();const n=$('mpNouv').value,err=t=>{$('mpErr').textContent=t};err('');
+  if(!$('mpAct').value)return err('Entre ton mot de passe actuel.');
+  if(n.length<8)return err('Le nouveau mot de passe doit compter au moins 8 caractères.');
+  $('mpGo').disabled=true;
+  try{await verifierMdp($('mpAct').value);const {error}=await SB.auth.updateUser({password:n});if(error)throw error;pliCompte('',false);toast('Mot de passe changé.')}
+  catch(x){err(msgCompte(x))}
+  $('mpGo').disabled=false;
+});
 $('sbOut').onclick=async()=>{try{garderBrouillons()}catch(e){}try{await SB.auth.signOut()}catch(e){}location.reload()};
 $('auForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!SB){location.reload();return}const mail=$('auMail').value.trim(),mdp=$('auMdp').value,b=$('auGo');$('auErr').textContent='';
@@ -1556,7 +1639,7 @@ function changerEspace(id){
 }
 function majEspace(){
   const nuage=st.mode==='nuage';
-  $('n-budgets').hidden=!nuage;
+  $('partBox').hidden=!nuage;
   const sel=$('espSel');sel.hidden=!nuage;$('espMenu').hidden=!nuage;
   if(!nuage)return;
   const l=[...(aPerso()?['perso']:[]),...espaces.map(x=>x.id)].map(id=>({id,nom:nomBud(id)}));
@@ -1565,6 +1648,7 @@ function majEspace(){
   sel.value=espace;
   $('espMenu').innerHTML=`<span class="lab">Budget affiché</span>`+l.map(x=>`<button type="button" data-esp="${esc(x.id)}" aria-current="${x.id===espace}"><i></i>${esc(x.nom)}</button>`).join('')+`<button type="button" class="gerer" data-esp="__gerer">Gérer mes budgets</button>`;
 }
+const allerCats=()=>$('catBox').scrollIntoView({block:'start'});
 function allerPartage(){if(location.hash!=='#budgets')location.hash='budgets';else rendre();scrollTo(0,0)}
 $('espSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__gerer'){e.target.value=espace;allerPartage();return}changerEspace(v)});
 $('espMenu').addEventListener('click',e=>{const b=e.target.closest('[data-esp]');if(!b)return;const v=b.dataset.esp;if(v==='__gerer'){allerPartage();return}changerEspace(v)});
@@ -1590,7 +1674,7 @@ function accesHtml(id){
 }
 function rendreBudListe(){
   if(st.mode!=='nuage')return;
-  $('budPersoL').hidden=aPerso();rendreCorb();
+  $('budPersoL').hidden=aPerso();rendreCorb();majCatTitre();
   const el=$('budListe');if(el.contains(document.activeElement)&&document.activeElement.tagName==='INPUT')return;
   const ids=[...(aPerso()?['perso']:[]),...espaces.map(x=>x.id)];
   el.innerHTML=ids.map(id=>{
@@ -1601,7 +1685,7 @@ function rendreBudListe(){
     const sup=budSup!==id?'':mien
       ?`<div class="boite"><p><b>Supprimer « ${nom} » ?</b></p><p>${autres?`${autres>1?autres+' autres personnes perdront':'1 autre personne perdra'} aussi l'accès. `:''}Le budget disparaît, mais rien n'est effacé : tu pourras le restaurer au bas de cette page.</p><div class="acts"><button class="btn" data-act="supprimer">Supprimer</button>${autres?'<button class="btn2" data-act="quitter">Me retirer et le laisser aux autres</button>':''}<button class="btn2" data-act="annuler">Annuler</button></div></div>`
       :`<div class="boite"><p><b>Quitter « ${nom} » ?</b></p><p>Tu n'y auras plus accès. Les autres personnes le gardent, avec ce que tu y as inscrit. Pour revenir, il te faudra son code.</p><div class="acts"><button class="btn" data-act="quitter">Quitter</button><button class="btn2" data-act="annuler">Annuler</button></div></div>`;
-    return `<div class="bud" data-id="${esc(id)}">${haut}<p class="cap" style="margin:2px 0 8px">${sorte}</p>${mien&&!perso?accesHtml(id):''}${perso?'':`<div class="cap" style="margin-top:8px">Code à donner aux personnes invitées :</div><span class="code">${fmtCode(id)}</span>`}<div class="acts">${id===espace?'':'<button class="mini" data-act="ouvrir">Afficher</button>'}${perso?'':'<button class="mini" data-act="copier">Copier le code</button>'}${perso&&!estSb()?'':'<button class="mini" data-act="modifier">Renommer</button>'}${perso&&!estSb()?'':`<button class="mini" data-act="${mien?'demSup':'demQuit'}">${mien?'Supprimer':'Quitter'}</button>`}</div>${sup}</div>`}).join('');
+    return `<div class="bud" data-id="${esc(id)}">${haut}<p class="cap" style="margin:2px 0 8px">${sorte}</p>${mien&&!perso?accesHtml(id):''}${perso?'':`<div class="cap" style="margin-top:8px">Code à donner aux personnes invitées :</div><span class="code">${fmtCode(id)}</span>`}<div class="acts">${id===espace?'':'<button class="mini" data-act="ouvrir">Afficher</button>'}<button class="mini" data-act="cats">Catégories et montants</button>${perso?'':'<button class="mini" data-act="copier">Copier le code</button>'}${perso&&!estSb()?'':'<button class="mini" data-act="modifier">Renommer</button>'}${perso&&!estSb()?'':`<button class="mini" data-act="${mien?'demSup':'demQuit'}">${mien?'Supprimer':'Quitter'}</button>`}</div>${sup}</div>`}).join('');
 }
 const corbHtml=()=>!sbCorb.length?'':`<h2 style="margin-top:28px">Budgets supprimés</h2><p class="cap" style="margin-top:-6px">Restaure un budget pour le retrouver au complet. Les personnes qui y avaient accès le retrouvent aussi.</p>`+sbCorb.map(r=>`<div class="bud"><div class="haut"><h3>${esc(r.nom)}</h3><button class="mini" type="button" data-rest="${esc(r.id)}">Restaurer</button></div><p class="cap" style="margin:2px 0 0">Supprimé le ${dateFr(r.supprime_le)}</p></div>`).join('');
 function rendreCorb(){$('budCorb').innerHTML=$('chCorb').innerHTML=estSb()?corbHtml():''}
@@ -1623,6 +1707,7 @@ $('budListe').addEventListener('click',async e=>{
   try{
     if(act==='copier'){try{await navigator.clipboard.writeText(fmtCode(id));toast('Code copié.')}catch(err){toast('Copie impossible : note le code affiché.')}}
     if(act==='ouvrir')changerEspace(id);
+    if(act==='cats'){changerEspace(id);allerCats()}
     if(act==='modifier'){budEdit=id;budSup=null;rendu();const i=$('budListe').querySelector('input');i?.focus();i?.select()}
     if(act==='demSup'||act==='demQuit'){budSup=id;budEdit=null;rendu();$('budListe').querySelector('.boite')?.scrollIntoView({block:'nearest'})}
     if(act==='annuler'){budEdit=budSup=null;rendu()}
@@ -1665,7 +1750,7 @@ $('budCreer').onclick=async()=>{
   const n=$('budNom').value.trim().slice(0,40);if(!n){toast('Donne un nom au budget, par exemple Couple.');$('budNom').focus();return}
   if(st.mode!=='nuage')return;if(!espOk){toast('Tes budgets finissent de charger. Réessaie dans un instant.');return}
   const b=$('budCreer');b.disabled=true;
-  try{const id=await creerBud(n);infos.set(id,n);if(estSb())await sbChargerEspaces();$('budNom').value='';entrerBudget(id);rendreBudgets();scrollTo(0,0);toast(`Budget « ${n} » créé.`)}catch(err){echecBud(err)}
+  try{const id=await creerBud(n);infos.set(id,n);if(estSb())await sbChargerEspaces();$('budNom').value='';$('budCreD').open=false;entrerBudget(id);rendreBudgets();scrollTo(0,0);toast(`Budget « ${n} » créé.`)}catch(err){echecBud(err)}
   b.disabled=false;
 };
 $('budPerso').onclick=async()=>{
@@ -1680,7 +1765,7 @@ $('budJoindre').onclick=async()=>{
   const b=$('budJoindre');b.disabled=true;
   try{const n=await joindreBud(id);
     if(n==null)toast('Aucun budget ne correspond à ce code. Vérifie-le avec la personne.');
-    else{$('budCode').value='';entrerBudget(id);rendreBudgets();scrollTo(0,0);toast(`Tu as rejoint « ${n} ».`)}}
+    else{$('budCode').value='';$('budJoiD').open=false;entrerBudget(id);rendreBudgets();scrollTo(0,0);toast(`Tu as rejoint « ${n} ».`)}}
   catch(err){if(err?.message!=='pas pret')toast(estSb()?'Impossible de rejoindre pour le moment. Vérifie ta connexion et réessaie.':'Impossible de rejoindre pour le moment. Vérifie que tu as été invité comme Contributeur.')}
   b.disabled=false;
 };
@@ -1724,11 +1809,11 @@ function modeLocal(){
 function abonner(){
   subs.push(col.doc('reglages').onSnapshot(s=>{
     charge.reglages=true;
-    if(s.exists){const c=s.data().cats;if(Array.isArray(c)&&c.length){st.cats=c.map(x=>({...x}));if(st.vue==='categories'&&!st.catsDraft)rendreCats();rendre()}}
+    if(s.exists){const c=s.data().cats;if(Array.isArray(c)&&c.length){st.cats=c.map(x=>({...x}));if(st.vue==='budgets'&&!st.catsDraft)rendreCats();rendre()}}
   },()=>{}));
   subs.push(col.doc('annuelles').onSnapshot(s=>{
     charge.annuelles=true;
-    if(s.exists){const l=s.data().items;st.anns=Array.isArray(l)?l.map(x=>({...x})):[];if(st.vue==='categories'&&!st.annsDraft)rendreAnnEdit();rendre()}
+    if(s.exists){const l=s.data().items;st.anns=Array.isArray(l)?l.map(x=>({...x})):[];if(st.vue==='recurrentes'&&!st.annsDraft)rendreAnnEdit();rendre()}
   },()=>{}));
   subs.push(col.doc('objectifs').onSnapshot(s=>{
     charge.objectifs=true;
@@ -1741,7 +1826,7 @@ function abonner(){
   subs.push(col.where('cpt','==',1).onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.ctx=m;if(st.vue==='comptes'||st.vue==='accueil'||st.vue==='epargne')rendre()},()=>{}));
   subs.push(col.where('type','==','epa').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.epa=m;if(st.vue==='epargne'||st.vue==='accueil')rendre()},()=>{}));
   subs.push(col.doc('placements').onSnapshot(s=>{charge.placements=true;st.plc=s.exists?{...s.data()}:{};if(st.vue==='placements')rendre()},()=>{}));
-  subs.push(col.where('emp','>=','emp').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.eop=m;if(st.vue!=='categories')rendre()},()=>{})); // les identifiants d'emprunt commencent par « emp »
+  subs.push(col.where('emp','>=','emp').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.eop=m;if(st.vue!=='budgets'&&st.vue!=='recurrentes')rendre()},()=>{})); // les identifiants d'emprunt commencent par « emp »
   subs.push(col.doc('emprunts').onSnapshot(s=>{charge.emprunts=true;const l=s.exists?s.data().items:[];st.emps=Array.isArray(l)?l.filter(x=>x&&x.id&&FREMP[x.freq]).map(x=>({...x})):[];rendre()},()=>{}));
   subs.push(col.doc('recurrents').onSnapshot(s=>{
     charge.recurrents=true;
@@ -1832,7 +1917,7 @@ function montrerEcart(id,h){$(id+'L').hidden=!catsHors().length;$(id).textConten
 
 /* ---------- rendu ---------- */
 function rendre(){
-  for(const v of ['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
+  for(const v of ['accueil','mois','calendrier','assistant','annee','recurrentes','importer','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
   document.body.classList.toggle('lot',st.vue==='mois'&&lot.actif);
   if(st.vue==='mois'&&!lot.enCours)rendreMois();
   if(st.vue==='annee')rendreAnnee();
@@ -1843,11 +1928,11 @@ function rendre(){
   if(st.vue==='placements')rendrePlacements();
   if(st.vue==='emprunts')rendreEmprunts();
   if(st.vue==='rapports')rendreRapport();
-  if(st.vue==='abonnements')rendreAbos();
-  if(st.vue==='budgets')rendreBudgets(true);
+  if(st.vue==='recurrentes'){rendreAbos();rendreRecEdit();if(!st.annsDraft)rendreAnnEdit()}
+  if(st.vue==='budgets'){rendreBudgets(true);if(!st.catsDraft)rendreCats()}
   if(st.vue==='assistant')rendreAssistant();
-  $('fab').hidden=st.vue==='assistant'||st.vue==='budgets';$('fabRecu').hidden=!samp||st.vue==='assistant'||st.vue==='budgets';$('fabAI').hidden=!samp||st.vue==='assistant'||!$('aiPop').hidden;if(st.vue==='assistant'&&!$('aiPop').hidden)fermerPop();
-  if(st.vue==='categories'){majSous();if(!st.catsDraft)rendreCats();if(!st.annsDraft)rendreAnnEdit();rendreRecEdit()}
+  $('fab').hidden=['assistant','budgets','recurrentes','categories'].includes(st.vue);$('fabRecu').hidden=!samp||$('fab').hidden;$('fabAI').hidden=!samp||st.vue==='assistant'||!$('aiPop').hidden;if(st.vue==='assistant'&&!$('aiPop').hidden)fermerPop();
+  if(st.vue==='categories')majSous();
 }
 function rendreMois(){
   let l=txPeriode(st.an,st.mo);const lb=dansBudget(l),t=totauxBudget(l),dispo=t.dispo;
@@ -1883,7 +1968,7 @@ function rendreMois(){
     :'<p class="vide">Tes dépenses par catégorie apparaîtront ici.</p>';
   const bud=catsBudgetees(),bp=bud.reduce((a,c)=>a+c.plafond,0),bv=bud.reduce((a,c)=>a+(parC.get(c.id)||0),0);
   {const e=etatBud(bv,bp),nko=bud.filter(c=>(parC.get(c.id)||0)>c.plafond).length,nmi=bud.filter(c=>{const v=parC.get(c.id)||0;return v<=c.plafond&&v>=c.plafond*.8}).length;
-  $('budCap').innerHTML=bp?`<div class="budtot ${e.c}"><div class="hd"><span>Budget du mois</span><span class="pct">${e.pc} %</span></div><div class="bar" role="img" aria-label="Budget total : ${e.pc} % utilisé"><i style="width:${Math.min(100,e.pc)}%"></i></div><p class="cap"><b>${$$(bv)}</b> dépensé sur ${$$(bp)} prévus · ${bv>bp?'dépassé de <b>'+$$(bv-bp)+'</b>':'reste <b>'+$$(bp-bv)+'</b>'}${nko?` · <b style="color:var(--redink)">${nko} catégorie${nko>1?'s':''} dépassée${nko>1?'s':''}</b>`:''}${nmi?` · ${nmi} proche${nmi>1?'s':''} de la limite`:''}</p>${LEGBUD}</div>`:'Astuce : fixe un budget mensuel par catégorie dans Réglages, Catégories et budget.';}
+  $('budCap').innerHTML=bp?`<div class="budtot ${e.c}"><div class="hd"><span>Budget du mois</span><span class="pct">${e.pc} %</span></div><div class="bar" role="img" aria-label="Budget total : ${e.pc} % utilisé"><i style="width:${Math.min(100,e.pc)}%"></i></div><p class="cap"><b>${$$(bv)}</b> dépensé sur ${$$(bp)} prévus · ${bv>bp?'dépassé de <b>'+$$(bv-bp)+'</b>':'reste <b>'+$$(bp-bv)+'</b>'}${nko?` · <b style="color:var(--redink)">${nko} catégorie${nko>1?'s':''} dépassée${nko>1?'s':''}</b>`:''}${nmi?` · ${nmi} proche${nmi>1?'s':''} de la limite`:''}</p>${LEGBUD}</div>`:'Astuce : fixe un budget mensuel par catégorie dans la page <a href="#montants">Budgets</a>.';}
   $('mHors').innerHTML=htmlHors();
   rendreAnnBox(prov);
   rendreResume(l,t,parC,parMois,avant);
@@ -2021,7 +2106,7 @@ function rendreAnHors(tous){
 let prevAbonne=null;
 function txAnPrec(){const a=st.an-1;
   if(st.mode!=='nuage')return txPeriode(a);
-  if(prevAbonne!==a){prevAbonne=a;st.txPrev=null;const u=col.where('date','>=',a+'-01-01').where('date','<=',a+'-12-31').onSnapshot(s=>{if(prevAbonne!==a)return;const m=[];for(const d of s.docs)m.push({id:d.id,...d.data()});st.txPrev=m;if(st.vue==='annee')rendreCmp();else if(st.vue==='abonnements'||st.vue==='accueil')rendre()},()=>{});subs.push(u)}
+  if(prevAbonne!==a){prevAbonne=a;st.txPrev=null;const u=col.where('date','>=',a+'-01-01').where('date','<=',a+'-12-31').onSnapshot(s=>{if(prevAbonne!==a)return;const m=[];for(const d of s.docs)m.push({id:d.id,...d.data()});st.txPrev=m;if(st.vue==='annee')rendreCmp();else if(st.vue==='recurrentes'||st.vue==='accueil')rendre()},()=>{});subs.push(u)}
   return st.txPrev;}
 function rendreCmp(){
   const a=st.an,b=a-1,prec=txAnPrec(),lb=prec&&dansBudget(prec);$('aCmpT').textContent=`Comparaison avec ${b}`;
@@ -2582,10 +2667,64 @@ $('recBox').addEventListener('click',async e=>{
     else if(sk){const k=moisCle();await sauverRecs(st.recs.map(x=>x.id===sk.dataset.skip?{...x,ignores:[...(x.ignores||[]).filter(m=>m>=String(st.an-1)),k]}:x))}
   }catch(err){toast('Échec de l\'enregistrement. Réessaie.')}
 });
+const RECG=[['dep','Dépenses'],['rev','Revenus'],['epa','Épargne et placements'],['vir','Virements entre comptes']];
 function rendreRecEdit(){
-  $('recEdit').innerHTML=st.recs.length?st.recs.map(r=>`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">${TYPES[r.type]||''}, le ${r.jour} de chaque mois</span></span><span class="amt">${$$(r.montant)}</span><button data-rdel="${esc(r.id)}" aria-label="Arrêter cette opération récurrente">Arrêter</button></div>`).join(''):'<p class="vide">Aucune pour l\'instant.</p>';
+  if(rcEd&&rcEd.esp!==espace)fermerRec(); // autre budget affiché : le formulaire ne s'y applique plus
+  $('rcEmp').hidden=!st.emps.length;
+  const h=new Map(detecterRec().filter(x=>x.hausse).map(x=>[x.k,x]));
+  $('recEdit').innerHTML=st.recs.length?RECG.map(([ty,nom])=>{
+    const l=st.recs.filter(r=>r.type===ty).sort((a,b)=>(a.jour||1)-(b.jour||1));if(!l.length)return '';
+    return `<div class="recG"><span>${nom}</span><span>${$$(l.reduce((a,r)=>a+(+r.montant||0),0))} / mois</span></div>`+l.map(r=>{
+      const x=ty==='dep'&&r.note?h.get(cleMarch(r.note)):null,de=cptDe(r.compte),vers=cptDe(r.vers),der=x&&x.montant!==r.montant?x.montant:0;
+      return `<div class="abl"><span class="ic" style="--c:${couleurCat(r.cat)}">${ic(r.cat)}</span><span class="txt"><b>${esc(r.note||nomCat(r.cat))}</b><em>${r.note&&ty!=='vir'?esc(nomCat(r.cat))+' · ':''}le ${(r.jour||1)===1?'1er':r.jour} du mois${de||vers?' · '+esc([de?.nom,vers?.nom].filter(Boolean).join(' → ')):''}${r.debut>moisCour()?' · à partir de '+MOIS[+r.debut.slice(5,7)-1]+' '+r.debut.slice(0,4):''}${der?` · <span style="color:var(--redink)">dernier paiement : ${$$(der)}</span>`:''}</em></span><span class="amt">${$$(r.montant)}</span><div class="acts"><button type="button" data-rmod="${esc(r.id)}">Modifier</button><button type="button" data-rdel="${esc(r.id)}" aria-label="Arrêter ${esc(r.note||nomCat(r.cat))}">Arrêter</button></div></div>`}).join('')}).join(''):'<p class="vide">Aucune pour l\'instant. Ajoute ton loyer, ta paie ou un abonnement.</p>';
 }
-$('recEdit').addEventListener('click',async e=>{const b=e.target.closest('[data-rdel]');if(!b)return;const old=st.recs;try{await sauverRecs(st.recs.filter(x=>x.id!==b.dataset.rdel));rendreRecEdit();toast('Opération récurrente arrêtée. Celles déjà inscrites restent.',async()=>{await sauverRecs(old);rendreRecEdit()})}catch(err){toast('Échec. Réessaie.')}});
+$('recEdit').addEventListener('click',async e=>{
+  const m=e.target.closest('[data-rmod]');if(m){ouvrirRec(st.recs.find(r=>r.id===m.dataset.rmod));return}
+  const b=e.target.closest('[data-rdel]');if(!b)return;const id=b.dataset.rdel,r=st.recs.find(x=>x.id===id),col0=col;if(!r)return;b.disabled=true;
+  try{await sauverRecs(st.recs.filter(x=>x.id!==id));if(rcEd?.id===id)fermerRec();toast('Opération récurrente arrêtée. Celles déjà inscrites restent.',async()=>{if(col===col0&&!st.recs.some(x=>x.id===id))await sauverRecs([...st.recs,r])})}
+  catch(err){b.disabled=false;toast('Échec. Réessaie.')}
+});
+/* ajout et modification directe d'une récurrente */
+let rcEd=null; // {id ou null, esp}
+function fermerRec(){rcEd=null;$('rcForm').hidden=true;$('rcNouv').hidden=false}
+function ouvrirRec(r){
+  if(st.mode==='nuage'&&!charge.recurrents){toast('Tes récurrentes finissent de charger. Réessaie dans un instant.');return}
+  rcEd={id:r?.id||null,esp:espace};$('rcNouv').hidden=true;$('rcForm').hidden=false;$('rcErr').textContent='';
+  $('rcT').textContent=r?'Modifier « '+(r.note||nomCat(r.cat))+' »':'Nouvelle récurrente';$('rcOk').textContent=r?'Enregistrer':'Ajouter';
+  $('rcType').innerHTML=RECG.filter(([ty])=>ty!=='vir'||st.cpts.length>1||r?.type==='vir').map(([ty])=>`<option value="${ty}">${TYPES[ty]}</option>`).join('');
+  $('rcType').value=r?.type||'dep';$('rcM').value=r?String(r.montant/100).replace('.',','):'';$('rcNote').value=r?.note||'';$('rcJour').value=r?.jour||'';
+  const m=moisCour();$('rcDeb').innerHTML=[0,1,2,3].map(i=>moisDecal(m,i)).map(k=>`<option value="${k}">${MOIS[+k.slice(5,7)-1]} ${k.slice(0,4)}</option>`).join('');
+  $('rcDebL').hidden=!!r;$('rcNoteE').hidden=!r;
+  const o=vide=>`<option value="">${vide}</option>`+st.cpts.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
+  $('rcCpt').innerHTML=o('Aucun compte');$('rcVers').innerHTML=o('Aucun compte');$('rcObj').innerHTML='<option value="">Aucun</option>'+st.objs.map(x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`).join('');
+  $('rcCpt').value=r?(cptDe(r.compte)?r.compte:''):cptDefaut()||'';$('rcVers').value=cptDe(r?.vers)?r.vers:'';$('rcObj').value=st.objs.some(x=>x.id===r?.obj)?r.obj:'';
+  majRecType(r?.cat);$('rcForm').scrollIntoView({block:'nearest'});if(!tactile)$('rcM').focus();
+}
+function majRecType(cat){
+  const ty=$('rcType').value,l=st.cats.filter(c=>c.type===ty);
+  $('rcCatL').hidden=ty==='vir';$('rcCat').innerHTML=(l.length>1?'<option value="">Choisir…</option>':'')+l.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
+  if(l.some(c=>c.id===cat))$('rcCat').value=cat;
+  $('rcCptL').hidden=!st.cpts.length;$('rcCptT').textContent=ty==='rev'?'Déposé dans':ty==='dep'?'Payé avec':'Du compte';
+  $('rcVersL').hidden=!st.cpts.length||(ty!=='vir'&&ty!=='epa');$('rcObjL').hidden=ty!=='epa'||!st.objs.length;
+}
+$('rcType').onchange=()=>majRecType($('rcCat').value);
+$('rcNouv').onclick=()=>ouvrirRec();$('rcAnn').onclick=fermerRec;
+$('rcForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!rcEd)return;const err=(t,id)=>{$('rcErr').textContent=t;$(id)?.focus()};err('');
+  const type=$('rcType').value,montant=cents($('rcM').value),jour=/^\d{1,2}$/.test($('rcJour').value.trim())?+$('rcJour').value:0,cat=type==='vir'?'virement':$('rcCat').value,compte=$('rcCpt').value,vers=type==='vir'||type==='epa'?$('rcVers').value:'',obj=type==='epa'?$('rcObj').value:'';
+  if(!(montant>0))return err('Entre un montant, par exemple 42,50.','rcM');
+  if(!cat)return err('Choisis une catégorie.','rcCat');
+  if(jour<1||jour>31)return err('Entre le jour du mois, de 1 à 31.','rcJour');
+  if(type==='vir'&&(!compte||!vers))return err('Choisis d\'où part l\'argent et où il va.',compte?'rcVers':'rcCpt');
+  if(vers&&vers===compte)return err('Choisis deux comptes différents.','rcVers');
+  const id=rcEd.id,ancien=id?st.recs.find(x=>x.id===id):null;if(id&&!ancien){fermerRec();toast('Cette récurrente a déjà été arrêtée.');return}
+  const n={...(ancien||{id:'r'+Date.now().toString(36),debut:$('rcDeb').value,ignores:[]}),type,montant,cat,note:$('rcNote').value.trim().slice(0,120),jour};
+  for(const [k,x] of [['compte',compte],['vers',vers],['obj',obj]])if(x)n[k]=x;else delete n[k];
+  $('rcOk').disabled=true;
+  try{await sauverRecs(ancien?st.recs.map(x=>x.id===id?n:x):[...st.recs,n]);fermerRec();toast(ancien?'Récurrente modifiée.':'Récurrente ajoutée.')}
+  catch(e2){$('rcErr').textContent='Échec de l\'enregistrement. Réessaie.'}
+  $('rcOk').disabled=false;
+});
 // sans filtre, la liste revient au mois ; un filtre cherche dans l'année, sauf si une période est choisie
 $('q').addEventListener('input',e=>{st.q=e.target.value;if(!st.q.trim()&&!st.fc)st.fper='';rendreMois()});
 $('fc').addEventListener('change',e=>{st.fc=e.target.value;if(!st.q.trim()&&!st.fc)st.fper='';rendreMois()});
@@ -2593,7 +2732,9 @@ $('fTri').addEventListener('change',e=>{st.tri=e.target.value;rendreMois()});
 $('fPer').addEventListener('change',e=>{st.fper=e.target.value;rendreMois()});
 
 /* ---------- catégories ---------- */
+const majCatTitre=()=>{$('catTitre').textContent='Catégories'+(st.mode==='nuage'&&espace?' de « '+nomBud(espace)+' »':' et montants')};
 function rendreCats(){
+  majCatTitre();$('catActs').classList.toggle('colle',!!st.catsDraft);
   const c=st.catsDraft||st.cats;
   $('catEdit').innerHTML=['dep','rev','epa'].map(ty=>`<div class="grp"><h2>${{dep:'Dépenses',rev:'Revenus',epa:'Épargne et placements'}[ty]}</h2>
    ${ty==='dep'?'<div class="cat lab" style="border:0"><span>Nom</span><span>Budget mensuel</span><span></span></div>':''}
@@ -2602,7 +2743,7 @@ function rendreCats(){
 }
 function depCeMois(id){return DEPMOIS.get(id)||0}
 let DEPMOIS=new Map();
-function draft(){if(!st.catsDraft)st.catsDraft=st.cats.map(x=>({...x}));return st.catsDraft}
+function draft(){if(!st.catsDraft){st.catsDraft=st.cats.map(x=>({...x}));$('catActs').classList.add('colle')}return st.catsDraft}
 $('catEdit').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const c=draft()[+i];if(e.target.dataset.f==='hors'){if(e.target.checked)delete c.hors;else c.hors=true;const id=e.target.id;rendreCats();$(id)?.focus();return}if(e.target.dataset.f==='nom')c.nom=e.target.value;else c.plafond=Math.max(0,cents(e.target.value)||0)});
 $('catEdit').addEventListener('click',e=>{
   const a=e.target.closest('[data-add]'),d=e.target.closest('[data-del]');
@@ -2894,7 +3035,7 @@ function htmlEtats(D){
   const part=x=>x.v&&D.t.dep?`${pct(x.v,D.t.dep)} des dépenses`:'';
   const tot=!bp?'':`<div class="rrEt">${D.etats.filter(g=>g.c).map(g=>`<div class="${g.l.length?g.c:'zero'}"><b>${g.l.length}</b>${g.nom}</div>`).join('')}</div>
    <div class="budtot ${e.c}" style="margin-top:10px"><div class="hd"><span>Budget ${qd}</span><span class="pct">${e.pc} %</span></div><div class="bar" role="img" aria-label="Budget total : ${e.pc} % utilisé"><i style="width:${Math.min(100,e.pc)}%"></i></div><p class="cap"><b>${$$(bv)}</b> dépensé sur ${$$(bp)} prévus · ${bv>bp?'dépassé de':'reste'} <b>${$$(Math.abs(bp-bv))}</b>${D.mo?'':' · budget mensuel × 12'}</p></div>`;
-  return `<h2>Dépenses par catégorie</h2>${tot}`+D.etats.filter(g=>g.l.length).map(g=>`<div class="rrG ${g.c}"><h3>${g.nom}<span>${g.c?g.aide+' du budget':$$(g.l.reduce((a,x)=>a+x.v,0))+' au total'}</span></h3>${g.c?'':'<p class="cap">Pas de couleur sans budget à comparer. <a href="#categories">Fixer un budget</a></p>'}${g.l.map(x=>g.c?ligneBud({...x,p:x.b},part(x)?`<small>${part(x)}</small>`:''):`<div class="row"><span class="nm">${ic(x.id,1)}${esc(x.nom)}</span><span class="amt">${$$(x.v)}</span>${part(x)?`<small>${part(x)}</small>`:''}${x.v?`<a class="mini" href="#mois" data-rrclas="${esc(x.id)}">Voir et reclasser ces opérations</a>`:''}</div>`).join('')}</div>`).join('');
+  return `<h2>Dépenses par catégorie</h2>${tot}`+D.etats.filter(g=>g.l.length).map(g=>`<div class="rrG ${g.c}"><h3>${g.nom}<span>${g.c?g.aide+' du budget':$$(g.l.reduce((a,x)=>a+x.v,0))+' au total'}</span></h3>${g.c?'':'<p class="cap">Pas de couleur sans budget à comparer. <a href="#montants">Fixer un budget</a></p>'}${g.l.map(x=>g.c?ligneBud({...x,p:x.b},part(x)?`<small>${part(x)}</small>`:''):`<div class="row"><span class="nm">${ic(x.id,1)}${esc(x.nom)}</span><span class="amt">${$$(x.v)}</span>${part(x)?`<small>${part(x)}</small>`:''}${x.v?`<a class="mini" href="#mois" data-rrclas="${esc(x.id)}">Voir et reclasser ces opérations</a>`:''}</div>`).join('')}</div>`).join('');
 }
 let rrType='mois';try{rrType=localStorage.getItem('boussole-rr')==='annee'?'annee':'mois'}catch(e){}
 function donneesRapport(){
@@ -3045,7 +3186,7 @@ function txAn(an){if(an===st.an)return txPeriode(an);if(an===st.an-1){const l=tx
 function resumeListe(tous){const l=dansBudget(tous),h=bilanHors(tous),t=totauxBudget(tous),pc=(ty)=>{const m=new Map();for(const x of l)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].sort((a,b)=>b[1]-a[1]).map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))};
   return {revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa),disponible:d$(t.dispo),nb_operations:tous.length,depenses_par_categorie:pc('dep'),revenus_par_categorie:pc('rev'),epargne_par_categorie:pc('epa'),...(h.parC.size?{hors_budget:{recu:d$(h.rev),depense:d$(h.dep),ecart:d$(h.ecart),par_categorie:[...h.parC].map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))}}:{})}}
 const AITOOLS=[
- {name:'abonnements_detectes',description:'Abonnements et dépenses récurrentes repérés automatiquement, avec leur fréquence, leur coût par mois et par année et les hausses de prix.',inputSchema:{type:'object',properties:{}},execute:()=>detecterRec().filter(x=>!x.ign).map(x=>({nom:x.nom,categorie:nomCat(x.cat),frequence:FREQ[x.freq][0],montant:d$(x.montant),par_mois:d$(x.parMois),par_annee:d$(x.parAn),dernier_paiement:x.dernier,hausse_recente:x.hausse?d$(x.hausse):0}))},
+ {name:'abonnements_detectes',description:'Abonnements et dépenses récurrentes repérés automatiquement, avec leur fréquence, leur coût par mois et par année et les hausses de prix.',inputSchema:{type:'object',properties:{}},execute:()=>detecterRec().filter(aboActif).map(x=>({nom:x.nom,categorie:nomCat(x.cat),frequence:FREQ[x.freq][0],montant:d$(x.montant),par_mois:d$(x.parMois),par_annee:d$(x.parAn),dernier_paiement:x.dernier,hausse_recente:x.hausse?d$(x.hausse):0}))},
  {name:'resume_periode',description:'Totaux d\'un mois ou d\'une année : revenus, dépenses, épargne, disponible et montants par catégorie. Années accessibles : l\'année en cours et la précédente.',inputSchema:{type:'object',properties:{annee:{type:'integer'},mois:{type:'integer',minimum:1,maximum:12,description:'Laisser vide pour toute l\'année'}},required:['annee']},
   execute:({annee,mois})=>{const l=txAn(+annee);if(!l)throw new Error(+annee===st.an-1?'Données de l\'an dernier en chargement, réessaie.':'Seules l\'année en cours et la précédente sont accessibles.');const f=mois?l.filter(x=>x.date?.slice(5,7)===pad(mois)):l;
    const r=resumeListe(f);if(mois){const k=mois&&+annee===+auj().slice(0,4)?1:1;r.budgets=catsBudgetees().map(c=>({categorie:c.nom,budget_mensuel:d$(c.plafond)}))}return {periode:mois?MOIS[mois-1]+' '+annee:String(annee),...r}}},
@@ -3162,17 +3303,19 @@ function ligneAbo(x){
   return `<div class="abl"><span class="ic" style="--c:${couleurCat(x.cat)}">${ic(x.cat)}</span><span class="txt"><b>${esc(x.nom)}${x.hausse?`<span class="badge up">Hausse de ${$$(x.hausse)}</span>`:''}${x.suivie?'<span class="badge ok">Suivie</span>':''}</b><em>${esc(nomCat(x.cat))} · ${FREQ[x.freq][0]}${x.dernier?' · dernier le '+dCourte(x.dernier):''}${x.prochain&&x.prochain>=auj()?' · prochain vers le '+dCourte(x.prochain):''}${x.inscrite?' · opération récurrente inscrite':''}</em></span><span class="amt">${$$(x.montant)}<small>${x.freq==='mensuel'?$$(x.parAn)+' / an':$$(x.parMois)+' / mois'}</small></span>
     <div class="acts">${!x.suivie&&x.freq==='mensuel'?`<button type="button" data-abs="${esc(x.k)}">Suivre</button>`:''}<button type="button" data-abi="${esc(x.k)}">${x.ign?'Rétablir':'Ignorer'}</button></div></div>`;
 }
+const aboActif=x=>x.suivie||!x.ign; // une dépense suivie compte toujours
 function rendreAbos(){
-  const l=detecterRec(),act=l.filter(x=>!x.ign),ig=l.filter(x=>x.ign),pm=act.reduce((s,x)=>s+x.parMois,0);
+  const l=detecterRec(),act=l.filter(aboActif),ig=l.filter(x=>!aboActif(x)),pm=act.reduce((s,x)=>s+x.parMois,0),rep=act.filter(x=>!x.suivie);
   $('abMois').textContent=$$(pm)+' / mois';
   $('abCap').textContent=act.length?`soit ${$$(pm*12)} par année pour ${act.length} abonnement${act.length>1?'s':''} et paiement${act.length>1?'s':''} récurrent${act.length>1?'s':''}.`+(txAnPrec()?'':' (Chargement de l\'an dernier…)'):'';
-  $('abListe').innerHTML=act.length?act.map(ligneAbo).join(''):'<p class="vide">Aucune dépense récurrente repérée pour le moment. Il faut au moins trois paiements réguliers au même commerce (deux pour une dépense annuelle), avec une note qui le nomme.</p>';
+  $('abRep').textContent=rep.length?`${rep.length>1?rep.length+' paiements réguliers que tu ne suis pas encore':'Un paiement régulier que tu ne suis pas encore'}, pour ${$$(rep.reduce((s,x)=>s+x.parMois,0))} par mois.`:act.length?'Rien de nouveau : tout ce qui a été repéré est déjà dans ta liste.':'';
+  $('abListe').innerHTML=rep.length?rep.map(ligneAbo).join(''):act.length?'':'<p class="vide">Aucun paiement régulier repéré pour le moment. Il en faut au moins trois au même commerce (deux pour une dépense annuelle), avec une note qui le nomme.</p>';
   $('abIgnD').hidden=!ig.length;$('abIgnT').textContent=`Ignorés (${ig.length})`;$('abIgn').innerHTML=ig.map(ligneAbo).join('');
 }
 function rendreCAbo(){
-  const act=detecterRec().filter(x=>!x.ign);if(!act.length){$('cAbo').innerHTML='';return}
+  const act=detecterRec().filter(aboActif);if(!act.length){$('cAbo').innerHTML='';return}
   const pm=act.reduce((s,x)=>s+x.parMois,0),h=act.filter(x=>x.hausse);
-  $('cAbo').innerHTML=`<h2>Abonnements et récurrents</h2><div class="gros">${$$(pm)} <span class="lab">/ mois</span></div><div class="cap">${$$(pm*12)} par année</div>${act.slice(0,3).map(x=>`<div class="mini2"><span>${esc(x.nom)}</span><b>${$$(x.parMois)}</b></div>`).join('')}${h.length?`<div class="cap" style="color:var(--redink)">${h.length} hausse${h.length>1?'s':''} de prix repérée${h.length>1?'s':''}</div>`:''}<a class="voir" href="#abonnements">Voir tout →</a>`;
+  $('cAbo').innerHTML=`<h2>Abonnements et récurrents</h2><div class="gros">${$$(pm)} <span class="lab">/ mois</span></div><div class="cap">${$$(pm*12)} par année</div>${act.slice(0,3).map(x=>`<div class="mini2"><span>${esc(x.nom)}</span><b>${$$(x.parMois)}</b></div>`).join('')}${h.length?`<div class="cap" style="color:var(--redink)">${h.length} hausse${h.length>1?'s':''} de prix repérée${h.length>1?'s':''}</div>`:''}<a class="voir" href="#recurrentes">Voir tout →</a>`;
 }
 document.addEventListener('click',async e=>{
   const i=e.target.closest('[data-abi]'),sv=e.target.closest('[data-abs]');if(!i&&!sv)return;
@@ -3217,11 +3360,12 @@ function trierRecents(l){
 }
 
 /* ---------- sous-pages des réglages ---------- */
-let sousPage='cats';try{sousPage=localStorage.getItem('boussole-sp')||'cats'}catch(e){}
+let sousPage='compte';try{sousPage=localStorage.getItem('boussole-sp')||'compte'}catch(e){}
 function majSous(){
-  if(sousPage==='partage')sousPage='cats'; // déménagé dans la page Budgets
-  for(const b of $('sousNav').children)b.setAttribute('aria-current',b.dataset.sp===sousPage);
-  for(const g of document.querySelectorAll('#v-categories .grp[data-sp]'))g.classList.toggle('off',g.dataset.sp!==sousPage);
+  const local=$('compteBox').hidden,bs=[...$('sousNav').children];bs[0].hidden=local;
+  const sp=bs.some(b=>b.dataset.sp===sousPage&&!b.hidden)?sousPage:local?'apparence':'compte'; // ancien onglet déménagé, ou connexion en cours
+  for(const b of bs)b.setAttribute('aria-current',b.dataset.sp===sp);
+  for(const g of document.querySelectorAll('#v-categories .grp[data-sp]'))g.classList.toggle('off',g.dataset.sp!==sp);
 }
 $('sousNav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sousPage=b.dataset.sp;try{localStorage.setItem('boussole-sp',sousPage)}catch(err){}majSous();b.scrollIntoView({block:'nearest',inline:'nearest'})});
 
@@ -3583,7 +3727,8 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState!==
 $('accPrec').onclick=()=>decal(-1);$('accSuiv').onclick=()=>decal(1);$('accActuel').onclick=()=>{allerMoisActuel();rendre()};
 $('mPrec').onclick=()=>decal(-1);$('mSuiv').onclick=()=>decal(1);
 $('aPrec').onclick=()=>{st.an--;abonnerAn();rendre()};$('aSuiv').onclick=()=>{st.an++;abonnerAn();rendre()};
-function route(){const h=decodeURIComponent(location.hash.slice(1));const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','abonnements','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes'].includes(h)?h:'accueil';if(st.vue==='accueil')allerMoisActuel();rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0)}
+// « montants » : catégories dans la page Budgets ; « abonnements » : ancien nom de la page Récurrentes
+function route(){const h0=decodeURIComponent(location.hash.slice(1)),h={abonnements:'recurrentes',montants:'budgets'}[h0]||h0;const avant=st.cptSel;st.cptSel=h.startsWith('compte=')?h.slice(7):null;if(st.cptSel!==avant)cEdit=null;st.vue=st.cptSel?'comptes':['accueil','mois','calendrier','assistant','annee','recurrentes','importer','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes'].includes(h)?h:'accueil';if(st.vue==='accueil')allerMoisActuel();rendre();if(h==='nouveautes'||st.cptSel||avant)scrollTo(0,0);if(h0==='montants')allerCats()}
 addEventListener('hashchange',route);
 
 /* ---------- export ---------- */

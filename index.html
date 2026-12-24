@@ -203,10 +203,10 @@ input[type=text],input[type=date],input[inputmode]{font-size:16px;padding:10px 1
 .grp{margin-bottom:28px}
 .acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 /* saisie */
-#voile{position:fixed;inset:0;background:rgba(10,12,14,.5);display:none;z-index:10;align-items:flex-end;justify-content:center}
-#voile.ouvert{display:flex}
-#feuille{background:var(--bg);width:100%;max-width:600px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
-@media(min-width:700px){#voile{align-items:center}#feuille{border-radius:18px}}
+#voile,#pVoile{position:fixed;inset:0;background:rgba(10,12,14,.5);display:none;z-index:10;align-items:flex-end;justify-content:center}
+#voile.ouvert,#pVoile.ouvert{display:flex}
+#feuille,#pFeuille{background:var(--bg);width:100%;max-width:600px;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+@media(min-width:700px){#voile,#pVoile{align-items:center}#feuille,#pFeuille{border-radius:18px}}
 .seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--panel);border-radius:10px;padding:4px;gap:4px}
 .seg button{border:0;background:none;min-height:44px;border-radius:8px;font-weight:500}
 .seg button[aria-pressed=true]{background:var(--bg);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.15)}
@@ -276,7 +276,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 .pave button{min-height:52px;border:0;border-radius:12px;background:var(--soft);font:600 22px "Inter Tight",Inter,sans-serif}
 .pave button:active{background:var(--panel)}
 .pave button{-webkit-tap-highlight-color:transparent}
-#feuille>.acts{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--bg);margin:10px -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+#feuille>.acts,#pFeuille>.acts{position:sticky;bottom:calc(-18px - env(safe-area-inset-bottom));background:var(--bg);margin:10px -18px calc(-18px - env(safe-area-inset-bottom));padding:12px 18px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .chips .lab{width:100%;margin:0}
 @media(pointer:coarse){#feuille{max-height:96vh}}
 .donut{display:flex;justify-content:center;margin:4px 0 16px}
@@ -387,6 +387,16 @@ select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radi
 .prevu .txt{display:flex;flex-direction:column;min-width:0}
 .prevu em{font-style:normal;font-size:13px;color:var(--mute)}
 .prevu .ic{opacity:.75}
+.prevu .duo{grid-column:2/-1;display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+#kSans h2{font-size:17px;margin:0 0 2px}#kSans{margin:0 0 18px}#kSans[hidden]{display:none}
+.carte li .mini{align-self:center;flex:none}
+#pFeuille h2{margin:0}#pFeuille .formc{border:0;padding:0;margin-top:14px}
+#pFeuille input:not([type=radio]),#pFeuille select,#vrForm input,#vrForm select{font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+#pErr:empty{display:none}
+.pch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;min-height:52px;cursor:pointer}
+.pch:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pch input{width:20px;height:20px;margin:0}.pch span{min-width:0;overflow-wrap:anywhere}.pch em{display:block;font-style:normal;font-size:13px;color:var(--mute)}.pch .amt{font-weight:600;font-variant-numeric:tabular-nums}
+.ann .etatA{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .split{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .split .sl{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 44px;gap:6px}
 .split .sl select,.split .sl input{width:100%;min-width:0}
@@ -656,7 +666,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.26.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.27.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -811,6 +821,7 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap" style="padding-block:20px">
     <div class="per"><button class="ico" id="kPrec" aria-label="Mois précédent">‹</button><b id="kNom"></b><button class="ico" id="kSuiv" aria-label="Mois suivant">›</button></div>
     <p class="cap" id="kCap" style="margin:0 0 12px"></p>
+    <div id="kSans" hidden></div>
     <div class="calcols">
       <div><div class="cal" id="kGrille" role="grid" aria-label="Jours du mois"></div>
         <div class="calleg"><span><i></i>Dépense faite</span><span><i class="r"></i>Revenu ou épargne</span><span><i class="p"></i>Prévue</span></div></div>
@@ -895,6 +906,23 @@ body.lot .fab,body.lot .fab2{display:none}
       <div id="annEdit"></div>
       <div class="acts"><button class="lien" id="annAdd">+ Ajouter une dépense annuelle</button></div>
       <div class="acts"><button class="btn" id="annSave">Enregistrer les dépenses annuelles</button><button class="btn2" id="annReset">Annuler les changements</button></div>
+    </div>
+    <div style="margin-top:34px">
+      <h2>Montant ou moment qui varie</h2>
+      <p class="cap">Pour ce qui revient sans être régulier (entretien de l'auto, mazout, vétérinaire…). Tu mets un montant estimé et le prochain mois prévu. Une fois la dépense faite, touche « Payée » : tu indiques le vrai montant, le compte et la prochaine fois.</p>
+      <button type="button" class="btn" id="vrNouv">+ Ajouter une dépense variable</button>
+      <form id="vrForm" class="formc" hidden novalidate>
+        <h3 id="vrT" style="grid-column:1/-1;margin:0;font-size:18px"></h3>
+        <label>Nom<input type="text" id="vrNom" maxlength="80" autocomplete="off" placeholder="Ex. Entretien de l'auto"></label>
+        <label>Montant estimé ($)<input inputmode="decimal" id="vrM" autocomplete="off" placeholder="Ex. 150"></label>
+        <label>Catégorie<select id="vrCat"></select></label>
+        <label>Prochaine fois<select id="vrProch"></select></label>
+        <label>Ensuite<select id="vrTous"></select></label>
+        <label id="vrCptL">Payé avec<select id="vrCpt"></select></label>
+        <p id="vrErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
+        <div class="acts"><button class="btn" id="vrOk"></button><button type="button" class="btn2" id="vrAnn">Annuler</button></div>
+      </form>
+      <div id="vrListe" style="margin-top:8px"></div>
     </div>
     <h2 style="margin-top:34px">Repérées par Horizon</h2>
     <p class="cap" id="abRep"></p>
@@ -1209,6 +1237,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.27.0 · 24 décembre 2026</h3>
+    <ul><li>Dépenses annuelles : touche « Payée » pour dire que c'est fait. Choisis la dépense déjà inscrite, ou laisse Horizon l'ajouter, et précise le compte. Elle n'est plus comptée en double dans la prévision du mois.</li><li>Nouveau dans Récurrentes : les dépenses dont le montant ou le moment varie. Tu mets un montant estimé et le prochain mois prévu ; une fois payée, tu choisis la prochaine fois. Si le mois passe sans paiement, Horizon te la garde en attente.</li><li>Dans la fenêtre d'ajout, « Paie une dépense prévue ? » relie tout de suite ta dépense à celle qui était prévue.</li></ul>
     <h3>Version 1.26.0 · 24 décembre 2026</h3>
     <ul><li>Menu ☰ : une section Favoris est toujours tout en haut. Choisis tes pages préférées et leur ordre. Elles te suivent sur ton téléphone et ton ordinateur.</li><li>Touche le titre d'une section du menu (Au quotidien, Bilans, Avenir…) pour la réduire ou l'ouvrir. Horizon s'en souvient sur cet appareil.</li></ul>
     <h3>Version 1.25.0 · 24 décembre 2026</h3>
@@ -1356,6 +1386,7 @@ body.lot .fab,body.lot .fab2{display:none}
       <div><label class="lab" for="fCpt" id="fCptLab">Compte</label><select id="fCpt"></select></div>
       <div id="fVersL"><label class="lab" for="fVers" id="fVersLab">Vers le compte</label><select id="fVers"></select></div>
     </div>
+    <div id="fPrvL" hidden style="margin-top:8px"><label class="lab" for="fPrv">Paie une dépense prévue ?</label><select id="fPrv" style="width:100%"></select></div>
     <p class="cap" id="fEmpCap" aria-live="polite" style="margin:8px 0 0" hidden></p>
     <div id="fObjL" hidden style="margin-top:8px"><label class="lab" for="fObj">Pour l'objectif (facultatif)</label><select id="fObj"></select></div>
     <label class="chk" id="fRecL"><input type="checkbox" id="fRec"> Répéter chaque mois</label>
@@ -1366,6 +1397,25 @@ body.lot .fab,body.lot .fab2{display:none}
       <button type="button" class="btn2" id="fDup" hidden>Dupliquer</button>
       <button type="button" class="btn2" id="fSuppr" hidden style="color:var(--redink)">Supprimer</button>
     </div>
+  </form>
+</div>
+
+<div id="pVoile" aria-hidden="true">
+  <form id="pFeuille" role="dialog" aria-modal="true" aria-labelledby="pTitre" novalidate>
+    <h2 id="pTitre" tabindex="-1"></h2>
+    <p class="cap" id="pCap" style="margin:4px 0 0"></p>
+    <div id="pListe" role="radiogroup" aria-label="Dépense correspondante"></div>
+    <button type="button" class="lien" id="pPlus" style="padding-left:0" hidden>Voir plus de dépenses</button>
+    <div class="formc">
+      <label data-neuf>Montant payé ($)<input inputmode="decimal" id="pM" autocomplete="off"></label>
+      <label data-neuf>Date<input type="date" id="pDate"></label>
+      <label data-neuf>Catégorie<select id="pCat"></select></label>
+      <label id="pCptL">Payé avec le compte<select id="pCpt"></select></label>
+      <label id="pSuivL">Prochaine fois<select id="pSuiv"></select></label>
+    </div>
+    <p class="cap" id="pSansCpt" hidden>Ajoute tes comptes dans la page <a href="#comptes">Comptes</a> pour préciser avec lequel tu paies.</p>
+    <p id="pErr" class="neg" role="alert" style="margin:10px 0 0"></p>
+    <div class="acts"><button type="submit" class="btn" id="pOk" style="flex:1">Marquer comme payée</button><button type="button" class="btn2" id="pAnn">Annuler</button></div>
   </form>
 </div>
 
@@ -1731,6 +1781,70 @@ body.lot .fab,body.lot .fab2{display:none}
 "Restaurer une sauvegarde":"Restore a backup",
 "Restaurer":"Restore",
 "Ce que chaque version de Horizon apporte, la plus récente en premier.":"What each version of Horizon brings, newest first.",
+"Version 1.27.0 · 24 décembre 2026":"Version 1.27.0 · December 24, 2026",
+"Dépenses annuelles : touche « Payée » pour dire que c'est fait. Choisis la dépense déjà inscrite, ou laisse Horizon l'ajouter, et précise le compte. Elle n'est plus comptée en double dans la prévision du mois.":"Yearly expenses: tap “Paid” to say it’s done. Pick the expense you already recorded, or let Horizon add it, and say which account you used. It’s no longer counted twice in the month’s forecast.",
+"Nouveau dans Récurrentes : les dépenses dont le montant ou le moment varie. Tu mets un montant estimé et le prochain mois prévu ; une fois payée, tu choisis la prochaine fois. Si le mois passe sans paiement, Horizon te la garde en attente.":"New in Recurring: expenses whose amount or timing varies. Enter an estimated amount and the next planned month; once it’s paid, you choose the next time. If the month goes by without a payment, Horizon keeps it waiting for you.",
+"Dans la fenêtre d'ajout, « Paie une dépense prévue ? » relie tout de suite ta dépense à celle qui était prévue.":"In the add window, “Does this pay a planned expense?” links your expense to the planned one right away.",
+"+ Ajouter une dépense variable":"+ Add a variable expense",
+"Ajoute tes comptes dans la page":"Add your accounts on the",
+"pour préciser avec lequel tu paies.":"page to say which one you pay with.",
+"Aux 2 ans":"Every 2 years",
+"Aux 2 mois":"Every 2 months",
+"Aux 3 mois":"Every 3 months",
+"Aux 4 mois":"Every 4 months",
+"Aux 6 mois":"Every 6 months",
+"Cette dépense a changé entre-temps. Réessaie.":"This expense changed in the meantime. Try again.",
+"Cette dépense a déjà été retirée.":"This expense was already removed.",
+"Choisis la date du paiement.":"Choose the payment date.",
+"Choisis le prochain mois prévu.":"Choose the next planned month.",
+"Dernière fois : {0}, le {1}":"Last time: {0}, on {1}",
+"Donne un nom à la dépense.":"Give the expense a name.",
+"Déjà inscrite ? Choisis la dépense":"Already recorded? Pick the expense",
+"Dépense correspondante":"Matching expense",
+"Dépense prévue retirée":"Planned expense removed",
+"Dépense variable ajoutée.":"Variable expense added.",
+"Dépense variable modifiée.":"Variable expense updated.",
+"Dépense variable retirée. Les paiements déjà inscrits restent.":"Variable expense removed. Payments already recorded stay.",
+"En attente depuis {0}":"Waiting since {0}",
+"en attente depuis {0}":"waiting since {0}",
+"Ensuite":"After that",
+"Entre un montant estimé, par exemple 150.":"Enter an estimated amount, for example 150.",
+"Ex. 150":"E.g. 150",
+"Ex. Entretien de l'auto":"E.g. Car maintenance",
+"Horizon l'ajoute à tes dépenses":"Horizon adds it to your expenses",
+"Je choisirai chaque fois":"I’ll choose each time",
+"Je ne sais pas encore":"I don’t know yet",
+"Marquer comme payée":"Mark as paid",
+"Marquer {0} comme payée":"Mark {0} as paid",
+"Montant estimé ($)":"Estimated amount ($)",
+"Montant ou moment qui varie":"Amount or timing that varies",
+"Montant payé ($)":"Amount paid ($)",
+"Non":"No",
+"Nouvelle dépense variable":"New variable expense",
+"Paie une dépense prévue ?":"Does this pay a planned expense?",
+"Pas cette année":"Not this year",
+"Pas de paiement en {0}":"No payment in {0}",
+"Pas encore inscrite":"Not recorded yet",
+"Payée":"Paid",
+"Payée : {0}":"Paid: {0}",
+"Pour ce qui revient sans être régulier (entretien de l'auto, mazout, vétérinaire…). Tu mets un montant estimé et le prochain mois prévu. Une fois la dépense faite, touche « Payée » : tu indiques le vrai montant, le compte et la prochaine fois.":"For things that come back but not regularly (car maintenance, heating oil, vet…). Enter an estimated amount and the next planned month. Once you’ve paid, tap “Paid” and enter the real amount, the account and the next time.",
+"Prochaine fois":"Next time",
+"Prochaine fois : {0}":"Next time: {0}",
+"Prochaine fois : {0}.":"Next time: {0}.",
+"Prochaine fois à choisir":"Next time not set",
+"Précise avec quel compte tu as payé.":"Say which account you paid with.",
+"Prévu ce mois-ci, sans jour précis":"Planned this month, no exact day",
+"Prévue en {0}":"Planned for {0}",
+"Retirer":"Remove",
+"Sans mois prévu":"No planned month",
+"Un autre compte, pas dans Horizon":"Another account, not in Horizon",
+"Voir plus de dépenses":"See more expenses",
+"dépense annuelle":"yearly expense",
+"le mois prochain":"next month",
+"montant estimé":"estimated amount",
+"{0} : payée.":"{0}: paid.",
+"{0} : retirée des prévisions de {1}.":"{0}: removed from the {1} forecast.",
+"✓ Payée pour {0}, le {1}":"✓ Paid for {0}, on {1}",
 "Version 1.26.0 · 24 décembre 2026":"Version 1.26.0 · December 24, 2026",
 "Menu ☰ : une section Favoris est toujours tout en haut. Choisis tes pages préférées et leur ordre. Elles te suivent sur ton téléphone et ton ordinateur.":"☰ menu: a Favourites section is always at the very top. Choose your favourite pages and their order. They follow you on your phone and your computer.",
 "Touche le titre d'une section du menu (Au quotidien, Bilans, Avenir…) pour la réduire ou l'ouvrir. Horizon s'en souvient sur cet appareil.":"Tap the title of a menu section (Day to day, Reviews, Future…) to collapse or open it. Horizon remembers it on this device.",
@@ -2888,12 +3002,12 @@ const DEFEN={logement:'Housing',epicerie:'Groceries',transport:'Transportation',
 const DEFNOM=new Map(DEFAUT.map(c=>[c.id,[c.nom,DEFEN[c.id]]]));
 const locCats=l=>l.map(c=>({...c,nom:DEFNOM.get(c.id)?.includes(c.nom)?DEFNOM.get(c.id)[EN?1:0]:c.nom}));
 const hot=window.claude?.hot;
-const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:locCats(DEFAUT),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],eop:new Map(),epa:new Map(),q:'',fc:'',fper:'',tri:'',mode:'attente',draft:null};
+const st={vue:'accueil',an:+auj().slice(0,4),mo:+auj().slice(5,7),cats:locCats(DEFAUT),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],eop:new Map(),pop:new Map(),epa:new Map(),q:'',fc:'',fper:'',tri:'',mode:'attente',draft:null};
 let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.26.0';
+const VERSION='1.27.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -3169,7 +3283,7 @@ function pret(n){if(st.mode==='nuage'&&!charge[n]){toast(tr('Tes données finiss
 function ouvrirEspace(){
   budOuvert=reelBud(espace);
   for(const f of subs)try{f()}catch(e){}subs=[];charge={};unsubTx&&unsubTx();unsubTx=null;anAbonne=null;
-  prevAbonne=null;Object.assign(st,{txPrev:null,cats:locCats(DEFAUT),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],eop:new Map(),epa:new Map(),ctx:new Map(),plc:{}});
+  prevAbonne=null;Object.assign(st,{txPrev:null,cats:locCats(DEFAUT),catsDraft:null,tx:new Map(),recs:[],anns:[],annsDraft:null,objs:[],objsDraft:null,cpts:[],cptsDraft:null,emps:[],eop:new Map(),pop:new Map(),epa:new Map(),ctx:new Map(),plc:{}});fermerPaye();fermerVar();
   col=db.collection(espace==='perso'?'data/users/'+uid:'budgets/'+espace+'/donnees');
   document.body.classList.toggle('commun',espace!=='perso');
   if(espace!=='perso')subs.push(col.doc('info').onSnapshot(s=>{if(!s.exists)return;const n=String(s.data().nom||'').slice(0,40);if(n&&n!==nomBud(espace)){infos.set(espace,n);majEspace();if(espOk&&espaces.some(x=>x.id===espace&&x.nom!==n))sauverEspaces(espaces.map(x=>x.id===espace?{...x,nom:n}:x)).catch(()=>{})}},()=>{}));
@@ -3405,6 +3519,7 @@ function abonner(){
   subs.push(col.where('type','==','epa').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.epa=m;if(st.vue==='epargne'||st.vue==='accueil')rendre()},()=>{}));
   subs.push(col.doc('placements').onSnapshot(s=>{charge.placements=true;st.plc=s.exists?{...s.data()}:{};if(st.vue==='placements')rendre()},()=>{}));
   subs.push(col.where('emp','>=','emp').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.eop=m;if(st.vue!=='budgets'&&st.vue!=='recurrentes')rendre()},()=>{})); // les identifiants d'emprunt commencent par « emp »
+  subs.push(col.where('prv','>=','').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.pop=m;rendre()},()=>{})); // dépenses qui en paient une prévue, toutes années
   subs.push(col.doc('emprunts').onSnapshot(s=>{charge.emprunts=true;const l=s.exists?s.data().items:[];st.emps=Array.isArray(l)?l.filter(x=>x&&x.id&&FREMP[x.freq]).map(x=>({...x})):[];rendre()},()=>{}));
   subs.push(col.doc('recurrents').onSnapshot(s=>{
     charge.recurrents=true;
@@ -3507,7 +3622,7 @@ function rendre(){
   if(st.vue==='placements')rendrePlacements();
   if(st.vue==='emprunts')rendreEmprunts();
   if(st.vue==='rapports')rendreRapport();
-  if(st.vue==='recurrentes'){rendreAbos();rendreRecEdit();if(!st.annsDraft)rendreAnnEdit()}
+  if(st.vue==='recurrentes'){rendreAbos();rendreRecEdit();if(!st.annsDraft)rendreAnnEdit();rendreVars()}
   if(st.vue==='budgets'){rendreBudgets(true);if(!st.catsDraft)rendreCats()}
   if(st.vue==='assistant')rendreAssistant();
   $('fab').hidden=['assistant','budgets','recurrentes','categories'].includes(st.vue);$('fabRecu').hidden=!samp||$('fab').hidden;$('fabAI').hidden=!samp||st.vue==='assistant'||!$('aiPop').hidden;if(st.vue==='assistant'&&!$('aiPop').hidden)fermerPop();
@@ -3524,7 +3639,7 @@ function rendreMois(){
   $('meterCap').textContent=!l.length?tr('Aucune opération ce mois-ci. Touche + pour commencer, idéalement par ton revenu.')
     :t.rev?tr`Tu as utilisé ${Math.round((t.D+t.epa)/t.R*100)} % de tes revenus : ${Math.round(t.D/t.R*100)} % en dépenses, ${Math.round(t.epa/t.R*100)} % mis de côté.`
     :tr('Ajoute ton revenu du mois pour voir ce qui reste.');
-  const prov=Math.round(st.anns.reduce((a,x)=>a+(+x.montant||0),0)/12);
+  const prov=Math.round(annuelles().reduce((a,x)=>a+(+x.montant||0),0)/12);
   const pf=finMoisPrevue(st.an,st.mo);
   $('prevCap').innerHTML=pf?tr`Prévu à la fin du mois : <b class="${pf.fin<0?'neg':''}">${$$(pf.fin)}</b>, après ${pf.n} opération${pf.n>1?'s':''} prévue${pf.n>1?'s':''} (<a href="#calendrier" style="color:inherit">voir le calendrier</a>).`:'';
   $('provCap').textContent=prov&&t.rev?tr`Après ta mise de côté de ${$$(prov)} pour tes dépenses annuelles, il te reste ${$$(dispo-prov)}.`:'';
@@ -3822,7 +3937,7 @@ function rendreAccueil(){
     venir=venir.filter(x=>x.date<=F&&!(x.ann&&x.date<a.slice(0,7)+'-01')).sort((x,y)=>x.date.localeCompare(y.date))}
   const jours=d=>{const n=Math.round((new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10))-new Date(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)))/864e5);return n<0?tr('en attente'):n===0?tr('aujourd\'hui'):n===1?tr('demain'):tr('dans ')+n+tr(' jours')};
   const gros=Math.max(50000,Math.round(t.rev*0.2));
-  $('cVenir').innerHTML=st.an!==+a.slice(0,4)?'':tr`<h2>7 prochains jours</h2>`+(venir.length?`<ul>`+venir.slice(0,5).map(x=>`<li class="${x.type!=='rev'&&x.montant>=gros?'gros-p':''}"><span><span class="quand">${x.ann?tr('ce mois-ci'):jours(x.date)}</span>${esc(x.ann?x.note:nomCat(x.cat))}${!x.ann&&x.note?' · '+esc(x.note):''}${x.type!=='rev'&&x.montant>=gros?tr(' <span class="cap">· gros paiement</span>'):''}</span><span class="amt">${x.type==='rev'?'+ ':x.type==='epa'?'→ ':'− '}${$$(x.montant)}</span></li>`).join('')+(venir.length>5?tr`<li><span class="cap">et ${venir.length-5} autre${venir.length-5>1?'s':''}</span><span></span></li>`:'')+`</ul>`:tr`<div class="ok-ligne">Rien de prévu dans les 7 prochains jours.</div>`)+tr`<a class="voir" href="#calendrier">Voir le calendrier →</a>`;
+  $('cVenir').innerHTML=st.an!==+a.slice(0,4)?'':tr`<h2>7 prochains jours</h2>`+(venir.length?`<ul>`+venir.slice(0,5).map(x=>`<li class="${x.type!=='rev'&&x.montant>=gros?'gros-p':''}"><span><span class="quand">${x.ann?(x.de<a.slice(0,7)?tr('en attente'):x.date>a?tr('le mois prochain'):tr('ce mois-ci')):jours(x.date)}</span>${esc(x.ann?x.note:nomCat(x.cat))}${!x.ann&&x.note?' · '+esc(x.note):''}${x.type!=='rev'&&x.montant>=gros?tr(' <span class="cap">· gros paiement</span>'):''}</span><span class="amt">${x.type==='rev'?'+ ':x.type==='epa'?'→ ':'− '}${$$(x.montant)}</span>${x.ann&&x.date<=a?btnPaye(x):''}</li>`).join('')+(venir.length>5?tr`<li><span class="cap">et ${venir.length-5} autre${venir.length-5>1?'s':''}</span><span></span></li>`:'')+`</ul>`:tr`<div class="ok-ligne">Rien de prévu dans les 7 prochains jours.</div>`)+tr`<a class="voir" href="#calendrier">Voir le calendrier →</a>`;
   // objectif principal
   const infos=st.objs.map(o=>({o,...infoObj(o)}));
   const obj=infos.filter(x=>!(x.cible&&x.ep>=x.cible)).sort((a,b)=>(a.o.date||'9999').localeCompare(b.o.date||'9999'))[0]||infos[0];
@@ -4076,7 +4191,7 @@ const famPlis=()=>{try{const l=JSON.parse(localStorage.getItem('boussole-cpt-pli
 const typeDe=c=>TYPCPT[c.type]?c.type:(c.genre==='dette'?'autreD':'autreA');
 const cptDe=id=>st.cpts.find(c=>c.id===id);
 const nomCpt=id=>cptDe(id)?.nom||tr('Compte supprimé');
-function getTx(id){return st.tx.get(id)||st.ctx?.get(id)||st.eop.get(id)||null}
+function getTx(id){return st.tx.get(id)||st.ctx?.get(id)||st.eop.get(id)||st.pop.get(id)||null}
 function txComptes(){return st.mode==='nuage'?[...st.ctx]:[...st.tx].filter(([,t])=>t.cpt)}
 function ajustsDe(c){const l=Array.isArray(c.ajust)?c.ajust:Object.entries(c.soldes||{}).map(([m,v])=>({date:m+'-01',montant:Math.round(+v||0)}));return l.filter(a=>a&&typeof a.date==='string').sort((a,b)=>a.date.localeCompare(b.date))}
 function deltaTx(t,c){const m=Math.round(+t.montant||0);let d=0;if(t.compte===c.id)d+=t.type==='rev'?m:-m;if(t.vers===c.id&&(t.type==='epa'||t.type==='vir'))d+=m;return c.genre==='dette'?-d:d}
@@ -4257,15 +4372,15 @@ $('fObj').addEventListener('change',e=>{if(st.draft)st.draft.obj=e.target.value}
 function depParMois(){const m=new Map();for(const t of st.tx.values()){if(t.type!=='dep'||horsBudget(t)||typeof t.date!=='string'||!t.date.startsWith(st.an+'-'))continue;const k=+t.date.slice(5,7);if(!m.has(k))m.set(k,new Map());const c=m.get(k);c.set(t.cat,(c.get(t.cat)||0)+Math.round(+t.montant||0))}return m}
 function ecart(v,ref){const d=Math.round((v-ref)/ref*100);if(d>=200)return '×'+(Math.round(v/ref*10)/10).toString().replace('.',VIR);return (d>0?'+':'')+d+tr(' %')}
 function rendreAnnBox(prov){
-  if(!st.anns.length){$('annBox').innerHTML='';return}
-  const prochaines=st.anns.map(x=>({...x,dans:((+x.mois||1)-st.mo+12)%12})).sort((a,b)=>a.dans-b.dans);
-  $('annBox').innerHTML=tr`<h2>Dépenses annuelles à prévoir</h2><p class="cap" style="margin-top:-6px">Mets de côté ${$$(prov)} par mois pour les couvrir (total ${$$(st.anns.reduce((a,x)=>a+(+x.montant||0),0))} par année).</p>`+prochaines.slice(0,4).map(x=>`<div class="row"><span>${esc(x.nom)}</span><span class="amt">${$$(+x.montant||0)}</span><small>${x.dans===0?tr('Ce mois-ci'):x.dans===1?tr('Le mois prochain'):tr('En ')+MOIS[(+x.mois||1)-1]+tr(', dans ')+x.dans+tr(' mois')}</small></div>`).join('');
+  if(!annuelles().length){$('annBox').innerHTML='';return}
+  const prochaines=annuelles().map(x=>({...x,dans:((+x.mois||1)-st.mo+12)%12})).sort((a,b)=>a.dans-b.dans);
+  $('annBox').innerHTML=tr`<h2>Dépenses annuelles à prévoir</h2><p class="cap" style="margin-top:-6px">Mets de côté ${$$(prov)} par mois pour les couvrir (total ${$$(annuelles().reduce((a,x)=>a+(+x.montant||0),0))} par année).</p>`+prochaines.slice(0,4).map(x=>`<div class="row"><span>${esc(x.nom)}</span><span class="amt">${$$(+x.montant||0)}</span><small>${x.dans===0?(regle(x,st.an+'-'+pad(+x.mois||1))?tr('Payée'):tr('Ce mois-ci')):x.dans===1?tr('Le mois prochain'):tr('En ')+MOIS[(+x.mois||1)-1]+tr(', dans ')+x.dans+tr(' mois')}</small></div>`).join('');
 }
 function rendreAnnEdit(){
-  const l=st.annsDraft||st.anns;
-  $('annEdit').innerHTML=l.length?l.map((x,i)=>tr`<div class="ann"><input type="text" id="an-${esc(x.id)}" data-i="${i}" data-f="nom" value="${esc(x.nom)}" aria-label="Nom de la dépense annuelle"><input inputmode="decimal" id="am-${esc(x.id)}" data-i="${i}" data-f="montant" value="${x.montant?String(x.montant/100).replace('.',VIR):''}" placeholder="Montant" aria-label="Montant annuel de ${esc(x.nom)}"><select id="ao-${esc(x.id)}" data-i="${i}" data-f="mois" aria-label="Mois de l'échéance">${MOIS.map((m,j)=>`<option value="${j+1}"${+x.mois===j+1?' selected':''}>${m}</option>`).join('')}</select><button class="del" data-adel="${i}" aria-label="Retirer ${esc(x.nom)}">×</button></div>`).join(''):tr('<p class="vide">Aucune pour l\'instant.</p>');
+  const l=st.annsDraft||annuelles();
+  $('annEdit').innerHTML=l.length?l.map((x,i)=>tr`<div class="ann"><input type="text" id="an-${esc(x.id)}" data-i="${i}" data-f="nom" value="${esc(x.nom)}" aria-label="Nom de la dépense annuelle"><input inputmode="decimal" id="am-${esc(x.id)}" data-i="${i}" data-f="montant" value="${x.montant?String(x.montant/100).replace('.',VIR):''}" placeholder="Montant" aria-label="Montant annuel de ${esc(x.nom)}"><select id="ao-${esc(x.id)}" data-i="${i}" data-f="mois" aria-label="Mois de l'échéance">${MOIS.map((m,j)=>`<option value="${j+1}"${+x.mois===j+1?' selected':''}>${m}</option>`).join('')}</select><button class="del" data-adel="${i}" aria-label="Retirer ${esc(x.nom)}">×</button>${st.annsDraft?'':etatAnn(x)}</div>`).join(''):tr('<p class="vide">Aucune pour l\'instant.</p>');
 }
-function annDraft(){if(!st.annsDraft)st.annsDraft=st.anns.map(x=>({...x}));return st.annsDraft}
+function annDraft(){if(!st.annsDraft)st.annsDraft=annuelles().map(x=>({...x}));return st.annsDraft}
 $('annEdit').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const x=annDraft()[+i],f=e.target.dataset.f;if(f==='nom')x.nom=e.target.value;else if(f==='montant')x.montant=Math.max(0,cents(e.target.value)||0);else x.mois=+e.target.value});
 $('annEdit').addEventListener('change',e=>{if(e.target.dataset.f==='mois'){annDraft()[+e.target.dataset.i].mois=+e.target.value}});
 $('annEdit').addEventListener('click',e=>{const d=e.target.closest('[data-adel]');if(d){annDraft().splice(+d.dataset.adel,1);rendreAnnEdit()}});
@@ -4273,9 +4388,198 @@ $('annAdd').onclick=()=>{annDraft().push({id:'a'+Date.now().toString(36),nom:'',
 $('annSave').onclick=async()=>{
   if(!st.annsDraft){toast(tr('Aucun changement à enregistrer.'));return}
   const l=st.annsDraft.filter(x=>x.nom.trim()||x.montant).map(x=>({...x,nom:x.nom.trim()||tr('Sans nom')}));
-  try{await sauverAnns(l);st.annsDraft=null;rendreAnnEdit();toast(tr('Dépenses annuelles enregistrées.'))}catch(e){toast(tr('Échec de l\'enregistrement. Réessaie.'))}
+  const tout=[...l.map(x=>{const v=st.anns.find(y=>y.id===x.id);return v?{...v,nom:x.nom,montant:x.montant,mois:x.mois}:x}),...variables()];
+  try{await sauverAnns(tout);st.annsDraft=null;rendreAnnEdit();toast(tr('Dépenses annuelles enregistrées.'))}catch(e){toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 };
 $('annReset').onclick=()=>{st.annsDraft=null;rendreAnnEdit()};
+
+/* ---------- dépenses prévues : annuelles et variables, payées ou non ---------- */
+/* Une variable a prevus:['AAAA-MM'…] et tous (mois entre deux fois, 0 = choisie chaque fois). La dépense qui la paie porte prv (id) et prvDe (mois prévu) :
+   supprimer cette dépense remet donc la prévision en attente toute seule. */
+const estVar=a=>Array.isArray(a.prevus);
+const annuelles=()=>st.anns.filter(a=>!estVar(a)),variables=()=>st.anns.filter(estVar);
+const opsPrv=id=>[...(st.mode==='nuage'?st.pop:st.tx)].filter(([,t])=>t.prv===id);
+const memeFois=(a,x,k)=>estVar(a)?x===k:String(x||'').slice(0,4)===k.slice(0,4);
+const payeLe=(a,k)=>opsPrv(a.id).filter(([,t])=>memeFois(a,t.prvDe,k)).map(([,t])=>t.date).sort().pop()||'';
+const regle=(a,k)=>(a.sautes||[]).some(x=>memeFois(a,x,k))||!!payeLe(a,k);
+const ecartMois=(a,b)=>(+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7))-(+a.slice(5,7));
+function tombe(a,k){
+  if(!estVar(a))return +a.mois===+k.slice(5,7);
+  if(a.prevus.includes(k))return true;
+  const d=[...a.prevus].sort().pop();return !!d&&a.tous>0&&k>d&&ecartMois(d,k)%a.tous===0;
+}
+/* une variable dont le mois est passé sans paiement reste en attente ; pas les annuelles */
+function enRetard(a){
+  if(!estVar(a)||!a.prevus.length)return '';
+  const p=[...a.prevus].sort()[0];
+  for(let k=moisDecal(moisCour(),-1);k>=p;k=moisDecal(k,-1))if(tombe(a,k))return regle(a,k)?'':k;
+  return '';
+}
+function foisDuMois(a,k){const l=[],r=k===moisCour()?enRetard(a):'';if(r)l.push(r);if(tombe(a,k)&&!regle(a,k))l.push(k);return l}
+function foisApres(a,k){for(let i=1;i<=60;i++){const x=moisDecal(k,i);if(tombe(a,x)&&!regle(a,x))return x}return ''}
+const prochaineFois=a=>enRetard(a)||foisApres(a,moisDecal(moisCour(),-1));
+/* dernière fois payée : montant (parties additionnées), catégorie, compte */
+function derniere(a){
+  const l=opsPrv(a.id).map(([,t])=>t).sort((x,y)=>x.date.localeCompare(y.date)),d=l.pop();if(!d)return null;
+  return {...d,montant:l.filter(t=>t.prvDe===d.prvDe&&t.groupe&&t.groupe===d.groupe).reduce((s,t)=>s+t.montant,d.montant)};
+}
+const quandPrv=x=>x.de<moisCour()&&estVar(x.ann)?tr`en attente depuis ${moisAn(x.de)}`:estVar(x.ann)?tr('montant estimé'):tr('dépense annuelle');
+const btnPaye=x=>tr`<button type="button" class="mini ok" data-paye="${esc(x.ann.id)}|${x.de}" aria-label="Marquer ${esc(x.note)} comme payée">Payée</button>`;
+const btnsPrv=x=>btnPaye(x)+`<button type="button" class="mini" data-saute="${esc(x.ann.id)}|${x.de}">${estVar(x.ann)?tr('Pas cette fois'):tr('Pas cette année')}</button>`;
+/* sous chaque annuelle : payée ou non pour l'année en cours, ou la prochaine si le mois est loin derrière */
+function etatAnn(x){
+  let k=auj().slice(0,5)+pad(+x.mois||1);if(ecartMois(k,moisCour())>3)k=moisDecal(k,12);
+  const d=payeLe(x,k);
+  return `<div class="etatA">${d?tr`✓ Payée pour ${k.slice(0,4)}, le ${jourAn(d)}`:regle(x,k)?tr`Pas de paiement en ${k.slice(0,4)}`:tr`<button type="button" class="mini" data-paye="${esc(x.id)}|${k}">Marquer comme payée</button> ${moisAn(k)}`}</div>`;
+}
+let paye=null; // {id, k (mois prévu ou vide), esp, sel (dépense choisie ou vide), tout, touche}
+function candidats(a,k){
+  const ref=!k||k>=moisCour()||estVar(a)?auj():k+'-15',mots=norm(a.nom).split(/[^a-z0-9]+/).filter(m=>m.length>3);
+  return [...st.tx].filter(([,t])=>t.type==='dep'&&!t.prv&&!t.rec&&!t.emp).map(([id,t])=>{
+    const n=norm(t.note),j=Math.abs(jours(t.date,ref));
+    return {id,t,j,s:Math.abs(t.montant-a.montant)<=2?0:mots.some(m=>n.includes(m))?1:2};
+  }).filter(x=>x.j<=(x.s<2?92:45)).sort((x,y)=>x.s-y.s||x.j-y.j||Math.abs(x.t.montant-a.montant)-Math.abs(y.t.montant-a.montant));
+}
+const moisDepuis=(k,n)=>Array.from({length:n},(_,i)=>moisDecal(k,i));
+const optMois=l=>l.map(m=>`<option value="${m}">${moisAn(m)}</option>`).join('');
+const optCatsDep=()=>tr('<option value="">Choisir…</option>')+st.cats.filter(c=>c.type==='dep').map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
+function ouvrirPaye(id,k){
+  const a=st.anns.find(x=>x.id===id);if(!a)return;
+  if(st.mode==='nuage'&&!charge.annuelles){toast(tr('Tes données finissent de charger. Réessaie dans un instant.'));return}
+  const der=derniere(a),c=candidats(a,k);
+  paye={id,k,esp:espace,sel:c[0]&&c[0].s===0&&c[0].j<=31?c[0].id:'',tout:false};
+  $('pTitre').textContent=tr`Payée : ${a.nom}`;
+  $('pCap').textContent=(k?tr`Prévue en ${moisAn(k)}`:tr('Sans mois prévu'))+(a.montant?' · '+$$(a.montant):'');
+  $('pM').value=a.montant?String(a.montant/100).replace('.',VIR):'';$('pDate').value=auj();
+  $('pCat').innerHTML=optCatsDep();$('pCat').value=[a.cat,der?.cat].find(x=>catDe(x)?.type==='dep')||'';
+  $('pCptL').hidden=!st.cpts.length;$('pSansCpt').hidden=!!st.cpts.length;
+  $('pCpt').innerHTML=optCpts(null,null,tr('Choisir…'))+tr('<option value="aucun">Un autre compte, pas dans Horizon</option>');
+  const v=estVar(a);$('pSuivL').hidden=!v;
+  if(v){const b=k||moisCour(),d=foisApres(a,b),l=moisDepuis(moisDecal(b,1),24);if(d&&!l.includes(d))l.push(d);
+    $('pSuiv').innerHTML=(a.tous>0?'':tr('<option value="">Je ne sais pas encore</option>'))+optMois(l);$('pSuiv').value=d;paye.suiv=d}
+  $('pErr').textContent='';$('pOk').disabled=false;
+  rendrePaye();
+  $('pVoile').classList.add('ouvert');$('pVoile').setAttribute('aria-hidden','false');$('pFeuille').scrollTop=0;$('pTitre').focus();
+}
+function rendrePaye(){
+  const a=st.anns.find(x=>x.id===paye.id);if(!a){fermerPaye();return}
+  const c=candidats(a,paye.k),n=paye.tout?40:4,l=c.slice(0,n);
+  $('pListe').innerHTML=(l.length?tr('<div class="lab" style="margin-top:14px">Déjà inscrite ? Choisis la dépense</div>'):'')
+    +l.map(({id,t})=>`<label class="pch"><input type="radio" name="pch" value="${esc(id)}"${paye.sel===id?' checked':''}><span>${esc(t.note||nomCat(t.cat))}<em>${jourAn(t.date)}${t.note?' · '+esc(nomCat(t.cat)):''}${t.compte?' · '+esc(nomCpt(t.compte)):''}</em></span><span class="amt">${$$(t.montant)}</span></label>`).join('')
+    +(l.length?tr`<label class="pch"><input type="radio" name="pch" value=""${paye.sel?'':' checked'}><span>Pas encore inscrite<em>Horizon l'ajoute à tes dépenses</em></span><span></span></label>`:'');
+  $('pPlus').hidden=c.length<=n||paye.tout;
+  majPaye();
+}
+function majPaye(){
+  for(const x of $('pFeuille').querySelectorAll('[data-neuf]'))x.hidden=!!paye.sel;
+  const a=st.anns.find(x=>x.id===paye.id),t=paye.sel?st.tx.get(paye.sel):null,der=a&&derniere(a);
+  // une dépense déjà inscrite sans compte : c'est à la personne de le préciser
+  if(!paye.touche)$('pCpt').value=(t?[t.compte,der?.compte,a?.compte]:[der?.compte,a?.compte,cptDefaut()]).find(x=>cptDe(x))||'';
+}
+function fermerPaye(){paye=null;$('pVoile').classList.remove('ouvert');$('pVoile').setAttribute('aria-hidden','true')}
+$('pListe').addEventListener('change',e=>{if(paye&&e.target.name==='pch'){paye.sel=e.target.value;$('pErr').textContent='';majPaye()}});
+$('pPlus').onclick=()=>{paye.tout=true;rendrePaye()};
+$('pCpt').addEventListener('change',()=>{if(paye)paye.touche=true;$('pErr').textContent=''});
+$('pAnn').onclick=fermerPaye;$('pSansCpt').querySelector('a').addEventListener('click',fermerPaye);
+$('pVoile').addEventListener('click',e=>{if(e.target===$('pVoile'))fermerPaye()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&paye)fermerPaye()});
+$('pFeuille').addEventListener('submit',async e=>{
+  e.preventDefault();if(!paye)return;
+  const err=(t,id)=>{$('pErr').textContent=t;if(id)$(id).focus()},p=paye,col0=col,a=st.anns.find(x=>x.id===p.id),avant=p.sel?st.tx.get(p.sel):null;err('');
+  if(!a||p.esp!==espace||(p.sel&&!avant)){fermerPaye();toast(tr('Cette dépense a changé entre-temps. Réessaie.'));return}
+  const m=cents($('pM').value),date=$('pDate').value,cat=$('pCat').value,cpt=$('pCpt').value;
+  if(!avant){
+    if(!(m>0))return err(tr('Entre un montant, par exemple 42,50.'),'pM');
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return err(tr('Choisis la date du paiement.'),'pDate');
+    if(!cat)return err(tr('Choisis une catégorie.'),'pCat');
+  }
+  if(st.cpts.length&&!cpt)return err(tr('Précise avec quel compte tu as payé.'),'pCpt');
+  const k=p.k||(avant?avant.date:date).slice(0,7),id=p.sel||'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const n=avant?{...avant}:{...(uid?{par:uid}:{}),type:'dep',montant:m,cat,date,note:a.nom.slice(0,120),cree:new Date().toISOString()};
+  n.prv=a.id;n.prvDe=k;
+  if(cptDe(cpt)){n.compte=cpt;n.cpt=1;if(!avant)garderCptDefaut(cpt)}else if(st.cpts.length){delete n.compte;if(!n.vers)delete n.cpt}
+  const suiv=$('pSuiv').value,change=estVar(a)&&suiv!==p.suiv;
+  $('pOk').disabled=true;
+  try{
+    // le mois payé reste dans la liste : si la dépense est supprimée plus tard, il redevient en attente
+    if(change)await sauverAnns(st.anns.map(x=>x.id===a.id?{...x,prevus:[...new Set([...x.prevus.filter(y=>y<k),k,suiv].filter(Boolean))].sort()}:x));
+    await ecrireTx(id,n);
+    fermerPaye();rendre();
+    toast(tr`${a.nom} : payée.`+(suiv&&estVar(a)?tr` Prochaine fois : ${moisAn(suiv)}.`:''),async()=>{
+      if(col!==col0)return;
+      if(avant)await ecrireTx(id,avant);else await supprTx(id);
+      if(change)await sauverAnns(st.anns.map(x=>x.id===a.id?{...x,prevus:a.prevus}:x));rendre()});
+  }catch(e2){$('pOk').disabled=false;if(paye)err(tr('Échec de l\'enregistrement. Réessaie.'));else toast(tr('Échec de l\'enregistrement. Réessaie.'))}
+});
+document.addEventListener('click',async e=>{
+  const p=e.target.closest?.('[data-paye]'),s=e.target.closest?.('[data-saute]');
+  if(p){ouvrirPaye(...p.dataset.paye.split('|'));return}
+  if(!s)return;
+  const [id,k]=s.dataset.saute.split('|'),a=st.anns.find(x=>x.id===id),col0=col;if(!a)return;s.disabled=true;
+  const poser=f=>sauverAnns(st.anns.map(x=>x.id===id?{...x,sautes:f(x.sautes||[])}:x));
+  try{await poser(l=>[...l,k]);toast(tr`${a.nom} : retirée des prévisions de ${estVar(a)?moisAn(k):k.slice(0,4)}.`,async()=>{if(col===col0)await poser(l=>l.filter(x=>x!==k))})}
+  catch(err){s.disabled=false;toast(tr('Échec de l\'enregistrement. Réessaie.'))}
+});
+/* dans la fenêtre d'ajout : relier la dépense à une prévue du mois (ou du mois suivant) */
+function majPrvSaisie(){
+  const d=st.draft;if(!d)return;const date=/^\d{4}-\d{2}/.test($('fDate').value)?$('fDate').value:auj(),vus=new Set(),l=[];
+  for(const k of [date.slice(0,7),moisDecal(date.slice(0,7),1)])for(const x of prevusMois(+k.slice(0,4),+k.slice(5,7)))if(x.ann&&!vus.has(x.ann.id+'|'+x.de)){vus.add(x.ann.id+'|'+x.de);l.push([x.ann.id+'|'+x.de,x.note,x.de,x.montant])}
+  if(d.prv&&!vus.has(d.prv)){const [id,k]=d.prv.split('|'),a=st.anns.find(x=>x.id===id);l.unshift([d.prv,a?.nom||tr('Dépense prévue retirée'),k,a?.montant])}
+  $('fPrvL').hidden=d.type!=='dep'||!l.length;
+  $('fPrv').innerHTML=tr('<option value="">Non</option>')+l.map(([v,nom,k,m])=>`<option value="${esc(v)}">${esc(nom)} · ${moisAn(k)}${m?' · '+$$(m):''}</option>`).join('');
+  $('fPrv').value=d.prv||'';
+}
+$('fDate').addEventListener('change',majPrvSaisie);
+$('fPrv').addEventListener('change',e=>{
+  const d=st.draft;if(!d)return;d.prv=e.target.value;const a=st.anns.find(x=>x.id===d.prv.split('|')[0]);if(!a)return;
+  if(!$('montant').value&&a.montant)$('montant').value=d.montant=String(a.montant/100).replace('.',VIR);
+  if(!$('fNote').value)$('fNote').value=d.note=a.nom;
+  if(!d.cat&&!d.parts){const c=[a.cat,derniere(a)?.cat].find(x=>catDe(x)?.type==='dep');if(c)setType('dep',c)}
+});
+/* liste et formulaire des dépenses variables */
+const TOUS=[[0,tr('Je choisirai chaque fois')],[1,tr('Chaque mois')],[2,tr('Aux 2 mois')],[3,tr('Aux 3 mois')],[4,tr('Aux 4 mois')],[6,tr('Aux 6 mois')],[12,tr('Une fois par année')],[24,tr('Aux 2 ans')]];
+let vrEd=null; // {id ou null, esp}
+function fermerVar(){vrEd=null;$('vrForm').hidden=true;$('vrNouv').hidden=false}
+function rendreVars(){
+  if(vrEd&&vrEd.esp!==espace)fermerVar();
+  const l=variables().map(a=>({a,p:prochaineFois(a)})).sort((x,y)=>(x.p||'9999').localeCompare(y.p||'9999'));
+  $('vrListe').innerHTML=l.length?l.map(({a,p})=>{const d=derniere(a),c=catDe(a.cat)?a.cat:'autre',tard=p&&p<moisCour();
+    return tr`<div class="abl"><span class="ic" style="--c:${couleurCat(c)}">${ic(c)}</span><span class="txt"><b>${esc(a.nom)}</b><em>${p?(tard?tr`<span class="neg">En attente depuis ${moisAn(p)}</span>`:tr`Prochaine fois : ${moisAn(p)}`):tr('Prochaine fois à choisir')}${a.tous>0?' · '+TOUS.find(([n])=>n===a.tous)?.[1].toLowerCase():''}</em>${d?tr`<em>Dernière fois : ${$$(d.montant)}, le ${jourAn(d.date)}</em>`:''}</span><span class="amt">${a.montant?'≈ '+$$(a.montant):''}</span><div class="acts"><button type="button" data-paye="${esc(a.id)}|${p}">Payée</button><button type="button" data-vmod="${esc(a.id)}">Modifier</button><button type="button" data-vdel="${esc(a.id)}" aria-label="Retirer ${esc(a.nom)}">Retirer</button></div></div>`}).join(''):tr('<p class="vide">Aucune pour l\'instant.</p>');
+}
+function ouvrirVar(a){
+  if(st.mode==='nuage'&&!charge.annuelles){toast(tr('Tes données finissent de charger. Réessaie dans un instant.'));return}
+  vrEd={id:a?.id||null,esp:espace};$('vrNouv').hidden=true;$('vrForm').hidden=false;$('vrErr').textContent='';$('vrOk').disabled=false;
+  $('vrT').textContent=a?tr('Modifier « ')+a.nom+tr(' »'):tr('Nouvelle dépense variable');$('vrOk').textContent=a?tr('Enregistrer'):tr('Ajouter');
+  $('vrNom').value=a?.nom||'';$('vrM').value=a?.montant?String(a.montant/100).replace('.',VIR):'';
+  $('vrCat').innerHTML=optCatsDep();$('vrCat').value=catDe(a?.cat)?a.cat:'';
+  const p=a?prochaineFois(a):moisCour(),l=moisDepuis(moisCour(),25);if(p&&!l.includes(p))l.unshift(p);
+  $('vrProch').innerHTML=tr('<option value="">Je ne sais pas encore</option>')+optMois(l);$('vrProch').value=vrEd.p=p;
+  $('vrTous').innerHTML=TOUS.map(([n,t])=>`<option value="${n}">${t}</option>`).join('');$('vrTous').value=a?.tous||0;
+  $('vrCptL').hidden=!st.cpts.length;$('vrCpt').innerHTML=optCpts(null,null,tr('Je choisirai chaque fois'));$('vrCpt').value=cptDe(a?.compte)?a.compte:'';
+  $('vrForm').scrollIntoView({block:'nearest'});if(!tactile)$('vrNom').focus();
+}
+$('vrNouv').onclick=()=>ouvrirVar();$('vrAnn').onclick=fermerVar;
+$('vrForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!vrEd)return;const err=(t,id)=>{$('vrErr').textContent=t;$(id)?.focus()};err('');
+  const nom=$('vrNom').value.trim().slice(0,80),montant=$('vrM').value.trim()?cents($('vrM').value):0,cat=$('vrCat').value,p=$('vrProch').value,tous=+$('vrTous').value,compte=$('vrCpt').value;
+  if(!nom)return err(tr('Donne un nom à la dépense.'),'vrNom');
+  if(!(montant>0))return err(tr('Entre un montant estimé, par exemple 150.'),'vrM');
+  if(!cat)return err(tr('Choisis une catégorie.'),'vrCat');
+  if(tous>0&&!p)return err(tr('Choisis le prochain mois prévu.'),'vrProch');
+  const a=vrEd.id?st.anns.find(x=>x.id===vrEd.id):null;if(vrEd.id&&!a){fermerVar();toast(tr('Cette dépense a déjà été retirée.'));return}
+  const n={...(a||{id:'v'+Date.now().toString(36),prevus:[]}),nom,montant,cat,tous};if(compte)n.compte=compte;else delete n.compte;
+  // nouvelle prochaine fois ou nouvel intervalle : on garde seulement les mois déjà réglés, puis le mois choisi
+  if(!a||p!==vrEd.p||tous!==(a.tous||0)){const faits=a?[...a.prevus,...opsPrv(a.id).map(([,t])=>t.prvDe)].filter(k=>k&&regle(a,k)&&(!p||k<p)):[];n.prevus=[...new Set([...faits,p].filter(Boolean))].sort();if(p&&n.sautes)n.sautes=n.sautes.filter(k=>k!==p)}
+  $('vrOk').disabled=true;
+  try{await sauverAnns(a?st.anns.map(x=>x.id===a.id?n:x):[...st.anns,n]);fermerVar();toast(a?tr('Dépense variable modifiée.'):tr('Dépense variable ajoutée.'))}
+  catch(e2){$('vrErr').textContent=tr('Échec de l\'enregistrement. Réessaie.');$('vrOk').disabled=false}
+});
+$('vrListe').addEventListener('click',async e=>{
+  const m=e.target.closest('[data-vmod]'),b=e.target.closest('[data-vdel]');if(m){ouvrirVar(st.anns.find(x=>x.id===m.dataset.vmod));return}
+  if(!b)return;const a=st.anns.find(x=>x.id===b.dataset.vdel),col0=col;if(!a)return;b.disabled=true;
+  try{await sauverAnns(st.anns.filter(x=>x.id!==a.id));if(vrEd?.id===a.id)fermerVar();toast(tr('Dépense variable retirée. Les paiements déjà inscrits restent.'),async()=>{if(col===col0&&!st.anns.some(x=>x.id===a.id))await sauverAnns([...st.anns,a])})}
+  catch(err){b.disabled=false;toast(tr('Échec. Réessaie.'))}
+});
 
 /* ---------- récurrentes ---------- */
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
@@ -4286,13 +4590,13 @@ function aConfirmer(){
   if(k>now)return [];
   return st.recs.filter(r=>r.debut<=k&&!(r.ignores||[]).includes(k)&&![...st.tx.values()].some(t=>t.rec===r.id&&t.date?.startsWith(k))).concat(lignesEmp(st.an,st.mo));
 }
-/* opérations prévues d'un mois : récurrentes pas encore inscrites + dépenses annuelles */
+/* opérations prévues d'un mois : récurrentes pas encore inscrites + dépenses annuelles et variables pas encore payées */
 function prevusMois(an,mo){
   const k=an+'-'+pad(mo),n=new Date(an,mo,0).getDate(),l=[];
   const deja=r=>[...st.tx.values()].some(t=>t.rec===r.id&&t.date?.startsWith(k));
   for(const r of st.recs){if(!r.debut||r.debut>k||(r.ignores||[]).includes(k)||deja(r))continue;l.push({rec:r,type:r.type,montant:+r.montant||0,cat:r.cat,note:r.note||'',compte:r.compte,vers:r.vers,date:k+'-'+pad(Math.min(r.jour||1,n))})}
   for(const r of lignesEmp(an,mo))l.push({rec:r,type:r.type,montant:r.montant,cat:r.cat,note:r.note,compte:r.compte,date:r.empd});
-  for(const a of st.anns)if(+a.mois===mo)l.push({ann:a,type:'dep',montant:+a.montant||0,cat:null,note:a.nom,date:k+'-01'});
+  for(const a of st.anns)for(const de of foisDuMois(a,k))l.push({ann:a,de,type:'dep',montant:+a.montant||0,cat:catDe(a.cat)?a.cat:null,note:a.nom,...(a.compte?{compte:a.compte}:{}),date:k+'-01'});
   return l;
 }
 /* prévision de fin de mois */
@@ -4312,8 +4616,8 @@ function alertesComptes(){
   return out;
 }
 function rendreRecBox(){
-  const l=aConfirmer(),al=alertesComptes();
-  $('recBox').innerHTML=l.length?tr`<div class="rec"><h2>À confirmer pour ${MOIS[st.mo-1]}</h2>${l.map(r=>tr`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">le ${r.jour}</span></span><span class="amt">${r.type==='rev'?'+ ':r.type==='epa'?'→ ':'− '}${$$(r.montant)}</span><button class="ok" data-ok="${esc(r.id)}">Ajouter</button><button data-skip="${esc(r.id)}">${r.emp?tr('Pas cette fois'):tr('Pas ce mois-ci')}</button></div>`).join('')}${l.length>1?tr('<div class="acts" style="margin-top:8px"><button class="mini ok" data-tout="1" style="background:var(--btn);color:var(--btnink)">Tout ajouter</button></div>'):''}</div>`:'';
+  const l=aConfirmer(),al=alertesComptes(),av=moisCle()===moisCour()?prevusMois(st.an,st.mo).filter(x=>x.ann):[];
+  $('recBox').innerHTML=l.length||av.length?tr`<div class="rec"><h2>À confirmer pour ${MOIS[st.mo-1]}</h2>${l.map(r=>tr`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">le ${r.jour}</span></span><span class="amt">${r.type==='rev'?'+ ':r.type==='epa'?'→ ':'− '}${$$(r.montant)}</span><button class="ok" data-ok="${esc(r.id)}">Ajouter</button><button data-skip="${esc(r.id)}">${r.emp?tr('Pas cette fois'):tr('Pas ce mois-ci')}</button></div>`).join('')}${av.map(x=>tr`<div class="recl"><span><b style="font-weight:600">${esc(x.note)}</b> <span class="cap">${quandPrv(x)}</span></span><span class="amt">− ${$$(x.montant)}</span>${btnsPrv(x)}</div>`).join('')}${l.length>1?tr('<div class="acts" style="margin-top:8px"><button class="mini ok" data-tout="1" style="background:var(--btn);color:var(--btnink)">Tout ajouter</button></div>'):''}</div>`:'';
   if(al.length&&st.mo===+auj().slice(5,7))$('recBox').innerHTML+=al.map(x=>tr`<div class="boite" style="margin-top:12px"><p><b>Attention : ${esc(x.compte.nom)}</b> passerait à ${$$(x.solde)} le ${+x.date.slice(8,10)} ${MOIS[+x.date.slice(5,7)-1]} avec les opérations prévues.</p></div>`).join('');
 }
 async function ajouterRec(r){
@@ -4428,7 +4732,7 @@ function ouvrir(id,brouillon){
   $('toast').classList.remove('on');
   edit=id||null;
   const t=id?getTx(id):null;
-  const d=brouillon||(t?{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',VIR),cat:t.cat,date:t.date,note:t.note||'',obj:t.obj||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||'',tags:(t.tags||[]).join(', '),groupe:t.groupe||''}:{type:'dep',montant:'',cat:null,date:defDate(),note:'',compte:cptDefaut(),vers:'',tags:''});
+  const d=brouillon||(t?{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',VIR),cat:t.cat,date:t.date,note:t.note||'',obj:t.obj||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||'',tags:(t.tags||[]).join(', '),groupe:t.groupe||'',prv:t.prv?t.prv+'|'+(t.prvDe||''):''}:{type:'dep',montant:'',cat:null,date:defDate(),note:'',compte:cptDefaut(),vers:'',tags:''});
   if(!brouillon)d.recu=t?.articles?.length?{articles:t.articles.map(a=>({nom:a.n,m:a.m,cat:a.c})),total:t.montant}:null;
   st.draft=d;$('recuCap').textContent=RECU_TXT;
   $('fTitre').textContent=id?tr('Modifier l\'opération'):tr('Nouvelle opération');
@@ -4445,7 +4749,7 @@ function fermer(){$('voile').classList.remove('ouvert');$('voile').setAttribute(
 function setType(ty,cat){
   if(ty==='vir'&&!virPossible())ty='dep';
   st.draft.type=ty;
-  setTimeout(majObjSelect);majCptSaisie();
+  setTimeout(majObjSelect);majCptSaisie();majPrvSaisie();
   $('fSplitL').hidden=!(ty==='dep'&&!edit);if(ty!=='dep'&&st.draft.parts){st.draft.parts=null;$('fSplit').hidden=true;$('fSplitB').textContent=tr('Répartir entre plusieurs catégories')}
   $('fCats').hidden=ty==='vir'||!!st.draft.parts;
   if(ty==='vir'){for(const b of $('fType').children)b.setAttribute('aria-pressed',b.dataset.t===ty);st.draft.cat='virement';$('fCats').innerHTML='';return}
@@ -4481,6 +4785,7 @@ $('feuille').addEventListener('submit',async e=>{
   if(ancien?.groupe)obj.groupe=ancien.groupe;
   const arts=(st.draft.recu?.articles||[]).slice(0,40).map(x=>({n:String(x.nom||'').slice(0,60),m:Math.round(+x.m||0),c:x.cat}));if(arts.length)obj.articles=arts;
   if(obj.compte)garderCptDefaut(obj.compte);
+  if(obj.type==='dep'&&st.draft.prv)[obj.prv,obj.prvDe]=st.draft.prv.split('|');
   if(repete)obj.rec='r'+Date.now().toString(36);
   else if(ancien?.rec)obj.rec=ancien.rec;
   if(ancien?.source&&(versE||ancien.source!=='emprunt'))obj.source=ancien.source;
@@ -4864,7 +5169,7 @@ const AITOOLS=[
  {name:'budget_et_prevus',description:'Mois en cours : budgets par catégorie et ce qui reste, opérations récurrentes et dépenses annuelles prévues, prévision de fin de mois.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),an=+a.slice(0,4),mo=+a.slice(5,7);const l=an===st.an?txPeriode(an,mo):[];const dep=c=>l.filter(x=>x.type==='dep'&&x.cat===c).reduce((s,x)=>s+Math.round(+x.montant||0),0);
    const f=finMoisPrevue(an,mo);return {aujourdhui:a,budgets:catsBudgetees().map(c=>({categorie:c.nom,budget:d$(c.plafond),depense:d$(dep(c.id)),reste:d$(c.plafond-dep(c.id))})),
-    recurrents:st.recs.map(r=>({note:r.note||'',categorie:nomCat(r.cat),type:TYPES[r.type],montant:d$(r.montant),jour:r.jour})),depenses_annuelles:st.anns.map(x=>({nom:x.nom,montant:d$(x.montant),mois:MOIS[(+x.mois||1)-1]})),
+    recurrents:st.recs.map(r=>({note:r.note||'',categorie:nomCat(r.cat),type:TYPES[r.type],montant:d$(r.montant),jour:r.jour})),depenses_annuelles:annuelles().map(x=>({nom:x.nom,montant:d$(x.montant),mois:MOIS[(+x.mois||1)-1],payee_cette_annee:regle(x,an+'-'+pad(+x.mois||1))})),depenses_variables:variables().map(x=>({nom:x.nom,montant_estime:d$(x.montant),prochaine_fois:prochaineFois(x)||'à choisir'})),
     prevus_restants_ce_mois:prevusMois(an,mo).filter(x=>x.date>=a).map(x=>({date:x.date,note:x.ann?x.note:nomCat(x.cat)+(x.note?' · '+x.note:''),montant:d$(x.montant),type:TYPES[x.type]})),fin_de_mois_prevue:f?d$(f.fin):null}}},
  {name:'emprunts',description:'Emprunts (auto, prêts, achats financés) : solde estimé, taux, versement, versements faits, intérêts et date de fin.',inputSchema:{type:'object',properties:{}},
   execute:()=>st.emps.map(e=>{const x=infoEmp(e);return {nom:e.nom,type:TYPEMP[e.type]?.[0],emprunte:d$(x.s.m||0),taux_annuel:e.taux??x.s.taux??null,versement:d$(x.s.p||0),frequence:FREMP[e.freq][0],versements_faits:x.nb,versements_total:x.nbTot,paiements_en_plus:x.nbPlus,solde:d$(x.sol),paye_cette_annee:d$(x.an),interets_total:d$(x.intTot),fin:x.dernier?.date||null,termine:x.fini}})},
@@ -5040,7 +5345,7 @@ function rendreCal(){
   if(!kJour||!kJour.startsWith(k))kJour=a.startsWith(k)?a:k+'-01';
   const faits=txPeriode(an,mo),prev=prevusMois(an,mo),alertes=new Set((typeof alertesComptes==='function'?alertesComptes():[]).map(x=>x.date));
   const parJ=new Map();for(const t of faits){const j=t.date;if(!parJ.has(j))parJ.set(j,{f:[],p:[]});parJ.get(j).f.push(t)}
-  for(const t of prev){if(!parJ.has(t.date))parJ.set(t.date,{f:[],p:[]});parJ.get(t.date).p.push(t)}
+  for(const t of prev){if(t.ann)continue;if(!parJ.has(t.date))parJ.set(t.date,{f:[],p:[]});parJ.get(t.date).p.push(t)}
   let h=(EN?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['dim.','lun.','mar.','mer.','jeu.','ven.','sam.']).map(x=>`<div class="js" aria-hidden="true">${x}</div>`).join('');
   for(let i=0;i<dec;i++)h+='<button class="hors" tabindex="-1" aria-hidden="true"></button>';
   for(let d=1;d<=n;d++){const j=k+'-'+pad(d),x=parJ.get(j)||{f:[],p:[]};
@@ -5051,6 +5356,8 @@ function rendreCal(){
   $('kGrille').innerHTML=h;
   const tf=totaux(faits),pd=prev.filter(t=>t.type!=='rev').reduce((s_,t)=>s_+t.montant,0);
   $('kCap').textContent=tr`${faits.length} opération${faits.length>1?'s':''} inscrite${faits.length>1?'s':''} (${$$(tf.dep)} de dépenses)`+(prev.length?tr` · ${prev.length} prévue${prev.length>1?'s':''} : ${$$(pd)} à sortir`:'')+'.';
+  const sans=prev.filter(t=>t.ann);$('kSans').hidden=!sans.length;
+  $('kSans').innerHTML=sans.length?tr`<h2>Prévu ce mois-ci, sans jour précis</h2>`+sans.map(t=>`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${esc(t.note)}</b><em>${quandPrv(t)}</em></span><span class="amt">− ${$$(t.montant)}</span><span class="duo">${btnsPrv(t)}</span></div>`).join(''):'';
   rendreJour(parJ.get(kJour)||{f:[],p:[]});
 }
 function rendreJour(x){
@@ -5059,7 +5366,7 @@ function rendreJour(x){
   let h='';
   for(const t of x.f.sort((a,b)=>(a.cree||'').localeCompare(b.cree||''))){const sg=t.type==='rev'?'+ ':t.type==='epa'?'→ ':t.type==='vir'?'⇄ ':'− ';
     h+=`<button class="op" data-id="${esc(t.id)}">${t.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(t.cat)}<span class="txt"><b style="font-weight:500">${t.type==='vir'?tr('Virement'):esc(nomCat(t.cat))}</b><em>${empDe(t.emp)?esc(versTxt(t)):esc(t.note||TYPES[t.type]||'')+(t.compte?' · '+esc(nomCpt(t.compte)):'')}</em></span><span class="amt ${t.type==='rev'?'plus':''}">${sg}${$$(Math.round(+t.montant||0))}</span></button>`}
-  for(const t of x.p){h+=`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${t.ann?esc(t.note):esc(nomCat(t.cat))}</b><em>${t.ann?tr('Dépense annuelle prévue ce mois-ci'):(t.rec?.emp?tr('Versement prévu'):tr('Prévue (récurrente)'))+(t.note?' · '+esc(t.note):'')}</em></span><span class="amt">${t.type==='rev'?'+ ':'− '}${$$(t.montant)}</span>${t.rec?tr`<button class="mini" data-krec="${esc(t.rec.id)}">Ajouter</button>`:'<span></span>'}</div>`}
+  for(const t of x.p){h+=`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${esc(nomCat(t.cat))}</b><em>${(t.rec?.emp?tr('Versement prévu'):tr('Prévue (récurrente)'))+(t.note?' · '+esc(t.note):'')}</em></span><span class="amt">${t.type==='rev'?'+ ':'− '}${$$(t.montant)}</span>${t.rec?tr`<button class="mini" data-krec="${esc(t.rec.id)}">Ajouter</button>`:'<span></span>'}</div>`}
   $('kJour').innerHTML=h||tr('<p class="vide">Rien ce jour-là.</p>');
 }
 $('kGrille').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;kJour=b.dataset.j;for(const x of $('kGrille').querySelectorAll('[data-j]'))x.setAttribute('aria-pressed',x===b);rendreCal();if(matchMedia('(max-width:900px)').matches)$('kJourT').scrollIntoView({behavior:'smooth',block:'start'})});

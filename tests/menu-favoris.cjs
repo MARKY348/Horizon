@@ -26,16 +26,17 @@ const v = (ok, t, d) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t + (ok || d
   for (const l of [390, 1280]) {
     console.log('-- largeur ' + l);
     const p = await ouvrir(l); await ouvreMenu(p);
-    v(await p.$$eval('#menu [data-sec]', x => x.every(e => e.getAttribute('aria-expanded') === 'true')) && await p.isVisible('#n-nouveautes') && await p.$$eval('#menu .ms a', x => x.length) === 15, 'au départ : tout est ouvert, les 15 pages sont là');
-    v(await p.evaluate(() => document.getElementById('menu').firstElementChild.id === 'mFav') && /Choisir mes favoris/.test(await p.textContent('#mFav')), 'les favoris sont tout en haut');
+    v(await p.$$eval('#menu [data-sec]', x => x.every(e => e.getAttribute('aria-expanded') === 'true')) && await p.isVisible('#n-nouveautes') && !await p.$('#menu [data-esp],[data-sec=budget]') && await p.isVisible('#espSel') && await p.$$eval('#espSel option', x => x.at(-1).value) === '__gerer' && await p.$$eval('#menu .ms a', x => x.length) === 14, 'au départ : tout est ouvert, les 14 pages en section sont là, le budget se choisit seulement en haut');
+    v(await p.evaluate(() => [...document.getElementById('menu').children].slice(0, 2).map(e => e.id).join()) === 'n-accueil,mFav' && await p.getAttribute('#n-accueil', 'aria-current') === 'page' && /Choisir mes favoris/.test(await p.textContent('#mFav')), 'Accueil tout en haut, puis les favoris');
+    v(await p.textContent('#ms-horizon a:last-child b') === 'Gérer mes budgets' && await p.evaluate(() => document.getElementById('menu').lastElementChild.id) === 'ms-horizon', 'Gérer mes budgets tout en bas');
     await photo(p, l + '-depart');
-    await p.click('[data-sec=bilans]'); await p.click('[data-sec=quotidien]'); await p.click('[data-sec=budget]');
+    await p.click('[data-sec=bilans]'); await p.click('[data-sec=quotidien]');
     v(!await p.isVisible('#n-annee') && !await p.isVisible('#n-mois') && await p.isVisible('#n-epargne') && await p.isVisible('#menu'), 'toucher un titre réduit seulement sa section, le menu reste ouvert');
-    v(await p.textContent('[data-sec=quotidien] em') === 'Accueil' && await p.textContent('[data-sec=budget] em') === 'Personnel' && await p.textContent('[data-sec=bilans] em') === '', 'une section réduite dit la page ou le budget ouvert');
+    v(await p.evaluate(() => { location.hash = 'mois'; }) === undefined && await p.waitForTimeout(200) === undefined && await p.textContent('[data-sec=quotidien] em') === 'Mois' && await p.textContent('[data-sec=bilans] em') === '', 'une section réduite dit la page ouverte');
     await p.reload(); await p.waitForTimeout(500); await ouvreMenu(p);
-    v(!await p.isVisible('#n-annee') && !await p.isVisible('#menu [data-esp]') && await p.isVisible('#n-epargne'), 'gardé après un rechargement');
+    v(!await p.isVisible('#n-annee') && await p.isVisible('#n-accueil') && await p.isVisible('#n-epargne'), 'gardé après un rechargement');
     await p.focus('[data-sec=bilans]'); await p.keyboard.press('Enter'); v(await p.isVisible('#n-annee'), 'clavier : Entrée rouvre');
-    await p.click('[data-fed]'); v(!await p.isVisible('#n-annee') && await p.$$eval('#mFav [data-fs]', x => x.length) === 15, 'choix : toutes les pages, même celles des sections réduites');
+    await p.click('[data-fed]'); v(!await p.isVisible('#n-annee') && await p.$$eval('#mFav [data-fs]', x => x.length) === 14, 'choix : toutes les pages, même celles des sections réduites');
     for (const id of ['comptes', 'mois', 'budgets']) await p.click(`[data-fs=${id}]`);
     v(await p.evaluate(() => document.activeElement.dataset.fs) === 'budgets', 'le focus suit la page choisie');
     await p.click('[data-fu=mois]'); await tient(p).then(x => v(x, 'choix : aucun débordement')); await photo(p, l + '-choix');
@@ -46,11 +47,11 @@ const v = (ok, t, d) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t + (ok || d
     await p.click('[data-fv=comptes]'); await p.waitForTimeout(250);
     v(await p.evaluate(() => location.hash) === '#comptes' && await p.isVisible('#v-comptes') && await p.isVisible('#menu') === (l > 900), 'un favori ouvre sa page' + (l > 900 ? '' : ' et ferme le menu'));
     await ouvreMenu(p); v(await p.getAttribute('[data-fv=comptes]', 'aria-current') === 'page' && await p.getAttribute('[data-fv=mois]', 'aria-current') === null, 'la page ouverte est en évidence dans les favoris');
-    await p.evaluate(() => { document.getElementById('menu').scrollTop = 900; }); await p.click('#menuBtn'); await p.click('#menuBtn'); v(await p.evaluate(() => document.getElementById('menu').scrollTop) === 0, 'le menu se rouvre en haut, sur les favoris');
+    await p.evaluate(() => { document.getElementById('menu').scrollTop = 900; }); await p.click('#menuBtn'); await p.click('#menuBtn'); v(await p.evaluate(() => document.getElementById('menu').scrollTop) === 0, 'le menu se rouvre en haut');
     await p.context().close();
   }
   console.log('-- compte et réseau');
-  let p = await ouvrir(390, {meta: JSON.stringify({nom: 'A', favoris: ['epargne', 'inconnue', 'mois', 'mois']})}); await ouvreMenu(p);
+  let p = await ouvrir(390, {meta: JSON.stringify({nom: 'A', favoris: ['epargne', 'accueil', 'inconnue', 'mois', 'mois']})}); await ouvreMenu(p);
   v(await favs(p) === 'epargne,mois', 'nouvel appareil : favoris du compte, sans page inconnue ni double', await favs(p));
   await p.evaluate(() => { localStorage.meta = JSON.stringify({nom: 'A', favoris: ['annee']}); document.dispatchEvent(new Event('visibilitychange')); }); await p.waitForTimeout(200);
   v(await favs(p) === 'annee', 'changés sur un autre appareil : suivis au retour dans l\'appli', await favs(p));

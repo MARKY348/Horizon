@@ -317,12 +317,6 @@ claude-share{--claude-radius:8px;--claude-font-family:Inter,sans-serif}
 body.commun header{border-bottom:3px solid var(--red)}
 .espSel{appearance:none;-webkit-appearance:none;font:600 15px Inter,sans-serif;min-height:40px;max-width:min(52vw,260px);padding:0 30px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a96a1' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 11px center/11px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer}
 body.commun .espSel{border-color:var(--red);border-width:2px}
-#menu .espm{border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:6px}
-#menu .espm [data-esp]{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 14px;border-radius:10px;min-height:44px;font-weight:500}
-#menu .espm [data-esp][aria-current=true]{background:var(--panel);font-weight:600}
-#menu .espm [data-esp] i{width:9px;height:9px;border-radius:50%;border:2px solid var(--mute);flex:none}
-#menu .espm [data-esp][aria-current=true] i{background:var(--red);border-color:var(--red)}
-#menu .espm .gerer{color:var(--mute);font-weight:500;font-size:14px}
 .bud{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .bud .haut{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .bud .haut input{flex:1;min-width:0}
@@ -454,8 +448,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 #menu .mg[aria-expanded=false] .chev{transform:translateX(-2px) rotate(-45deg)}
 #menu .ms{display:flex;flex-direction:column;gap:2px;flex:none}
 #menu .ms[hidden]{display:none}
-#menu .espm .mg{margin-top:0}
-#mFav{flex:none;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}
+#mFav{flex:none;border-bottom:1px solid var(--line);padding:8px 0 12px;margin-bottom:4px}
 #mFav .mg{margin-top:0;padding-right:4px;justify-content:space-between}
 #mFav .mg button{min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 13px Inter,sans-serif;letter-spacing:0;text-transform:none}
 #mFav .mg button:hover,#mFav .fvide:hover,#mFav .fvl button:not(:disabled):hover{background:var(--soft)}
@@ -472,7 +465,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 #mFav .fvl .fvm{flex:none;width:36px;padding:0}
 #mFav .fvl .fvm:disabled{opacity:.3}
 #menu.ed>:not(#mFav){display:none}
-#menu.ed #mFav{border:0}
+#menu.ed #mFav{border:0;padding-top:0}
 #menu a{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:8px 10px;min-height:52px;border-radius:12px;position:relative}
 #menu a .mi{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
 #menu a .mi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -483,7 +476,6 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 #menu a[aria-current=page] .mi{background:var(--red);color:#fff}
 :root[data-acc=noir] #menu a[aria-current=page] .mi{color:var(--btnink)}
 #menu a[aria-current=page]::before{content:"";position:absolute;left:-12px;top:12px;bottom:12px;width:4px;border-radius:0 4px 4px 0;background:var(--red)}
-#menu .espm{margin:0 0 4px;padding:0 0 12px}
 @media(min-width:900px){body.menu main{margin-left:272px}}
 @media(max-width:899px){#menu:not([hidden]){box-shadow:0 0 0 100vmax rgba(10,12,14,.38)}}
 @media(max-width:420px){#menu{width:min(272px,84vw)}}
@@ -666,7 +658,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.27.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.28.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -691,7 +683,7 @@ body.lot .fab,body.lot .fab2{display:none}
 </div></div>
 <div id="choix" hidden><div class="authBox" role="dialog" aria-labelledby="chTitre">
   <h2 id="chTitre">Quel budget veux-tu utiliser ?</h2>
-  <p class="cap">Tu pourras en créer d'autres, les renommer ou les supprimer dans le menu ☰, Budgets.</p>
+  <p class="cap">Tu pourras en créer d'autres, les renommer ou les supprimer dans le menu ☰, Gérer mes budgets.</p>
   <form id="chForm" novalidate>
     <label class="opt"><input type="radio" name="ch" value="perso" checked><span><b>Mon budget personnel</b><span class="cap">Pour toi seul</span></span></label>
     <label class="opt"><input type="radio" name="ch" value="partage"><span><b>Un budget à partager</b><span class="cap">En couple, en famille, pour une personne que tu aides</span></span></label>
@@ -706,14 +698,10 @@ body.lot .fab,body.lot .fab2{display:none}
   <button class="lien" id="chOut" type="button" style="margin-top:10px">Se déconnecter</button>
 </div></div>
 <nav id="menu" aria-label="Pages" hidden>
+  <a href="#accueil" id="n-accueil"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="mt"><b>Accueil</b><span>Résumé de tout</span></span></a>
   <div id="mFav"></div>
-  <div class="espm" id="espMenu" hidden>
-    <button type="button" class="mg" data-sec="budget" aria-expanded="true" aria-controls="ms-budget"><span>Budget affiché</span><em></em><i class="chev" aria-hidden="true"></i></button>
-    <div class="ms" id="ms-budget"></div>
-  </div>
   <button type="button" class="mg" data-sec="quotidien" aria-expanded="true" aria-controls="ms-quotidien"><span>Au quotidien</span><em></em><i class="chev" aria-hidden="true"></i></button>
   <div class="ms" id="ms-quotidien">
-    <a href="#accueil" id="n-accueil"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="mt"><b>Accueil</b><span>Résumé de tout</span></span></a>
     <a href="#mois" id="n-mois"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Mois</b><span>Disponible et opérations</span></span></a>
     <a href="#calendrier" id="n-calendrier"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1"/><circle cx="12" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg></span><span class="mt"><b>Calendrier</b><span>Jour par jour</span></span></a>
     <a href="#recurrentes" id="n-recurrentes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><span class="mt"><b>Récurrentes</b><span>Factures, paies, abonnements</span></span></a>
@@ -734,9 +722,9 @@ body.lot .fab,body.lot .fab2{display:none}
   </div>
   <button type="button" class="mg" data-sec="horizon" aria-expanded="true" aria-controls="ms-horizon"><span>Horizon</span><em></em><i class="chev" aria-hidden="true"></i></button>
   <div class="ms" id="ms-horizon">
-    <a href="#budgets" id="n-budgets"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/></svg></span><span class="mt"><b>Budgets</b><span>Catégories, montants, partage</span></span></a>
     <a href="#categories" id="n-categories"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mt"><b>Réglages</b><span>Compte, apparence, rappels</span></span></a>
     <a href="#nouveautes" id="n-nouveautes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt"><b>Nouveautés</b><span>Historique des versions</span></span></a>
+    <a href="#budgets" id="n-budgets"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/></svg></span><span class="mt"><b>Gérer mes budgets</b><span>Catégories, montants, partage</span></span></a>
   </div>
 </nav>
 
@@ -1120,7 +1108,7 @@ body.lot .fab,body.lot .fab2{display:none}
     <div class="ligneF"><input type="text" id="budCode" placeholder="XXXX-XXXX-XXXX-XXXX" aria-label="Code du budget" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn2" id="budJoindre">Rejoindre</button></div>
     </details>
     <details class="pli"><summary>Inviter quelqu'un</summary>
-    <ol class="steps cap" id="invSteps"><li>Touche Partager en haut de l'écran et invite la personne avec le niveau <b>Contributeur</b>.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle ouvre Horizon, va dans le menu ☰, Budgets, et entre le code.</li></ol>
+    <ol class="steps cap" id="invSteps"><li>Touche Partager en haut de l'écran et invite la personne avec le niveau <b>Contributeur</b>.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle ouvre Horizon, va dans le menu ☰, Gérer mes budgets, et entre le code.</li></ol>
     <p class="cap">Une personne ne voit que les budgets dont elle a le code. Dans un budget partagé, chaque opération montre qui l'a inscrite.</p>
     </details>
     <div id="budCorb"></div>
@@ -1237,6 +1225,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.28.0 · 24 décembre 2026</h3>
+    <ul><li>Menu ☰ : l'Accueil est toujours tout en haut, suivi de tes favoris.</li><li>Le choix du budget n'est plus répété dans le menu : il reste en haut à droite de l'écran.</li><li>La page Budgets s'appelle maintenant « Gérer mes budgets » dans le menu, tout en bas de la section Horizon.</li></ul>
     <h3>Version 1.27.0 · 24 décembre 2026</h3>
     <ul><li>Dépenses annuelles : touche « Payée » pour dire que c'est fait. Choisis la dépense déjà inscrite, ou laisse Horizon l'ajouter, et précise le compte. Elle n'est plus comptée en double dans la prévision du mois.</li><li>Nouveau dans Récurrentes : les dépenses dont le montant ou le moment varie. Tu mets un montant estimé et le prochain mois prévu ; une fois payée, tu choisis la prochaine fois. Si le mois passe sans paiement, Horizon te la garde en attente.</li><li>Dans la fenêtre d'ajout, « Paie une dépense prévue ? » relie tout de suite ta dépense à celle qui était prévue.</li></ul>
     <h3>Version 1.26.0 · 24 décembre 2026</h3>
@@ -1447,7 +1437,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Envoyer un nouveau code":"Send a new code",
 "Mot de passe oublié":"Forgot password",
 "Quel budget veux-tu utiliser ?":"Which budget do you want to use?",
-"Tu pourras en créer d'autres, les renommer ou les supprimer dans le menu ☰, Budgets.":"You can create more, rename them or delete them in the ☰ menu, under Budgets.",
+"Tu pourras en créer d'autres, les renommer ou les supprimer dans le menu ☰, Gérer mes budgets.":"You can create more, rename them or delete them in the ☰ menu, under Manage my budgets.",
 "Mon budget personnel":"My personal budget",
 "Pour toi seul":"Just for you",
 "Un budget à partager":"A budget to share",
@@ -1679,7 +1669,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Touche Partager en haut de l'écran et invite la personne avec le niveau":"Tap Share at the top of the screen and invite the person as a",
 "Contributeur":"Contributor",
 "Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).":"Give them the code of the budget to share (Copy code button above).",
-"Elle ouvre Horizon, va dans le menu ☰, Budgets, et entre le code.":"They open Horizon, go to the ☰ menu, Budgets, and enter the code.",
+"Elle ouvre Horizon, va dans le menu ☰, Gérer mes budgets, et entre le code.":"They open Horizon, go to the ☰ menu, Manage my budgets, and enter the code.",
 "Une personne ne voit que les budgets dont elle a le code. Dans un budget partagé, chaque opération montre qui l'a inscrite.":"A person only sees the budgets they have the code for. In a shared budget, each transaction shows who recorded it.",
 "Catégories et montants":"Categories and amounts",
 "Donne un montant par mois aux catégories que tu veux suivre : Horizon montre ce qui reste et t'avertit à 80 %.":"Give a monthly amount to the categories you want to track: Horizon shows what’s left and warns you at 80%.",
@@ -1781,6 +1771,10 @@ body.lot .fab,body.lot .fab2{display:none}
 "Restaurer une sauvegarde":"Restore a backup",
 "Restaurer":"Restore",
 "Ce que chaque version de Horizon apporte, la plus récente en premier.":"What each version of Horizon brings, newest first.",
+"Version 1.28.0 · 24 décembre 2026":"Version 1.28.0 · December 24, 2026",
+"Menu ☰ : l'Accueil est toujours tout en haut, suivi de tes favoris.":"☰ menu: Home is always at the very top, followed by your favourites.",
+"La page Budgets s'appelle maintenant « Gérer mes budgets » dans le menu, tout en bas de la section Horizon.":"The Budgets page is now called “Manage my budgets” in the menu, at the very bottom of the Horizon section.",
+"Le choix du budget n'est plus répété dans le menu : il reste en haut à droite de l'écran.":"The budget choice is no longer repeated in the menu: it stays at the top right of the screen.",
 "Version 1.27.0 · 24 décembre 2026":"Version 1.27.0 · December 24, 2026",
 "Dépenses annuelles : touche « Payée » pour dire que c'est fait. Choisis la dépense déjà inscrite, ou laisse Horizon l'ajouter, et précise le compte. Elle n'est plus comptée en double dans la prévision du mois.":"Yearly expenses: tap “Paid” to say it’s done. Pick the expense you already recorded, or let Horizon add it, and say which account you used. It’s no longer counted twice in the month’s forecast.",
 "Nouveau dans Récurrentes : les dépenses dont le montant ou le moment varie. Tu mets un montant estimé et le prochain mois prévu ; une fois payée, tu choisis la prochaine fois. Si le mois passe sans paiement, Horizon te la garde en attente.":"New in Recurring: expenses whose amount or timing varies. Enter an estimated amount and the next planned month; once it’s paid, you choose the next time. If the month goes by without a payment, Horizon keeps it waiting for you.",
@@ -2136,7 +2130,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Impossible pour le moment. Réessaie.":"Not possible right now. Try again.",
 "Impossible de joindre ton compte. Vérifie ta connexion puis recharge la page.":"Can’t reach your account. Check your connection, then reload the page.",
 "La personne ouvre Horizon à la même adresse et se crée un compte.":"The person opens Horizon at the same address and creates an account.",
-"Elle choisit « J'ai reçu un code » à sa première connexion, ou va dans le menu ☰, Budgets.":"They choose “I received a code” the first time they sign in, or go to the ☰ menu, Budgets.",
+"Elle choisit « J'ai reçu un code » à sa première connexion, ou va dans le menu ☰, Gérer mes budgets.":"They choose “I received a code” the first time they sign in, or go to the ☰ menu, Manage my budgets.",
 "Connexion…":"Connecting…",
 "Ce lien a expiré. Demande-en un nouveau.":"This link has expired. Ask for a new one.",
 "Première confirmation reçue. Touche aussi le lien envoyé à ton autre adresse.":"First confirmation received. Also tap the link sent to your other address.",
@@ -2221,7 +2215,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Tu as rejoint « {0} ».":"You joined “{0}”.",
 "Impossible de rejoindre pour le moment. Vérifie ta connexion et réessaie.":"Can’t join right now. Check your connection and try again.",
 "Impossible de rejoindre pour le moment. Vérifie que tu as été invité comme Contributeur.":"Can’t join right now. Check that you were invited as a Contributor.",
-"« {0} » est prêt. Son code est dans le menu ☰, Budgets.":"“{0}” is ready. Its code is in the ☰ menu, Budgets.",
+"« {0} » est prêt. Son code est dans le menu ☰, Gérer mes budgets.":"“{0}” is ready. Its code is in the ☰ menu, Manage my budgets.",
 "Impossible pour le moment. Vérifie ta connexion et réessaie.":"Not possible right now. Check your connection and try again.",
 "une autre personne":"someone else",
 "Sans compte : tes données sont gardées sur cet appareil seulement.":"No account: your data is only kept on this device.",
@@ -3007,7 +3001,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.27.0';
+const VERSION='1.28.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -3161,7 +3155,7 @@ async function sbEntrer(u){
   try{const e=localStorage.getItem('boussole-espace');espace=e&&/^[A-Z0-9]{16}$/.test(e)?e:'perso'}catch(e){espace='perso'}
   $('auth').hidden=true;
   $('compteBox').hidden=false;majCompte(u);chargerFavs(u);if(st.vue==='categories')majSous();
-  $('invSteps').innerHTML=tr('<li>La personne ouvre Horizon à la même adresse et se crée un compte.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle choisit « J\'ai reçu un code » à sa première connexion, ou va dans le menu ☰, Budgets.</li>');
+  $('invSteps').innerHTML=tr('<li>La personne ouvre Horizon à la même adresse et se crée un compte.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle choisit « J\'ai reçu un code » à sa première connexion, ou va dans le menu ☰, Gérer mes budgets.</li>');
   espaces=sbEspL;espOk=true;if(!budOk(espace))garderEspace(premierBud());
   if(espace)ouvrirEspace();else montrerChoix();
   abonnerEspaces();
@@ -3330,19 +3324,16 @@ function changerEspace(id){
 function majEspace(){
   const nuage=st.mode==='nuage';
   $('partBox').hidden=!nuage;
-  const sel=$('espSel');sel.hidden=!nuage;$('espMenu').hidden=!nuage;
+  const sel=$('espSel');sel.hidden=!nuage;
   if(!nuage)return;
   const l=[...(aPerso()?['perso']:[]),...espaces.map(x=>x.id)].map(id=>({id,nom:nomBud(id)}));
   const h=l.map(x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`).join('')+tr`<option value="__gerer">Gérer mes budgets…</option>`;
   if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h}
   sel.value=espace;
-  $('ms-budget').innerHTML=l.map(x=>`<button type="button" data-esp="${esc(x.id)}" aria-current="${x.id===espace}"><i></i>${esc(x.nom)}</button>`).join('')+tr`<button type="button" class="gerer" data-esp="__gerer">Gérer mes budgets</button>`;
-  majMenu();
 }
 const allerCats=()=>$('catBox').scrollIntoView({block:'start'});
 function allerPartage(){if(location.hash!=='#budgets')location.hash='budgets';else rendre();scrollTo(0,0)}
 $('espSel').addEventListener('change',e=>{const v=e.target.value;if(v==='__gerer'){e.target.value=espace;allerPartage();return}changerEspace(v)});
-$('espMenu').addEventListener('click',e=>{const b=e.target.closest('[data-esp]');if(!b)return;const v=b.dataset.esp;if(v==='__gerer'){allerPartage();return}changerEspace(v)});
 let budEdit=null,budSup=null,budMembres=null; // budMembres : code du budget -> personnes, pour les budgets que j'ai créés
 const jma=(j,m,a)=>EN?`${MOIS[m]} ${j}, ${a}`:`${j} ${MOIS[m]} ${a}`;
 const dateFr=t=>{const d=new Date(t);return isNaN(d)?'':jma(d.getDate(),d.getMonth(),d.getFullYear())};
@@ -3478,7 +3469,7 @@ $('chForm').addEventListener('submit',async e=>{
   try{
     if(v==='code'){const x=await joindreBud(code);if(x==null){err(tr('Aucun budget ne correspond à ce code. Vérifie-le avec la personne.'));return}id=code;fait=tr`Tu as rejoint « ${x} ».`}
     if(v==='perso'||v==='deux')await creerPerso();
-    if(v==='partage'||v==='deux'){const c=await creerBud(n);if(v==='partage')id=c;fait=tr`« ${n} » est prêt. Son code est dans le menu ☰, Budgets.`}
+    if(v==='partage'||v==='deux'){const c=await creerBud(n);if(v==='partage')id=c;fait=tr`« ${n} » est prêt. Son code est dans le menu ☰, Gérer mes budgets.`}
     await sbChargerEspaces();$('chNom').value=$('chCode').value='';entrerBudget(id);if(fait)toast(fait);
   }catch(x){err(tr('Impossible pour le moment. Vérifie ta connexion et réessaie.'))}
   finally{b.disabled=false;choixOccupe=false}
@@ -3975,7 +3966,7 @@ function menu(ouvert){
   $('menuBtn').setAttribute('aria-expanded',ouvert);$('menuBtn').setAttribute('aria-label',ouvert?tr('Fermer le menu'):tr('Ouvrir le menu'));
   try{localStorage.setItem('boussole-menu',ouvert?'1':'0')}catch(e){}
   if(!ouvert&&favEd){favEd=false;rendreFavs()}
-  if(ouvert)$('menu').scrollTop=0; // les favoris sont toujours visibles à l'ouverture
+  if(ouvert)$('menu').scrollTop=0; // l'accueil et les favoris sont toujours visibles à l'ouverture
 }
 /* sections du menu : repli gardé sur cet appareil ; une section repliée dit ce qui y est ouvert */
 const menuPlis=()=>{try{const l=JSON.parse(localStorage.getItem('boussole-menu-plis')||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
@@ -3985,7 +3976,7 @@ function majMenu(){
   for(const b of document.querySelectorAll('#menu [data-sec]')){
     const k=b.dataset.sec,ferme=plis.includes(k),ici=$('ms-'+k).querySelector('a[aria-current=page]');
     b.setAttribute('aria-expanded',String(!ferme));$('ms-'+k).hidden=ferme;
-    b.querySelector('em').textContent=!ferme?'':k==='budget'?(espace?nomBud(espace):''):ici?nomPage(ici.id.slice(2)):'';
+    b.querySelector('em').textContent=!ferme?'':ici?nomPage(ici.id.slice(2)):'';
   }
   for(const a of $('mFav').querySelectorAll('[data-fv]'))if(a.dataset.fv===st.vue)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
 }
@@ -3993,6 +3984,7 @@ $('menu').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if
   try{localStorage.setItem('boussole-menu-plis',JSON.stringify(l.includes(k)?l.filter(x=>x!==k):[...l,k]))}catch(err){}majMenu()});
 /* favoris (1.26) : gardés dans le compte (user_metadata), donc les mêmes sur tous les appareils et pour tous les budgets.
    Copie locale {l, att} : affichage immédiat ; att = changement pas encore envoyé, il passe alors avant ce que dit le compte. */
+// l'accueil, toujours en haut du menu, n'est pas dans une section : il ne se choisit pas comme favori
 const PAGES=[...document.querySelectorAll('#menu .ms a')].map(a=>a.id.slice(2));
 const favOk=l=>Array.isArray(l)?[...new Set(l)].filter(x=>PAGES.includes(x)):[];
 let favs=[],favEd=false,favN=0,favT=null;
@@ -4029,7 +4021,7 @@ document.addEventListener('visibilitychange',()=>{if(document.visibilityState===
 $('menuBtn').onclick=()=>menu($('menu').hidden);
 /* sur téléphone et petite fenêtre : le menu se ferme après un choix ou un toucher ailleurs */
 const petit=()=>!matchMedia('(min-width:900px)').matches;
-$('menu').addEventListener('click',e=>{if(petit()&&e.target.closest('a,[data-esp]'))menu(false)});
+$('menu').addEventListener('click',e=>{if(petit()&&e.target.closest('a'))menu(false)});
 document.addEventListener('pointerdown',e=>{if(!petit()||$('menu').hidden)return;if(e.target.closest('#menu,#menuBtn'))return;menu(false)},true);
 {const hh=()=>document.documentElement.style.setProperty('--hh',document.querySelector('header').offsetHeight+'px');const ro=new ResizeObserver(hh);ro.observe(document.querySelector('header'));hh()}
 try{if(localStorage.getItem('boussole-menu')==='1'&&!petit())menu(true)}catch(e){}

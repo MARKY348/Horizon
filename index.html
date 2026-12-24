@@ -422,6 +422,12 @@ header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .regc .jauge{height:10px;background:var(--soft);border-radius:5px;overflow:hidden;margin:10px 0 6px}
 .regc .jauge i{display:block;height:100%;background:var(--ink);border-radius:5px}
 .regc .jauge i.o{background:var(--alerte)}
+.regp{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.regp .mini{margin-top:8px}
+.regh{display:flex;justify-content:space-between;gap:12px}.regh b{overflow-wrap:anywhere;min-width:0}
+#pTit h3{margin:14px 0 6px;font-size:15px}
+.titl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}label.titl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.titl span{overflow-wrap:anywhere}.titl small{display:block;color:var(--mute)}
+.titl input,.titl select{width:100%;min-width:0;font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
 .objs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
 .obj{border:1px solid var(--line);border-radius:12px;padding:16px}
 .obj h3{margin:0 0 2px;font-size:18px;font-family:"Inter Tight",Inter,sans-serif}
@@ -658,7 +664,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.28.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.29.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -999,13 +1005,18 @@ body.lot .fab,body.lot .fab2{display:none}
     </div>
     <div><h2>Comptes enregistrés <span id="pAn" class="cap" style="font-size:15px"></span></h2>
       <div id="pReg"></div>
-      <details class="grp" id="pDroitsD" style="margin-top:16px"><summary class="lien" style="display:inline-block">Entrer mes droits de cotisation</summary>
-        <p class="cap">Tes droits au 1<sup>er</sup> janvier sont sur ton avis de cotisation ou dans Mon dossier de l'ARC. Laisse vide si tu ne les connais pas : Horizon compare alors tes cotisations au plafond de l'année.</p>
+      <details class="grp" id="pTitD" style="margin-top:16px"><summary class="lien" style="display:inline-block">À qui sont ces comptes ?</summary>
+        <p class="cap">Dans un budget à plusieurs, chaque personne a ses propres droits. Ajoute les personnes, puis choisis le titulaire de chaque compte. Un CELI, un REER ou un CELIAPP est toujours au nom d'une seule personne ; laisse « Commun » pour un placement que vous avez ensemble.</p>
+        <div id="pTit"></div>
+      </details>
+      <details class="grp" id="pDroitsD" style="margin-top:16px"><summary class="lien" style="display:inline-block">Entrer les droits de cotisation</summary>
+        <p class="cap">Les droits au 1<sup>er</sup> janvier sont sur l'avis de cotisation ou dans Mon dossier de l'ARC. Laisse vide si tu ne les connais pas : Horizon compare alors les cotisations au plafond de l'année.</p>
         <div class="formc" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+          <label id="pdQuiL" hidden style="grid-column:1/-1">Droits de<select id="pdQui"></select></label>
           <label>CELI ($)<input inputmode="decimal" id="pdCeli" autocomplete="off" placeholder="Ex. 7 000"></label>
           <label>REER ($)<input inputmode="decimal" id="pdReer" autocomplete="off"></label>
           <label>CELIAPP ($)<input inputmode="decimal" id="pdCapp" autocomplete="off"></label>
-          <div class="acts"><button class="btn" id="pdOk">Enregistrer mes droits</button></div>
+          <div class="acts"><button class="btn" id="pdOk">Enregistrer les droits</button></div>
         </div>
       </details>
     </div>
@@ -1082,6 +1093,8 @@ body.lot .fab,body.lot .fab2{display:none}
       <div class="formc" id="cForm" hidden>
         <label>Nom<input type="text" id="cfNom" maxlength="40" placeholder="Ex. Chèque Desjardins"></label>
         <label>Type<select id="cfType"></select></label>
+        <label id="cfTitL" hidden>Titulaire<select id="cfTit"></select></label>
+        <label id="cfTitNL" hidden>Nom de la personne<input type="text" id="cfTitN" maxlength="30" autocomplete="off"></label>
         <label><span id="cfSoldeLab">Solde de départ ($)</span><input inputmode="decimal" id="cfSolde" placeholder="0,00" autocomplete="off"></label>
         <label>En date du<input type="date" id="cfDate"></label>
         <p class="cap" style="grid-column:1/-1;margin:0">Les opérations rattachées à ce compte et datées à partir de ce jour modifient son solde. Celles d'avant sont considérées comme déjà incluses.</p>
@@ -1225,6 +1238,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.29.0 · 24 décembre 2026</h3>
+    <ul><li>Placements : dans un budget à plusieurs, choisis le titulaire de chaque compte. Les cotisations et ce qu'il reste à cotiser au CELI, au REER et au CELIAPP s'affichent pour chaque personne.</li><li>Chaque personne a ses propres droits de cotisation. Un placement que vous avez ensemble reste « Commun », sans titulaire.</li><li>Le nom du titulaire apparaît aussi dans Comptes et dans la section « Pour tes impôts » des rapports.</li><li>Plafonds de 2027 ajoutés : 7 500 $ pour le CELI et 35 390 $ pour le REER.</li></ul>
     <h3>Version 1.28.0 · 24 décembre 2026</h3>
     <ul><li>Menu ☰ : l'Accueil est toujours tout en haut, suivi de tes favoris.</li><li>Le choix du budget n'est plus répété dans le menu : il reste en haut à droite de l'écran.</li><li>La page Budgets s'appelle maintenant « Gérer mes budgets » dans le menu, tout en bas de la section Horizon.</li></ul>
     <h3>Version 1.27.0 · 24 décembre 2026</h3>
@@ -1603,15 +1618,11 @@ body.lot .fab,body.lot .fab2{display:none}
 "Rendement annuel (%)":"Yearly return (%)",
 "Enregistrer et recalculer":"Save and recalculate",
 "Comptes enregistrés":"Registered accounts",
-"Entrer mes droits de cotisation":"Enter my contribution room",
-"Tes droits au 1":"Your room as of January 1",
 "er":"st",
-"janvier sont sur ton avis de cotisation ou dans Mon dossier de l'ARC. Laisse vide si tu ne les connais pas : Horizon compare alors tes cotisations au plafond de l'année.":"is on your notice of assessment or in CRA My Account. Leave it blank if you don’t know it: Horizon then compares your contributions with the limit for the year.",
 "CELI ($)":"TFSA ($)",
 "Ex. 7 000":"E.g. 7,000",
 "REER ($)":"RRSP ($)",
 "CELIAPP ($)":"FHSA ($)",
-"Enregistrer mes droits":"Save my contribution room",
 "Reste à rembourser":"Left to repay",
 "Payé cette année":"Paid this year",
 "Intérêts cette année":"Interest this year",
@@ -1771,6 +1782,39 @@ body.lot .fab,body.lot .fab2{display:none}
 "Restaurer une sauvegarde":"Restore a backup",
 "Restaurer":"Restore",
 "Ce que chaque version de Horizon apporte, la plus récente en premier.":"What each version of Horizon brings, newest first.",
+"Version 1.29.0 · 24 décembre 2026":"Version 1.29.0 · December 24, 2026",
+"Placements : dans un budget à plusieurs, choisis le titulaire de chaque compte. Les cotisations et ce qu'il reste à cotiser au CELI, au REER et au CELIAPP s'affichent pour chaque personne.":"Investments: in a shared budget, choose the holder of each account. TFSA, RRSP and FHSA contributions and remaining room are shown for each person.",
+"Chaque personne a ses propres droits de cotisation. Un placement que vous avez ensemble reste « Commun », sans titulaire.":"Each person has their own contribution room. An investment you hold together stays “Shared”, with no holder.",
+"Le nom du titulaire apparaît aussi dans Comptes et dans la section « Pour tes impôts » des rapports.":"The holder’s name also appears in Accounts and in the “For your taxes” section of reports.",
+"Plafonds de 2027 ajoutés : 7 500 $ pour le CELI et 35 390 $ pour le REER.":"2027 limits added: $7,500 for the TFSA and $35,390 for the RRSP.",
+"Titulaire":"Holder",
+"Nom de la personne":"Person’s name",
+"Commun ou non précisé":"Shared or not specified",
+"+ Nouvelle personne…":"+ New person…",
+"Entre le nom de la personne.":"Enter the person’s name.",
+"Sans titulaire":"No holder",
+"Droits de":"Room for",
+"À qui sont ces comptes ?":"Whose accounts are these?",
+"Dans un budget à plusieurs, chaque personne a ses propres droits. Ajoute les personnes, puis choisis le titulaire de chaque compte. Un CELI, un REER ou un CELIAPP est toujours au nom d'une seule personne ; laisse « Commun » pour un placement que vous avez ensemble.":"In a shared budget, each person has their own room. Add the people, then choose the holder of each account. A TFSA, RRSP or FHSA is always in one person’s name; leave “Shared” for an investment you hold together.",
+"Entrer les droits de cotisation":"Enter contribution room",
+"Les droits au 1":"Room as of January 1",
+"janvier sont sur l'avis de cotisation ou dans Mon dossier de l'ARC. Laisse vide si tu ne les connais pas : Horizon compare alors les cotisations au plafond de l'année.":"is on the notice of assessment or in CRA My Account. Leave it blank if you don’t know it: Horizon then compares contributions with the limit for the year.",
+"Enregistrer les droits":"Save contribution room",
+"{0} de nouveaux droits en {1} (plus les droits inutilisés des années passées).":"{0} of new room in {1} (plus unused room from past years).",
+"18 % du revenu gagné de l'an dernier, au plus {0} pour {1}. Les cotisations des 60 premiers jours de l'année suivante comptent aussi.":"18% of last year’s earned income, up to {0} for {1}. Contributions made in the first 60 days of the following year count too.",
+"{0} par année, plus jusqu'à 8 000 $ de droits inutilisés reportés, au plus 40 000 $ à vie, pour l'achat d'une première propriété.":"{0} per year, plus up to $8,000 of unused room carried forward, up to $40,000 over a lifetime, to buy a first home.",
+" (droits inscrits)":" (recorded room)",
+"Dépassement de {0} : vérifie les droits, l'ARC impose une pénalité de 1 % par mois.":"Over by {0}: check the room, the CRA charges a penalty of 1% per month.",
+"Reste {0}.":"{0} left.",
+". Choisis le titulaire pour voir ce qu'il reste à cotiser.":". Choose the holder to see the remaining room.",
+"Droits inscrits pour {0} : à mettre à jour pour {1}.":"Room recorded for {0}: update it for {1}.",
+"Entrer ses droits":"Enter their room",
+"Choisir le titulaire":"Choose the holder",
+"Personnes":"People",
+"Prénom":"First name",
+"Nouvelle personne":"New person",
+"Titulaire de chaque compte":"Holder of each account",
+"{0} retiré de la liste. Ses comptes restent, sans titulaire.":"{0} removed from the list. Their accounts stay, with no holder.",
 "Version 1.28.0 · 24 décembre 2026":"Version 1.28.0 · December 24, 2026",
 "Menu ☰ : l'Accueil est toujours tout en haut, suivi de tes favoris.":"☰ menu: Home is always at the very top, followed by your favourites.",
 "La page Budgets s'appelle maintenant « Gérer mes budgets » dans le menu, tout en bas de la section Horizon.":"The Budgets page is now called “Manage my budgets” in the menu, at the very bottom of the Horizon section.",
@@ -2607,9 +2651,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "Les notifications ne sont pas disponibles sur cet ordinateur.":"Notifications are not available on this computer.",
 "Activé. Tu recevras chaque rappel une seule fois par jour.":"Turned on. You’ll get each reminder only once a day.",
 "{0} rappels : ":"{0} reminders: ",
-"7 000 $ de nouveaux droits en 2026 (plus tes droits inutilisés des années passées).":"$7,000 of new room in 2026 (plus your unused room from past years).",
-"18 % de ton revenu gagné de l'an dernier, au plus 33 810 $ pour 2026. Les cotisations des 60 premiers jours de l'année suivante comptent aussi.":"18% of last year’s earned income, up to $33,810 for 2026. Contributions made in the first 60 days of the following year count too.",
-"8 000 $ par année, au plus 40 000 $ à vie, pour l'achat d'une première propriété.":"$8,000 per year, up to $40,000 over your lifetime, to buy a first home.",
 "Dont {0} de rendement accumulé, si tu mets {1} de côté chaque mois à {2} % par année.":"Including {0} of accumulated return, if you set aside {1} each month at {2}% per year.",
 "Dans {0} ans":"In {0} years",
 "L'épargne par mois est la moyenne de tes 3 derniers mois. ":"Savings per month is the average of your last 3 months. ",
@@ -2618,9 +2659,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Aucun compte {0}. ":"No {0} account. ",
 "Ajoute-le dans Comptes":"Add it in Accounts",
 " pour suivre tes cotisations.":" to track your contributions.",
-" (tes droits)":" (your room)",
 " (plafond de l'année)":" (limit for the year)",
-"Dépassement de {0} : vérifie tes droits, l'ARC impose une pénalité de 1 % par mois.":"Over by {0}: check your room, the CRA charges a penalty of 1% per month.",
 "Il te reste {0}.":"You have {0} left.",
 " Retraits cette année : {0} (ils redonnent des droits l'an prochain).":" Withdrawals this year: {0} (they give you room back next year).",
 "Cotisé en {0} : ":"Contributed in {0}: ",
@@ -3001,7 +3040,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.28.0';
+const VERSION='1.29.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -3506,9 +3545,9 @@ function abonner(){
     charge.comptes=true;
     if(s.exists){const l=s.data().items;st.cpts=Array.isArray(l)?l.filter(x=>x&&x.id).map(x=>({...x,genre:TYPCPT[x.type]?TYPCPT[x.type][1]:(x.genre==='dette'?'dette':'actif'),soldes:{...(x.soldes||{})}})):[];if(!st.cptsDraft&&st.vue==='epargne')rendreCptEdit();rendre()}
   },()=>{}));
-  subs.push(col.where('cpt','==',1).onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.ctx=m;if(st.vue==='comptes'||st.vue==='accueil'||st.vue==='epargne')rendre()},()=>{}));
+  subs.push(col.where('cpt','==',1).onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.ctx=m;if(st.vue==='comptes'||st.vue==='accueil'||st.vue==='epargne'||st.vue==='placements')rendre()},()=>{}));
   subs.push(col.where('type','==','epa').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.epa=m;if(st.vue==='epargne'||st.vue==='accueil')rendre()},()=>{}));
-  subs.push(col.doc('placements').onSnapshot(s=>{charge.placements=true;st.plc=s.exists?{...s.data()}:{};if(st.vue==='placements')rendre()},()=>{}));
+  subs.push(col.doc('placements').onSnapshot(s=>{charge.placements=true;st.plc=s.exists?{...s.data()}:{};if(st.vue==='placements'||st.vue==='comptes'||st.vue==='rapports')rendre()},()=>{}));
   subs.push(col.where('emp','>=','emp').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.eop=m;if(st.vue!=='budgets'&&st.vue!=='recurrentes')rendre()},()=>{})); // les identifiants d'emprunt commencent par « emp »
   subs.push(col.where('prv','>=','').onSnapshot(s=>{const m=new Map();for(const d of s.docs)m.set(d.id,d.data());st.pop=m;rendre()},()=>{})); // dépenses qui en paient une prévue, toutes années
   subs.push(col.doc('emprunts').onSnapshot(s=>{charge.emprunts=true;const l=s.exists?s.data().items:[];st.emps=Array.isArray(l)?l.filter(x=>x&&x.id&&FREMP[x.freq]).map(x=>({...x})):[];rendre()},()=>{}));
@@ -4065,6 +4104,7 @@ async function ajouterTout(o){
   if(o.cpts?.length)await sauverCpts(fusion(st.cpts,o.cpts));
   if(o.emps?.length)await sauverEmps(fusion(st.emps,o.emps));
   if(o.plc&&typeof o.plc==='object'&&Object.keys(o.plc).length&&!Object.keys(st.plc||{}).length)await sauverPlc(o.plc);
+  else if(Array.isArray(o.plc?.personnes)&&o.plc.personnes.some(p=>p&&p.id&&!personnes().some(x=>x.id===p.id)))await sauverPlc({...st.plc,personnes:fusion(personnes(),o.plc.personnes)});
   return tx.length;
 }
 function majAlertes(){
@@ -4229,23 +4269,48 @@ for(const i of ['montant','fDate'])$(i).addEventListener('input',()=>{if(st.draf
 $('cfType').innerHTML=FAMCPT.map(f=>`<optgroup label="${f.nom}">${f.types.map(k=>`<option value="${k}">${TYPCPT[k][0]}</option>`).join('')}</optgroup>`).join('');
 const majCfLab=()=>{$('cfSoldeLab').textContent=TYPCPT[$('cfType').value][1]==='dette'?tr('Montant dû au départ ($)'):tr('Solde de départ ($)')};
 const tsAjust=d=>d>=auj()?new Date().toISOString():'';
-$('cfType').addEventListener('change',majCfLab);
-$('cNouv').onclick=()=>{$('cForm').hidden=false;$('cNouv').hidden=true;$('cfNom').value='';$('cfSolde').value='';$('cfType').value='cheque';$('cfDate').value=auj().slice(0,8)+'01';majCfLab();$('cfNom').focus()};
+$('cfType').addEventListener('change',()=>{majCfLab();majTit('cf')});
+$('cfTit').addEventListener('change',()=>majTit('cf',1));
+/* titulaire d'un compte de placement : une personne du budget, ou personne en particulier. Les personnes sont gardées avec les placements : {id,nom,droits:{an,celi,reer,celiapp}} */
+const TYPTIT=['placement','celi','reer','celiapp'];
+const personnes=()=>Array.isArray(st.plc?.personnes)?st.plc.personnes:[];
+const titulaire=c=>TYPTIT.includes(typeDe(c))?personnes().find(p=>p.id===c.tit)||null:null;
+const optTit=sel=>[['',tr('Commun ou non précisé')],...personnes().map(p=>[p.id,p.nom])].map(([k,n])=>`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(n)}</option>`).join('');
+/* formulaires d'ajout (cf) et de modification (ca) ; nom = la personne vient d'être choisie */
+function majTit(f,nom){
+  const oui=TYPTIT.includes($(f+'Type').value),neuf=oui&&$(f+'Tit').value==='+';
+  $(f+'TitL').hidden=!oui;$(f+'TitNL').hidden=!neuf;if(neuf&&nom)$(f+'TitN').focus();
+}
+const optTitForm=sel=>optTit(sel)+tr('<option value="+">+ Nouvelle personne…</option>');
+/* null = nom manquant ; sinon une fonction qui ajoute la personne au besoin et donne son identifiant */
+function lireTit(f){
+  if(!TYPTIT.includes($(f+'Type').value))return async()=>'';
+  const v=$(f+'Tit').value,nom=$(f+'TitN').value.trim();
+  if(v!=='+')return async()=>v;
+  if(!nom){toast(tr('Entre le nom de la personne.'));$(f+'TitN').focus();return null}
+  return ()=>ajouterPers(nom);
+}
+async function ajouterPers(nom){
+  nom=nom.trim().slice(0,30);const l=personnes(),deja=l.find(p=>p.nom.toLowerCase()===nom.toLowerCase());if(deja)return deja.id;
+  const p={id:'p'+Date.now().toString(36),nom};await sauverPlc({...(st.plc||{}),personnes:[...l,p]});return p.id;
+}
+$('cNouv').onclick=()=>{$('cForm').hidden=false;$('cNouv').hidden=true;$('cfNom').value='';$('cfSolde').value='';$('cfType').value='cheque';$('cfDate').value=auj().slice(0,8)+'01';$('cfTit').innerHTML=optTitForm('');$('cfTitN').value='';majCfLab();majTit('cf');$('cfNom').focus()};
 $('cfAnn').onclick=()=>{$('cForm').hidden=true;$('cNouv').hidden=false};
 $('cfOk').onclick=async()=>{
   const nom=$('cfNom').value.trim().slice(0,40),ty=$('cfType').value,v=$('cfSolde').value.trim()?cents($('cfSolde').value):0;
   if(!nom){toast(tr('Donne un nom au compte.'));$('cfNom').focus();return}
   if(isNaN(v)){toast(tr('Entre un solde valide, par exemple 1250,00.'));return}
   const dd=/^\d{4}-\d{2}-\d{2}$/.test($('cfDate').value)&&$('cfDate').value<=auj()?$('cfDate').value:auj();
+  const qui=lireTit('cf');if(!qui)return;
   const c={id:'k'+Date.now().toString(36),nom,type:ty,genre:TYPCPT[ty][1],ajust:[{date:dd,ts:tsAjust(dd),montant:Math.abs(v)}]};
-  try{await sauverCpts([...st.cpts,c]);$('cForm').hidden=true;$('cNouv').hidden=false;toast(tr`Compte « ${nom} » ajouté.`)}catch(e){if(e?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
+  try{const tit=await qui();if(tit)c.tit=tit;await sauverCpts([...st.cpts,c]);$('cForm').hidden=true;$('cNouv').hidden=false;toast(tr`Compte « ${nom} » ajouté.`)}catch(e){if(e?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 };
 $('cGroupes').addEventListener('click',e=>{const b=e.target.closest('[data-cpt]');if(b){location.hash='compte='+b.dataset.cpt;return}
   const f=e.target.closest('[data-fam]');if(!f)return;const k=f.dataset.fam,ferme=f.getAttribute('aria-expanded')==='true';
   f.setAttribute('aria-expanded',String(!ferme));$('fam-'+k).hidden=ferme;
   try{localStorage.setItem('boussole-cpt-plis',JSON.stringify([...famPlis().filter(x=>x!==k),...(ferme?[k]:[])]))}catch(e){}});
 function ligneCpt(c){const ty=typeDe(c),v=soldeAu(c,auj()),p=soldeAu(c,finMois(moisDecal(moisCour(),-1)));const d=v!=null&&p!=null?v-p:null;
-  const sous=FAMCPT.some(f=>f.types[0]===ty)||c.nom.trim().toLowerCase()===TYPCPT[ty][0].toLowerCase()?'':TYPCPT[ty][0];
+  const typ=FAMCPT.some(f=>f.types[0]===ty)||c.nom.trim().toLowerCase()===TYPCPT[ty][0].toLowerCase()?'':TYPCPT[ty][0],sous=[typ,titulaire(c)?.nom].filter(Boolean).join(' · ');
   return `<button class="cptl" data-cpt="${esc(c.id)}"><span class="txt"><b>${esc(c.nom)}</b>${sous?`<em>${esc(sous)}</em>`:''}</span><span class="amt">${v==null?'—':$$(v)}${d?tr`<small>${d>0?'+':'−'}${$$(Math.abs(d))} ce mois-ci</small>`:''}</span><span class="chev" aria-hidden="true">›</span></button>`}
 function familleCpt(f,plis){
   const l=st.cpts.filter(c=>f.types.includes(typeDe(c)));if(!l.length)return '';
@@ -4270,14 +4335,14 @@ function rendreCompte(c){
   const aj=ajustsDe(c).pop(),aj0=ajustsDe(c)[0];
   const avant=aj0?ops.filter(t=>t.date<aj0.date||(t.date===aj0.date&&aj0.ts&&(t.cree||'')<=aj0.ts)):[];
   let h=tr`<div class="band"><div class="wrap"><a class="retour" href="#comptes">‹ Tous les comptes</a>
-    <div class="hero" style="align-items:start"><div><div class="lab">${esc(TYPCPT[ty][0])}</div><h2 style="font-size:24px;margin:2px 0 0">${esc(c.nom)}</h2>
+    <div class="hero" style="align-items:start"><div><div class="lab">${esc([TYPCPT[ty][0],titulaire(c)?.nom].filter(Boolean).join(' · '))}</div><h2 style="font-size:24px;margin:2px 0 0">${esc(c.nom)}</h2>
     <div class="big num${v<0?' neg':''}" style="font-size:clamp(40px,8vw,68px)">${v==null?'—':$$(v)}</div>
     <div class="cap">${dette?tr('Montant dû aujourd\'hui.'):tr('Solde aujourd\'hui.')}${aj?tr` ${ajustsDe(c).length>1?tr('Dernier ajustement'):tr('Solde de départ')} le ${dateLongue(aj.date)}.`:''}</div>${avant.length?tr`<div class="cap" style="margin-top:6px"><b>${avant.length} opération${avant.length>1?'s':''}</b> datée${avant.length>1?'s':''} avant le solde de départ (${dateLongue(aj0.date)}) ${avant.length>1?tr('ne sont pas comptées'):tr('n\'est pas comptée')}. Pour ${avant.length>1?'les':tr('l\'')}inclure, touche Modifier et change la date du solde de départ.</div>`:''}</div>
     <div><div class="leg"><span>Solde sur 12 mois</span></div><div id="cHist" class="chart"></div></div></div></div></div>
     <div class="wrap" style="padding-block:20px">
     <div class="acts"><button class="btn2" data-ca="ajust">Ajuster le solde</button><button class="btn2" data-ca="modif">Modifier</button><button class="btn2" data-ca="defaut">${cptDefaut()===c.id?tr('✓ Compte par défaut'):tr('Utiliser par défaut')}</button></div>`;
   if(cEdit==='ajust')h+=tr`<div class="formc"><label>${dette?tr('Montant dû'):tr('Solde')} selon ta banque ($)<input inputmode="decimal" id="caVal" value="${v!=null?String(Math.abs(v)/100).replace('.',VIR):''}" autocomplete="off"></label><label>En date du<input type="date" id="caDate" value="${auj()}" max="${auj()}"></label><div class="acts"><button class="btn" data-ca="ajustOk">Enregistrer le solde</button><button class="btn2" data-ca="fermer">Annuler</button></div></div>`;
-  if(cEdit==='modif')h+=tr`<div class="formc"><label>Nom<input type="text" id="caNom" maxlength="40" value="${esc(c.nom)}"></label><label>Type<select id="caType">${$('cfType').innerHTML}</select></label><label>${dette?tr('Montant dû au départ'):tr('Solde de départ')} ($)<input inputmode="decimal" id="caDep" value="${aj0?String(Math.abs(aj0.montant)/100).replace('.',VIR):'0'}" autocomplete="off"></label><label>En date du<input type="date" id="caDepD" value="${aj0?aj0.date:auj()}" max="${auj()}"></label><div class="acts"><button class="btn" data-ca="modifOk">Enregistrer</button><button class="btn2" data-ca="fermer">Annuler</button><button class="btn2" data-ca="suppr" style="color:var(--redink)">Supprimer le compte</button></div></div>`;
+  if(cEdit==='modif')h+=tr`<div class="formc"><label>Nom<input type="text" id="caNom" maxlength="40" value="${esc(c.nom)}"></label><label>Type<select id="caType">${$('cfType').innerHTML}</select></label><label id="caTitL">Titulaire<select id="caTit">${optTitForm(titulaire(c)?.id||'')}</select></label><label id="caTitNL" hidden>Nom de la personne<input type="text" id="caTitN" maxlength="30" autocomplete="off"></label><label>${dette?tr('Montant dû au départ'):tr('Solde de départ')} ($)<input inputmode="decimal" id="caDep" value="${aj0?String(Math.abs(aj0.montant)/100).replace('.',VIR):'0'}" autocomplete="off"></label><label>En date du<input type="date" id="caDepD" value="${aj0?aj0.date:auj()}" max="${auj()}"></label><div class="acts"><button class="btn" data-ca="modifOk">Enregistrer</button><button class="btn2" data-ca="fermer">Annuler</button><button class="btn2" data-ca="suppr" style="color:var(--redink)">Supprimer le compte</button></div></div>`;
   h+=tr`<h2 style="margin-top:24px">Opérations du compte</h2><div id="cOps">`;
   let jour='';for(const x of ops.slice(0,150)){
     if(x.date!==jour){jour=x.date;h+=`<h3>${esc(dateLongue(x.date))}</h3>`}
@@ -4286,12 +4351,13 @@ function rendreCompte(c){
   h+=ops.length?(ops.length>150?tr`<p class="cap">Les 150 plus récentes sont affichées.</p>`:''):tr('<p class="vide">Aucune opération rattachée à ce compte. Choisis-le dans la saisie (bouton +) pour suivre son solde.</p>');
   h+='</div></div>';
   $('cDetail').innerHTML=h;
-  if(cEdit==='modif')$('caType').value=ty;
+  if(cEdit==='modif'){$('caType').value=ty;majTit('ca')}
   const rows=[];for(let k=-11;k<=0;k++){const mm=moisDecal(moisCour(),k),x=soldeA(c,mm);if(x!=null)rows.push([mm,x])}
   graph.cpt=rows;dessinerCpt();
 }
 function dateLongue(d){const dt=new Date(+d.slice(0,4),+d.slice(5,7)-1,+d.slice(8,10));return dt.toLocaleDateString(LOC,{weekday:'long',day:'numeric',month:'long',year:dt.getFullYear()===+auj().slice(0,4)?undefined:'numeric'})}
 function dessinerCpt(){const el=$('cHist');if(el&&graph.cpt)dessinerVN(el,graph.cpt)}
+$('cDetail').addEventListener('change',e=>{if(e.target.id==='caType'||e.target.id==='caTit')majTit('ca',e.target.id==='caTit')});
 $('cDetail').addEventListener('click',async e=>{
   const op=e.target.closest('.op');if(op){ouvrir(op.dataset.id);return}
   const b=e.target.closest('[data-ca]');if(!b)return;const a=b.dataset.ca,c=cptDe(st.cptSel);if(!c)return;
@@ -4306,7 +4372,8 @@ $('cDetail').addEventListener('click',async e=>{
     if(a==='modifOk'){const nom=$('caNom').value.trim().slice(0,40)||c.nom,ty=$('caType').value,dv=cents($('caDep').value||'0');if(isNaN(dv)){toast(tr('Entre un solde de départ valide.'));return}
       const dd=/^\d{4}-\d{2}-\d{2}$/.test($('caDepD').value)&&$('caDepD').value<=auj()?$('caDepD').value:auj();
       const l=ajustsDe(c),a0=l[0],reste=l.slice(1).filter(x=>x.date>dd);const nv=[{date:dd,ts:a0&&a0.date===dd?a0.ts||'':tsAjust(dd),montant:Math.abs(dv)},...reste];
-      await sauverCpts(st.cpts.map(x=>x.id===c.id?{...x,nom,type:ty,genre:TYPCPT[ty][1],ajust:nv}:x));cEdit=null;rendreComptes();toast(tr('Compte modifié.'))}
+      const qui=lireTit('ca');if(!qui)return;const tit=await qui();
+      await sauverCpts(st.cpts.map(x=>x.id===c.id?{...x,nom,type:ty,genre:TYPCPT[ty][1],ajust:nv,...(tit||x.tit?{tit}:{})}:x));cEdit=null;rendreComptes();toast(tr('Compte modifié.'))}
     if(a==='suppr'){const old=st.cpts;await sauverCpts(st.cpts.filter(x=>x.id!==c.id));cEdit=null;location.hash='comptes';toast(tr`Compte « ${c.nom} » supprimé. Ses opérations restent dans ton budget.`,async()=>{await sauverCpts(old)})}
   }catch(err){if(err?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 });
@@ -4927,7 +4994,20 @@ rendreRpForm();
 
 
 /* ---------- placements et projection (1.4) ---------- */
-const REG={celi:{nom:tr('CELI'),an:{2026:700000},txt:tr('7 000 $ de nouveaux droits en 2026 (plus tes droits inutilisés des années passées).')},reer:{nom:tr('REER'),an:{2026:3381000},txt:tr('18 % de ton revenu gagné de l\'an dernier, au plus 33 810 $ pour 2026. Les cotisations des 60 premiers jours de l\'année suivante comptent aussi.')},celiapp:{nom:tr('CELIAPP'),an:{2026:800000},txt:tr('8 000 $ par année, au plus 40 000 $ à vie, pour l\'achat d\'une première propriété.')}};
+const REG={
+  celi:{nom:tr('CELI'),an:{2026:700000,2027:750000},txt:(p,an)=>tr`${$$(p)} de nouveaux droits en ${an} (plus les droits inutilisés des années passées).`},
+  reer:{nom:tr('REER'),an:{2026:3381000,2027:3539000},txt:(p,an)=>tr`18 % du revenu gagné de l'an dernier, au plus ${$$(p)} pour ${an}. Les cotisations des 60 premiers jours de l'année suivante comptent aussi.`},
+  celiapp:{nom:tr('CELIAPP'),an:{2026:800000,2027:800000},txt:p=>tr`${$$(p)} par année, plus jusqu'à 8 000 $ de droits inutilisés reportés, au plus 40 000 $ à vie, pour l'achat d'une première propriété.`}};
+const droitsDe=(p,an)=>p?(p.droits?.an===an?p.droits:{}):(st.plc?.an===an&&st.plc.droits||{});
+/* un groupe par personne qui a ce type de compte ou des droits inscrits, puis les comptes sans titulaire. Sans personne dans le budget : un seul groupe, comparé au plafond */
+function groupesReg(ty,an){
+  const P=personnes();
+  return [...P,null].map(p=>{
+    const cs=st.cpts.filter(c=>typeDe(c)===ty&&titulaire(c)===p),{c,r}=cotisations(cs.map(x=>x.id),an),droit=droitsDe(p,an)[ty]??null;
+    const plaf=droit??(p||!P.length?REG[ty].an[an]??null:null);
+    return {p,cs,c,r,droit,plaf,reste:plaf!=null?plaf-c:null,solde:cs.reduce((s,x)=>s+(soldeAu(x,auj())||0),0)};
+  }).filter(g=>g.cs.length||(g.p?g.droit!=null:!P.length));
+}
 let pHz=10;try{pHz=+localStorage.getItem('boussole-phz')||10}catch(e){}
 function cotisations(ids,an){let c=0,r=0;const p=an+'-';for(const [,t] of txComptes()){if(typeof t.date!=='string'||!t.date.startsWith(p))continue;const m=Math.round(+t.montant||0);if(ids.includes(t.vers)&&(t.type==='epa'||t.type==='vir'))c+=m;else if(ids.includes(t.compte)&&t.type!=='rev')r+=m}return {c,r}}
 function epargneMoyenne(){const m0=moisCour();let s=0;for(let k=1;k<=3;k++){const m=moisDecal(m0,-k);for(const t of epaTx())if(typeof t.date==='string'&&t.date.startsWith(m))s+=Math.round(+t.montant||0)}return Math.round(s/3)}
@@ -4947,17 +5027,70 @@ function rendrePlacements(){
   $('pNote').textContent=(P.epm==null?tr('L\'épargne par mois est la moyenne de tes 3 derniers mois. '):'')+tr('Projection indicative avec un rendement constant, avant impôt et sans tenir compte de l\'inflation. Ce n\'est pas un conseil financier.')+(st.cpts.length?'':tr(' Ajoute tes comptes pour partir de ta vraie valeur nette.'));
   // comptes enregistrés
   $('pAn').textContent=an;
-  const dr=P.an===an?(P.droits||{}):{};
+  const seul=!personnes().length;
   $('pReg').innerHTML=Object.entries(REG).map(([ty,R])=>{
-    const cs=st.cpts.filter(c=>typeDe(c)===ty),ids=cs.map(c=>c.id),solde=cs.reduce((s,c)=>s+(soldeAu(c,auj())||0),0),{c,r}=cotisations(ids,an);
-    const droit=dr[ty]!=null?+dr[ty]:null,plaf=droit??R.an[an]??null,reste=plaf!=null?plaf-c:null,pc=plaf?Math.min(100,c/plaf*100):0;
-    return `<div class="regc"><h3><span>${R.nom}</span><span class="amt">${cs.length?$$(solde):''}</span></h3>
-      ${cs.length?`<div class="cap" style="margin-top:2px">${cs.map(x=>esc(x.nom)).join(', ')}</div>`:tr`<div class="cap" style="margin-top:2px">Aucun compte ${R.nom}. <a href="#comptes" style="color:var(--ink)">Ajoute-le dans Comptes</a> pour suivre tes cotisations.</div>`}
-      ${plaf!=null?tr`<div class="jauge"><i class="${reste<0?'o':''}" style="width:${pc}%"></i></div>
-      <div class="cap" style="margin-top:0">Cotisé en ${an} : <b>${$$(c)}</b> sur ${$$(plaf)}${droit!=null?tr(' (tes droits)'):tr(' (plafond de l\'année)')}. ${reste<0?tr`<b style="color:var(--redink)">Dépassement de ${$$(-reste)} : vérifie tes droits, l'ARC impose une pénalité de 1 % par mois.</b>`:tr`Il te reste ${$$(reste)}.`}${r&&ty==='celi'?tr` Retraits cette année : ${$$(r)} (ils redonnent des droits l'an prochain).`:''}</div>`:''}
-      <div class="cap">${R.txt}</div></div>`}).join('')+tr`<p class="cap">Les cotisations sont les épargnes et virements inscrits « vers » ce compte.</p>`;
-  if(document.activeElement?.closest?.('#pDroitsD')==null)for(const [i,k] of [['pdCeli','celi'],['pdReer','reer'],['pdCapp','celiapp']])$(i).value=dr[k]!=null?String(dr[k]/100).replace('.',VIR):'';
+    const G=groupesReg(ty,an),cs=G.flatMap(g=>g.cs),plafAn=R.an[an];
+    return `<div class="regc"><h3><span>${R.nom}</span><span class="amt">${cs.length?$$(cs.reduce((s,c)=>s+(soldeAu(c,auj())||0),0)):''}</span></h3>
+      ${cs.length?'':tr`<div class="cap" style="margin-top:2px">Aucun compte ${R.nom}. <a href="#comptes" style="color:var(--ink)">Ajoute-le dans Comptes</a> pour suivre tes cotisations.</div>`}
+      ${G.map(g=>htmlGroupeReg(g,ty,an,seul)).join('')}
+      ${plafAn?`<div class="cap">${R.txt(plafAn,an)}</div>`:''}</div>`}).join('')+tr`<p class="cap">Les cotisations sont les épargnes et virements inscrits « vers » ce compte.</p>`;
+  rendreTit();
+  if(document.activeElement?.closest?.('#pDroitsD')==null)remplirDroits();
 }
+function htmlGroupeReg({p,cs,c,r,droit,plaf,reste,solde},ty,an,seul){
+  const vieux=p?p.droits:st.plc?.droits&&{...st.plc.droits,an:st.plc.an},noms=cs.map(x=>esc(x.nom)).join(', ');
+  let h=seul?(noms?`<div class="cap" style="margin-top:2px">${noms}</div>`:''):`<div class="regp"><div class="regh"><b>${p?esc(p.nom):tr('Sans titulaire')}</b><span class="amt">${cs.length?$$(solde):''}</span></div>${noms?`<div class="cap" style="margin-top:0">${noms}</div>`:''}`;
+  if(plaf!=null)h+=tr`<div class="jauge"><i class="${reste<0?'o':''}" style="width:${plaf?Math.min(100,c/plaf*100):0}%"></i></div>
+      <div class="cap" style="margin-top:0">Cotisé en ${an} : <b>${$$(c)}</b> sur ${$$(plaf)}${droit!=null?tr(' (droits inscrits)'):tr(' (plafond de l\'année)')}. ${reste<0?tr`<b style="color:var(--redink)">Dépassement de ${$$(-reste)} : vérifie les droits, l'ARC impose une pénalité de 1 % par mois.</b>`:p?tr`<b>Reste ${$$(reste)}.</b>`:tr`Il te reste ${$$(reste)}.`}${r&&ty==='celi'?tr` Retraits cette année : ${$$(r)} (ils redonnent des droits l'an prochain).`:''}</div>`;
+  else if(!seul)h+=tr`<div class="cap" style="margin-top:0">Cotisé en ${an} : <b>${$$(c)}</b>. Choisis le titulaire pour voir ce qu'il reste à cotiser.</div>`;
+  if(droit==null&&vieux?.[ty]!=null&&vieux.an<an)h+=tr`<div class="cap">Droits inscrits pour ${vieux.an} : à mettre à jour pour ${an}.</div>`;
+  if(!seul)h+=(p?droit==null?tr`<button class="mini" data-pdr="${esc(p.id)}">Entrer ses droits</button>`:'':tr('<button class="mini" data-ptit>Choisir le titulaire</button>'))+'</div>';
+  return h;
+}
+/* personnes du budget et titulaire de chaque compte ; force = après un ajout ou un retrait */
+function rendreTit(force){
+  if(!force&&document.activeElement?.closest?.('#pTit'))return;
+  const P=personnes(),l=st.cpts.filter(c=>TYPTIT.includes(typeDe(c)));
+  $('pTit').innerHTML=tr`<h3>Personnes</h3>`+P.map(p=>tr`<div class="titl"><input type="text" maxlength="30" data-pnom="${esc(p.id)}" value="${esc(p.nom)}" aria-label="Nom de la personne"><button class="del" data-psup="${esc(p.id)}" aria-label="Retirer ${esc(p.nom)}">×</button></div>`).join('')
+    +tr`<div class="titl"><input type="text" id="pNouvP" maxlength="30" autocomplete="off" placeholder="Prénom" aria-label="Nouvelle personne"><button class="btn2" id="pAjP">Ajouter</button></div>`
+    +(P.length&&l.length?tr`<h3>Titulaire de chaque compte</h3>`+l.map(c=>`<label class="titl"><span>${esc(c.nom)}<small>${TYPCPT[typeDe(c)][0]}</small></span><select data-ptc="${esc(c.id)}">${optTit(titulaire(c)?.id||'')}</select></label>`).join(''):'');
+}
+const echecPlc=err=>{if(err?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))};
+async function ajouterPersPage(){
+  const nom=$('pNouvP').value.trim();if(!nom){toast(tr('Entre le nom de la personne.'));$('pNouvP').focus();return}
+  try{await ajouterPers(nom);rendreTit(1);remplirDroits();$('pNouvP').focus()}catch(err){echecPlc(err)}
+}
+$('pTit').addEventListener('click',async e=>{
+  if(e.target.closest('#pAjP')){ajouterPersPage();return}
+  const id=e.target.closest('[data-psup]')?.dataset.psup;if(!id)return;const p=personnes().find(x=>x.id===id);if(!p)return;const rang=personnes().indexOf(p);
+  try{await sauverPlc({...st.plc,personnes:personnes().filter(x=>x.id!==id)});rendreTit(1);remplirDroits();
+    toast(tr`${p.nom} retiré de la liste. Ses comptes restent, sans titulaire.`,async()=>{try{await sauverPlc({...st.plc,personnes:[...personnes().slice(0,rang),p,...personnes().slice(rang)]});rendreTit(1);remplirDroits()}catch(err){echecPlc(err)}})}catch(err){echecPlc(err)}
+});
+$('pTit').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pNouvP'){e.preventDefault();ajouterPersPage()}});
+$('pTit').addEventListener('change',async e=>{
+  const {pnom,ptc}=e.target.dataset,v=e.target.value.trim();
+  try{
+    if(ptc)await sauverCpts(st.cpts.map(c=>c.id===ptc?{...c,tit:v}:c));
+    if(pnom){const p=personnes().find(x=>x.id===pnom);if(!p)return;if(!v){e.target.value=p.nom;return}
+      await sauverPlc({...st.plc,personnes:personnes().map(x=>x.id===pnom?{...x,nom:v}:x)});
+      for(const o of $('pTit').querySelectorAll('option'))if(o.value===pnom)o.textContent=v; // sans tout redessiner : le toucher en cours serait perdu
+      remplirDroits()}
+  }catch(err){echecPlc(err)}
+});
+$('pReg').addEventListener('click',e=>{
+  const d=e.target.closest('[data-pdr]'),t=e.target.closest('[data-ptit]');if(!d&&!t)return;const b=$(d?'pDroitsD':'pTitD');b.open=true;
+  if(d){$('pdQui').value=d.dataset.pdr;remplirDroits()}
+  b.scrollIntoView({block:'start'});b.querySelector(d?'#pdCeli':'select,input')?.focus({preventScroll:true});
+});
+/* formulaire des droits : ceux de la personne choisie, ou du budget s'il n'y a personne */
+function remplirDroits(){
+  const an=+auj().slice(0,4),P=personnes(),s=$('pdQui'),v=s.value,sans=Object.keys(droitsDe(null,an)).length;
+  $('pdQuiL').hidden=!P.length;
+  s.innerHTML=P.map(p=>`<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join('')+(sans?tr('<option value="">Sans titulaire</option>'):'');
+  s.value=[...s.options].some(o=>o.value===v)&&v?v:P[0]?.id||'';valeursDroits();
+}
+function valeursDroits(){const dr=droitsDe(personnes().find(p=>p.id===$('pdQui').value)||null,+auj().slice(0,4));for(const [i,k] of [['pdCeli','celi'],['pdReer','reer'],['pdCapp','celiapp']])$(i).value=dr[k]!=null?String(dr[k]/100).replace('.',VIR):''}
+$('pdQui').addEventListener('change',valeursDroits);
 function dessinerProj(rows){
   const el=$('pChart');const W=Math.max(260,el.clientWidth||400),H=200,l=8,r=8,tp=22,b=22,ih=H-tp-b,iw=W-l-r,n=rows.length;
   const mx=Math.max(1,...rows.map(x=>x.fv),...rows.map(x=>x.verse)),mn=Math.min(0,...rows.map(x=>x.verse),...rows.map(x=>x.fv));const sp=mx-mn||1;
@@ -4979,7 +5112,8 @@ $('pdOk').onclick=async()=>{
   const d={celi:lire('pdCeli'),reer:lire('pdReer'),celiapp:lire('pdCapp')};
   if(Object.values(d).some(v=>Number.isNaN(v))){toast(tr('Entre des montants valides, par exemple 7000.'));return}
   const droits={};for(const [k,v] of Object.entries(d))if(v!=null)droits[k]=v;
-  try{await sauverPlc({...(st.plc||{}),droits,an:+auj().slice(0,4)});$('pDroitsD').open=false;toast(tr('Droits de cotisation enregistrés.'))}catch(err){if(err?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
+  const an=+auj().slice(0,4),qui=$('pdQui').value;
+  try{await sauverPlc(qui?{...st.plc,personnes:personnes().map(p=>p.id===qui?{...p,droits:{an,...droits}}:p)}:{...(st.plc||{}),droits,an});$('pDroitsD').open=false;toast(tr('Droits de cotisation enregistrés.'))}catch(err){if(err?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 };
 
 
@@ -5002,7 +5136,7 @@ function donneesRapport(){
   const an=st.an,mo=rrType==='mois'?st.mo:null,l=txPeriode(an,mo),lb=dansBudget(l),t=totauxBudget(l),k=mo?1:12,ho=bilanHors(l);
   const parT=ty=>{const m=new Map();for(const x of lb)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].map(([id,v])=>({id,nom:nomCat(id),v,b:ty==='dep'?(catDe(id)?.plafond||0)*k:0})).sort((a,b)=>b.v-a.v)};
   const pref=mo?an+'-'+pad(mo)+'-':an+'-';
-  const reg=['celi','reer','celiapp'].map(ty=>{const ids=st.cpts.filter(c=>typeDe(c)===ty).map(c=>c.id);let v=0;for(const [,x] of txComptes())if(typeof x.date==='string'&&x.date.startsWith(pref)&&ids.includes(x.vers)&&(x.type==='epa'||x.type==='vir'))v+=Math.round(+x.montant||0);return {nom:{celi:tr('CELI'),reer:tr('REER'),celiapp:tr('CELIAPP')}[ty],v,n:ids.length}});
+  const reg=['celi','reer','celiapp'].flatMap(ty=>[...personnes(),null].map(p=>{const ids=st.cpts.filter(c=>typeDe(c)===ty&&titulaire(c)===p).map(c=>c.id);let v=0;for(const [,x] of txComptes())if(typeof x.date==='string'&&x.date.startsWith(pref)&&ids.includes(x.vers)&&(x.type==='epa'||x.type==='vir'))v+=Math.round(+x.montant||0);return {nom:REG[ty].nom+(p?' · '+p.nom:''),v,n:ids.length}}));
   const tg=new Map();for(const x of l)if(x.type==='dep')for(const g of x.tags||[])tg.set(g,(tg.get(g)||0)+Math.round(+x.montant||0));
   const ops=mo?[...l].filter(x=>x.type!=='vir').sort((a,b)=>a.date.localeCompare(b.date)):lb.filter(x=>x.type==='dep').sort((a,b)=>b.montant-a.montant).slice(0,20);
   const d=new Date(),dep=parT('dep');
@@ -5168,7 +5302,7 @@ const AITOOLS=[
  {name:'comptes_et_objectifs',description:'Soldes des comptes, valeur nette, objectifs d\'épargne et cotisations CELI, REER, CELIAPP de l\'année.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),v=valeurA(moisCour());return {valeur_nette:d$(v.v),actifs:d$(v.a),dettes:d$(v.d),comptes:st.cpts.map(c=>({nom:c.nom,type:TYPCPT[typeDe(c)]?.[0],solde:soldeAu(c,a)==null?null:d$(soldeAu(c,a))})),
     objectifs:st.objs.map(o=>({nom:o.nom,cible:d$(o.cible),epargne:d$(epargneObj(o)),date_visee:o.date||null})),
-    cotisations:['celi','reer','celiapp'].map(ty=>{const ids=st.cpts.filter(c=>typeDe(c)===ty).map(c=>c.id);return {compte:ty.toUpperCase(),cotise_cette_annee:d$(cotisations(ids,+a.slice(0,4)).c)}})}}}
+    cotisations:['celi','reer','celiapp'].flatMap(ty=>groupesReg(ty,+a.slice(0,4)).map(g=>({compte:ty.toUpperCase(),titulaire:g.p?.nom||null,cotise_cette_annee:d$(g.c),reste_a_cotiser:g.reste==null?null:d$(g.reste),limite:g.droit!=null?'droits inscrits':g.plaf!=null?'plafond de l\'année':null})))}}}
 ];
 const AIINSTR=`Tu es l'assistant budgétaire d'Horizon, une appli personnelle de budget et d'épargne au Québec. Réponds en ${EN?'anglais simple':'français québécois simple, en tutoyant'}, de façon brève et concrète : quelques phrases ou une courte liste à puces, avec les montants importants en **gras**.
 Consulte toujours les outils avant de donner un chiffre ; n'invente jamais de montant. Montants en dollars canadiens, au format ${EN?'$1,234.56':'1 234,56 $'}.

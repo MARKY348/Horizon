@@ -32,7 +32,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
     v(JSON.stringify(f) === JSON.stringify(['Chèques | 4 comptes | 13 568,28 $ | abdf', 'Épargne | 1 compte | 500 $ | g', 'Placements | 2 comptes | 16 590,36 $ | ce', 'Cartes de crédit | 1 compte | 1 305,04 $ | h']), 'chaque compte dans sa famille, avec le bon total ' + JSON.stringify(f));
     v(await p.$$eval('.cptl .txt em', x => x.map(y => y.textContent).join()) === 'CELI', 'le type est écrit seulement quand il ajoute quelque chose');
     v(await large(p), 'aucun débordement');
-    if (process.env.PHOTO) { await p.waitForTimeout(7000); await p.screenshot({path: `${process.env.PHOTO}-${l}.png`, fullPage: true}); }
+    if (process.env.PHOTO) await p.screenshot({path: `${process.env.PHOTO}-${l}.png`, fullPage: true, style: '#toast,.fab{visibility:hidden}'});
     await p.click('[data-fam=placements]');
     v(!await p.isVisible('[data-cpt=c]') && await p.isVisible('[data-cpt=a]') && /16/.test(await p.textContent('[data-fam=placements] .amt')), 'une famille repliée garde son total visible');
     await p.reload(); await p.waitForTimeout(500);

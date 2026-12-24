@@ -318,11 +318,10 @@ body.commun header{border-bottom:3px solid var(--red)}
 .espSel{appearance:none;-webkit-appearance:none;font:600 15px Inter,sans-serif;min-height:40px;max-width:min(52vw,260px);padding:0 30px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%238a96a1' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 11px center/11px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;cursor:pointer}
 body.commun .espSel{border-color:var(--red);border-width:2px}
 #menu .espm{border-bottom:1px solid var(--line);padding:0 0 10px;margin-bottom:6px}
-#menu .espm .lab{display:block;padding:4px 14px 6px}
-#menu .espm button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 14px;border-radius:10px;min-height:44px;font-weight:500}
-#menu .espm button[aria-current=true]{background:var(--panel);font-weight:600}
-#menu .espm button i{width:9px;height:9px;border-radius:50%;border:2px solid var(--mute);flex:none}
-#menu .espm button[aria-current=true] i{background:var(--red);border-color:var(--red)}
+#menu .espm [data-esp]{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 14px;border-radius:10px;min-height:44px;font-weight:500}
+#menu .espm [data-esp][aria-current=true]{background:var(--panel);font-weight:600}
+#menu .espm [data-esp] i{width:9px;height:9px;border-radius:50%;border:2px solid var(--mute);flex:none}
+#menu .espm [data-esp][aria-current=true] i{background:var(--red);border-color:var(--red)}
 #menu .espm .gerer{color:var(--mute);font-weight:500;font-size:14px}
 .bud{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
 .bud .haut{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -437,8 +436,33 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 
 /* menu 1.6 */
 #menu{width:272px;padding:14px 12px 24px;gap:2px}
-#menu .mg{font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--mute);padding:16px 14px 6px}
-#menu .mg:first-of-type{padding-top:6px}
+#menu .mg{display:flex;align-items:center;gap:10px;flex:none;width:100%;min-height:44px;margin-top:6px;padding:8px 14px;border:0;border-radius:10px;background:none;text-align:left;color:var(--mute);font-size:11.5px;font-weight:600;letter-spacing:.07em;text-transform:uppercase}
+#menu button.mg:hover{background:var(--soft)}
+#menu .mg>span{flex:none}
+#menu .mg em{flex:1;min-width:0;text-align:right;font:600 13px Inter,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#menu .mg .chev{flex:none;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+#menu .mg[aria-expanded=false] .chev{transform:translateX(-2px) rotate(-45deg)}
+#menu .ms{display:flex;flex-direction:column;gap:2px;flex:none}
+#menu .ms[hidden]{display:none}
+#menu .espm .mg{margin-top:0}
+#mFav{flex:none;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:4px}
+#mFav .mg{margin-top:0;padding-right:4px;justify-content:space-between}
+#mFav .mg button{min-height:44px;padding:0 10px;border:0;border-radius:10px;background:none;color:var(--ink);font:600 13px Inter,sans-serif;letter-spacing:0;text-transform:none}
+#mFav .mg button:hover,#mFav .fvide:hover,#mFav .fvl button:not(:disabled):hover{background:var(--soft)}
+#mFav .fvide{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 10px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left}
+#mFav .fvide .st{width:36px;text-align:center}
+#mFav .fvide .cap{display:block;margin:0;font-size:12.5px;line-height:1.3}
+#mFav .st{flex:none;font-size:20px;line-height:1}
+#mFav p{margin:0 14px 8px;font-size:13px}
+#mFav .fvl{display:flex}
+#mFav .fvl button{min-height:44px;border:0;border-radius:10px;background:none;color:var(--ink)}
+#mFav .fvl .fvs{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:4px 12px;text-align:left;font-weight:600}
+#mFav .fvl .fvs[aria-pressed=true] .st{color:var(--redink)}
+#mFav .fvl .fvs[aria-pressed=false]{font-weight:500}
+#mFav .fvl .fvm{flex:none;width:36px;padding:0}
+#mFav .fvl .fvm:disabled{opacity:.3}
+#menu.ed>:not(#mFav){display:none}
+#menu.ed #mFav{border:0}
 #menu a{flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;padding:8px 10px;min-height:52px;border-radius:12px;position:relative}
 #menu a .mi{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
 #menu a .mi svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
@@ -632,7 +656,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.25.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.26.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -672,26 +696,38 @@ body.lot .fab,body.lot .fab2{display:none}
   <button class="lien" id="chOut" type="button" style="margin-top:10px">Se déconnecter</button>
 </div></div>
 <nav id="menu" aria-label="Pages" hidden>
-  <div class="espm" id="espMenu" hidden></div>
-  <div class="mg">Au quotidien</div>
-  <a href="#accueil" id="n-accueil"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="mt"><b>Accueil</b><span>Résumé de tout</span></span></a>
-  <a href="#mois" id="n-mois"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Mois</b><span>Disponible et opérations</span></span></a>
-  <a href="#calendrier" id="n-calendrier"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1"/><circle cx="12" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg></span><span class="mt"><b>Calendrier</b><span>Jour par jour</span></span></a>
-  <a href="#recurrentes" id="n-recurrentes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><span class="mt"><b>Récurrentes</b><span>Factures, paies, abonnements</span></span></a>
-  <a href="#importer" id="n-importer"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></span><span class="mt"><b>Importer</b><span>Relevé bancaire PDF ou CSV</span></span></a>
-  <a href="#assistant" id="n-assistant"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="mt"><b>Assistant</b><span>Pose tes questions</span></span></a>
-  <div class="mg">Bilans</div>
-  <a href="#annee" id="n-annee"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mt"><b>Année</b><span>Mois par mois</span></span></a>
-  <a href="#rapports" id="n-rapports"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="mt"><b>Rapports</b><span>Bilans en PDF</span></span></a>
-  <div class="mg">Avenir</div>
-  <a href="#epargne" id="n-epargne"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mt"><b>Épargne</b><span>Objectifs</span></span></a>
-  <a href="#placements" id="n-placements"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="mt"><b>Placements</b><span>CELI, REER, projection</span></span></a>
-  <a href="#comptes" id="n-comptes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="mt"><b>Comptes</b><span>Soldes par compte</span></span></a>
-  <a href="#emprunts" id="n-emprunts"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/></svg></span><span class="mt"><b>Emprunts</b><span>Auto, prêts, versements</span></span></a>
-  <div class="mg">Horizon</div>
-  <a href="#budgets" id="n-budgets"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/></svg></span><span class="mt"><b>Budgets</b><span>Catégories, montants, partage</span></span></a>
-  <a href="#categories" id="n-categories"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mt"><b>Réglages</b><span>Compte, apparence, rappels</span></span></a>
-  <a href="#nouveautes" id="n-nouveautes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt"><b>Nouveautés</b><span>Historique des versions</span></span></a>
+  <div id="mFav"></div>
+  <div class="espm" id="espMenu" hidden>
+    <button type="button" class="mg" data-sec="budget" aria-expanded="true" aria-controls="ms-budget"><span>Budget affiché</span><em></em><i class="chev" aria-hidden="true"></i></button>
+    <div class="ms" id="ms-budget"></div>
+  </div>
+  <button type="button" class="mg" data-sec="quotidien" aria-expanded="true" aria-controls="ms-quotidien"><span>Au quotidien</span><em></em><i class="chev" aria-hidden="true"></i></button>
+  <div class="ms" id="ms-quotidien">
+    <a href="#accueil" id="n-accueil"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span><span class="mt"><b>Accueil</b><span>Résumé de tout</span></span></a>
+    <a href="#mois" id="n-mois"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="mt"><b>Mois</b><span>Disponible et opérations</span></span></a>
+    <a href="#calendrier" id="n-calendrier"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1"/><circle cx="12" cy="14.5" r="1"/><circle cx="16" cy="14.5" r="1"/></svg></span><span class="mt"><b>Calendrier</b><span>Jour par jour</span></span></a>
+    <a href="#recurrentes" id="n-recurrentes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 013-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 01-3 3H3"/></svg></span><span class="mt"><b>Récurrentes</b><span>Factures, paies, abonnements</span></span></a>
+    <a href="#importer" id="n-importer"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 16v3a2 2 0 002 2h12a2 2 0 002-2v-3"/></svg></span><span class="mt"><b>Importer</b><span>Relevé bancaire PDF ou CSV</span></span></a>
+    <a href="#assistant" id="n-assistant"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 4.9L19 9.7l-5.2 1.8L12 16.5l-1.8-5L5 9.7l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span class="mt"><b>Assistant</b><span>Pose tes questions</span></span></a>
+  </div>
+  <button type="button" class="mg" data-sec="bilans" aria-expanded="true" aria-controls="ms-bilans"><span>Bilans</span><em></em><i class="chev" aria-hidden="true"></i></button>
+  <div class="ms" id="ms-bilans">
+    <a href="#annee" id="n-annee"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="mt"><b>Année</b><span>Mois par mois</span></span></a>
+    <a href="#rapports" id="n-rapports"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg></span><span class="mt"><b>Rapports</b><span>Bilans en PDF</span></span></a>
+  </div>
+  <button type="button" class="mg" data-sec="avenir" aria-expanded="true" aria-controls="ms-avenir"><span>Avenir</span><em></em><i class="chev" aria-hidden="true"></i></button>
+  <div class="ms" id="ms-avenir">
+    <a href="#epargne" id="n-epargne"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg></span><span class="mt"><b>Épargne</b><span>Objectifs</span></span></a>
+    <a href="#placements" id="n-placements"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><span class="mt"><b>Placements</b><span>CELI, REER, projection</span></span></a>
+    <a href="#comptes" id="n-comptes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><span class="mt"><b>Comptes</b><span>Soldes par compte</span></span></a>
+    <a href="#emprunts" id="n-emprunts"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="8" cy="17.5" r="1.5"/><circle cx="16" cy="17.5" r="1.5"/></svg></span><span class="mt"><b>Emprunts</b><span>Auto, prêts, versements</span></span></a>
+  </div>
+  <button type="button" class="mg" data-sec="horizon" aria-expanded="true" aria-controls="ms-horizon"><span>Horizon</span><em></em><i class="chev" aria-hidden="true"></i></button>
+  <div class="ms" id="ms-horizon">
+    <a href="#budgets" id="n-budgets"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.8a3.5 3.5 0 010 6.4M18 14.6c2.1.8 3.5 2.8 3.5 5.4"/></svg></span><span class="mt"><b>Budgets</b><span>Catégories, montants, partage</span></span></a>
+    <a href="#categories" id="n-categories"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg></span><span class="mt"><b>Réglages</b><span>Compte, apparence, rappels</span></span></a>
+    <a href="#nouveautes" id="n-nouveautes"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span><span class="mt"><b>Nouveautés</b><span>Historique des versions</span></span></a>
+  </div>
 </nav>
 
 <main>
@@ -1173,6 +1209,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.26.0 · 24 décembre 2026</h3>
+    <ul><li>Menu ☰ : une section Favoris est toujours tout en haut. Choisis tes pages préférées et leur ordre. Elles te suivent sur ton téléphone et ton ordinateur.</li><li>Touche le titre d'une section du menu (Au quotidien, Bilans, Avenir…) pour la réduire ou l'ouvrir. Horizon s'en souvient sur cet appareil.</li></ul>
     <h3>Version 1.25.0 · 24 décembre 2026</h3>
     <ul><li>Page Comptes : tes comptes sont regroupés par famille (chèques, épargne, placements, biens, cartes de crédit, prêts). Chaque famille a sa couleur et son total.</li><li>Touche le titre d'une famille pour la replier ou l'ouvrir. Horizon s'en souvient sur cet appareil.</li></ul>
     <h3>Version 1.24.0 · 23 décembre 2026</h3>
@@ -1693,6 +1731,15 @@ body.lot .fab,body.lot .fab2{display:none}
 "Restaurer une sauvegarde":"Restore a backup",
 "Restaurer":"Restore",
 "Ce que chaque version de Horizon apporte, la plus récente en premier.":"What each version of Horizon brings, newest first.",
+"Version 1.26.0 · 24 décembre 2026":"Version 1.26.0 · December 24, 2026",
+"Menu ☰ : une section Favoris est toujours tout en haut. Choisis tes pages préférées et leur ordre. Elles te suivent sur ton téléphone et ton ordinateur.":"☰ menu: a Favourites section is always at the very top. Choose your favourite pages and their order. They follow you on your phone and your computer.",
+"Touche le titre d'une section du menu (Au quotidien, Bilans, Avenir…) pour la réduire ou l'ouvrir. Horizon s'en souvient sur cet appareil.":"Tap the title of a menu section (Day to day, Reviews, Future…) to collapse or open it. Horizon remembers it on this device.",
+"Favoris":"Favourites",
+"Modifier mes favoris":"Edit my favourites",
+"Choisir mes favoris":"Choose my favourites",
+"Tes pages préférées, toujours en haut":"Your favourite pages, always on top",
+"Touche une page pour l'ajouter ou la retirer.":"Tap a page to add or remove it.",
+"Autres pages":"Other pages",
 "Version 1.25.0 · 24 décembre 2026":"Version 1.25.0 · December 24, 2026",
 "Page Comptes : tes comptes sont regroupés par famille (chèques, épargne, placements, biens, cartes de crédit, prêts). Chaque famille a sa couleur et son total.":"Accounts page: your accounts are grouped by family (chequing, savings, investments, property, credit cards, loans). Each family has its own colour and total.",
 "Touche le titre d'une famille pour la replier ou l'ouvrir. Horizon s'en souvient sur cet appareil.":"Tap a family’s title to collapse or open it. Horizon remembers it on this device.",
@@ -2846,7 +2893,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.25.0';
+const VERSION='1.26.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -2999,7 +3046,7 @@ async function sbEntrer(u){
   uid=u.id;usr=sbUsr;sbMailU=u.email||'';db={collection:sbCol};st.mode='nuage';
   try{const e=localStorage.getItem('boussole-espace');espace=e&&/^[A-Z0-9]{16}$/.test(e)?e:'perso'}catch(e){espace='perso'}
   $('auth').hidden=true;
-  $('compteBox').hidden=false;majCompte(u);if(st.vue==='categories')majSous();
+  $('compteBox').hidden=false;majCompte(u);chargerFavs(u);if(st.vue==='categories')majSous();
   $('invSteps').innerHTML=tr('<li>La personne ouvre Horizon à la même adresse et se crée un compte.</li><li>Donne-lui le code du budget à partager (bouton Copier le code ci-dessus).</li><li>Elle choisit « J\'ai reçu un code » à sa première connexion, ou va dans le menu ☰, Budgets.</li>');
   espaces=sbEspL;espOk=true;if(!budOk(espace))garderEspace(premierBud());
   if(espace)ouvrirEspace();else montrerChoix();
@@ -3109,7 +3156,7 @@ async function demarrer(){
   try{
     const [d,u]=await Promise.all([window.claude?.use?.('db'),window.claude?.use?.('user')]);
     const id=u?await u.id():null;
-    if(d&&id){db=d;uid=id;usr=u;st.mode='nuage';try{const e=localStorage.getItem('boussole-espace');espace=e&&/^[A-Z0-9]{16}$/.test(e)?e:'perso'}catch(e){}abonnerEspaces();ouvrirEspace();return}
+    if(d&&id){db=d;uid=id;usr=u;st.mode='nuage';try{const e=localStorage.getItem('boussole-espace');espace=e&&/^[A-Z0-9]{16}$/.test(e)?e:'perso'}catch(e){}chargerFavs();abonnerEspaces();ouvrirEspace();return}
   }catch(e){}
   if(window.claude?.use){modeLocal();return}
   if(sbClient()){sbDemarrer();return}
@@ -3175,7 +3222,8 @@ function majEspace(){
   const h=l.map(x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`).join('')+tr`<option value="__gerer">Gérer mes budgets…</option>`;
   if(sel.dataset.h!==h){sel.innerHTML=h;sel.dataset.h=h}
   sel.value=espace;
-  $('espMenu').innerHTML=tr`<span class="lab">Budget affiché</span>`+l.map(x=>`<button type="button" data-esp="${esc(x.id)}" aria-current="${x.id===espace}"><i></i>${esc(x.nom)}</button>`).join('')+tr`<button type="button" class="gerer" data-esp="__gerer">Gérer mes budgets</button>`;
+  $('ms-budget').innerHTML=l.map(x=>`<button type="button" data-esp="${esc(x.id)}" aria-current="${x.id===espace}"><i></i>${esc(x.nom)}</button>`).join('')+tr`<button type="button" class="gerer" data-esp="__gerer">Gérer mes budgets</button>`;
+  majMenu();
 }
 const allerCats=()=>$('catBox').scrollIntoView({block:'start'});
 function allerPartage(){if(location.hash!=='#budgets')location.hash='budgets';else rendre();scrollTo(0,0)}
@@ -3448,6 +3496,7 @@ function montrerEcart(id,h){$(id+'L').hidden=!catsHors().length;$(id).textConten
 /* ---------- rendu ---------- */
 function rendre(){
   for(const v of ['accueil','mois','calendrier','assistant','annee','recurrentes','importer','rapports','epargne','placements','emprunts','comptes','budgets','categories','nouveautes']){$('v-'+v).hidden=st.vue!==v;const n=$('n-'+v);if(!n)continue;if(st.vue===v)n.setAttribute('aria-current','page');else n.removeAttribute('aria-current')}
+  majMenu();
   document.body.classList.toggle('lot',st.vue==='mois'&&lot.actif);
   if(st.vue==='mois'&&!lot.enCours)rendreMois();
   if(st.vue==='annee')rendreAnnee();
@@ -3810,7 +3859,58 @@ function menu(ouvert){
   $('menu').hidden=!ouvert;document.body.classList.toggle('menu',ouvert);
   $('menuBtn').setAttribute('aria-expanded',ouvert);$('menuBtn').setAttribute('aria-label',ouvert?tr('Fermer le menu'):tr('Ouvrir le menu'));
   try{localStorage.setItem('boussole-menu',ouvert?'1':'0')}catch(e){}
+  if(!ouvert&&favEd){favEd=false;rendreFavs()}
+  if(ouvert)$('menu').scrollTop=0; // les favoris sont toujours visibles à l'ouverture
 }
+/* sections du menu : repli gardé sur cet appareil ; une section repliée dit ce qui y est ouvert */
+const menuPlis=()=>{try{const l=JSON.parse(localStorage.getItem('boussole-menu-plis')||'[]');return Array.isArray(l)?l:[]}catch(e){return []}};
+const nomPage=id=>$('n-'+id).querySelector('b').textContent;
+function majMenu(){
+  const plis=menuPlis();
+  for(const b of document.querySelectorAll('#menu [data-sec]')){
+    const k=b.dataset.sec,ferme=plis.includes(k),ici=$('ms-'+k).querySelector('a[aria-current=page]');
+    b.setAttribute('aria-expanded',String(!ferme));$('ms-'+k).hidden=ferme;
+    b.querySelector('em').textContent=!ferme?'':k==='budget'?(espace?nomBud(espace):''):ici?nomPage(ici.id.slice(2)):'';
+  }
+  for(const a of $('mFav').querySelectorAll('[data-fv]'))if(a.dataset.fv===st.vue)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+}
+$('menu').addEventListener('click',e=>{const b=e.target.closest('[data-sec]');if(!b)return;const k=b.dataset.sec,l=menuPlis();
+  try{localStorage.setItem('boussole-menu-plis',JSON.stringify(l.includes(k)?l.filter(x=>x!==k):[...l,k]))}catch(err){}majMenu()});
+/* favoris (1.26) : gardés dans le compte (user_metadata), donc les mêmes sur tous les appareils et pour tous les budgets.
+   Copie locale {l, att} : affichage immédiat ; att = changement pas encore envoyé, il passe alors avant ce que dit le compte. */
+const PAGES=[...document.querySelectorAll('#menu .ms a')].map(a=>a.id.slice(2));
+const favOk=l=>Array.isArray(l)?[...new Set(l)].filter(x=>PAGES.includes(x)):[];
+let favs=[],favEd=false,favN=0,favT=null;
+const cleFav=()=>'boussole-favoris-'+(uid||'local');
+function favLire(){try{return JSON.parse(localStorage.getItem(cleFav())||'{}')||{}}catch(e){return {}}}
+function favEcrire(att){try{localStorage.setItem(cleFav(),JSON.stringify({l:favs,att}))}catch(e){}}
+function garderFavs(l){favs=l;favN++;favEcrire(estSb());clearTimeout(favT);if(estSb())favT=setTimeout(envoyerFavs,500)}
+async function envoyerFavs(){const n=favN;try{const {error}=await SB.auth.updateUser({data:{favoris:favs}});if(error)throw error;if(n===favN)favEcrire(false)}catch(e){}} // sinon : nouvel essai au retour dans l'appli
+function chargerFavs(u){const o=favLire();favs=favOk(o.l||u?.user_metadata?.favoris);rendreFavs();if(estSb())relireFavs()}
+async function relireFavs(){
+  if(favLire().att){await envoyerFavs();return}
+  const n=favN;try{const {data,error}=await SB.auth.getUser();if(error||n!==favN||favEd||data.user?.id!==uid)return;favs=favOk(data.user.user_metadata?.favoris);favEcrire(false);rendreFavs()}catch(e){}
+}
+function rendreFavs(){
+  const b=$('mFav');$('menu').classList.toggle('ed',favEd);
+  if(!favEd){
+    b.innerHTML=favs.length?tr`<div class="mg"><span>Favoris</span><button type="button" data-fed="1" aria-label="Modifier mes favoris">Modifier</button></div>`+`<div class="ms">${favs.map(id=>`<a href="#${id}" data-fv="${id}">${$('n-'+id).innerHTML}</a>`).join('')}</div>`
+      :tr`<div class="mg"><span>Favoris</span></div><button type="button" class="fvide" data-fed="1"><span class="st" aria-hidden="true">☆</span><span><b>Choisir mes favoris</b><span class="cap">Tes pages préférées, toujours en haut</span></span></button>`;
+    majMenu();return;
+  }
+  const lig=(id,i)=>{const n=esc(nomPage(id)),f=i>=0;return `<div class="fvl"><button type="button" class="fvs" data-fs="${id}" aria-pressed="${f}"><span class="st" aria-hidden="true">${f?'★':'☆'}</span>${n}</button>`+(f&&favs.length>1?tr`<button type="button" class="fvm" data-fu="${id}" aria-label="Monter ${n}" ${i?'':'disabled'}>↑</button><button type="button" class="fvm" data-fd="${id}" aria-label="Descendre ${n}" ${i<favs.length-1?'':'disabled'}>↓</button>`:'')+'</div>'};
+  const reste=PAGES.filter(x=>!favs.includes(x));
+  b.innerHTML=tr`<div class="mg"><span>Favoris</span><button type="button" data-fin="1">Terminé</button></div><p class="cap">Touche une page pour l'ajouter ou la retirer.</p>`+favs.map(lig).join('')+(reste.length?(favs.length?tr`<div class="mg"><span>Autres pages</span></div>`:'')+reste.map(id=>lig(id,-1)).join(''):'');
+}
+$('mFav').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset,foc=s=>$('mFav').querySelector(s)?.focus({preventScroll:true});
+  if(d.fed||d.fin){favEd=!!d.fed;rendreFavs();$('menu').scrollTop=0;foc(favEd?'[data-fin]':'[data-fed]');return}
+  if(d.fs){garderFavs(favs.includes(d.fs)?favs.filter(x=>x!==d.fs):[...favs,d.fs]);rendreFavs();foc(`[data-fs=${d.fs}]`);return}
+  const id=d.fu||d.fd,i=favs.indexOf(id),j=d.fu?i-1:i+1,l=[...favs];if(i<0||j<0||j>=l.length)return;
+  [l[i],l[j]]=[l[j],l[i]];garderFavs(l);rendreFavs();const s=`[data-${d.fu?'fu':'fd'}=${id}]`;foc($('mFav').querySelector(s).disabled?`[data-fs=${id}]`:s);
+});
+chargerFavs();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&uid&&estSb())relireFavs()});
 $('menuBtn').onclick=()=>menu($('menu').hidden);
 /* sur téléphone et petite fenêtre : le menu se ferme après un choix ou un toucher ailleurs */
 const petit=()=>!matchMedia('(min-width:900px)').matches;

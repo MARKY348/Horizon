@@ -423,6 +423,8 @@ header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .regc .jauge i{display:block;height:100%;background:var(--ink);border-radius:5px}
 .regc .jauge i.o{background:var(--alerte)}
 .regp{border-top:1px solid var(--line);margin-top:12px;padding-top:12px}.regp .mini{margin-top:8px}
+.regr{font-weight:600;font-size:17px;margin-top:4px}.regn{margin-top:10px}.regn label{font-size:13px;color:var(--mute)}.regn .titl{margin:4px 0 0}
+#pdForm{grid-template-columns:minmax(0,1fr)}#pdForm fieldset{border:0;padding:0;margin:0;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;align-items:end}#pdForm legend{padding:0;font-weight:600;margin-bottom:4px}
 .regh{display:flex;justify-content:space-between;gap:12px}.regh b{overflow-wrap:anywhere;min-width:0}
 #pTit h3{margin:14px 0 6px;font-size:15px}
 .titl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}label.titl{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -664,7 +666,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.29.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.29.1</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -1010,12 +1012,13 @@ body.lot .fab,body.lot .fab2{display:none}
         <div id="pTit"></div>
       </details>
       <details class="grp" id="pDroitsD" style="margin-top:16px"><summary class="lien" style="display:inline-block">Entrer les droits de cotisation</summary>
-        <p class="cap">Les droits au 1<sup>er</sup> janvier sont sur l'avis de cotisation ou dans Mon dossier de l'ARC. Laisse vide si tu ne les connais pas : Horizon compare alors les cotisations au plafond de l'année.</p>
-        <div class="formc" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))">
+        <p class="cap">Entre le total des droits accumulés jusqu'à cette année, y compris ce qui est déjà cotisé. Horizon en soustrait tout ce qui est cotisé. Au début de chaque année, tu ajoutes les nouveaux droits au total.</p>
+        <p class="cap">« Déjà cotisé au départ » : laisse vide pour utiliser le solde de départ des comptes. Si ce solde contient des gains, entre plutôt le montant réellement cotisé. REER : entre le montant de l'avis de cotisation, il tient déjà compte des anciennes cotisations.</p>
+        <div class="formc" id="pdForm">
           <label id="pdQuiL" hidden style="grid-column:1/-1">Droits de<select id="pdQui"></select></label>
-          <label>CELI ($)<input inputmode="decimal" id="pdCeli" autocomplete="off" placeholder="Ex. 7 000"></label>
-          <label>REER ($)<input inputmode="decimal" id="pdReer" autocomplete="off"></label>
-          <label>CELIAPP ($)<input inputmode="decimal" id="pdCapp" autocomplete="off"></label>
+          <fieldset><legend>CELI</legend><label>Total des droits ($)<input inputmode="decimal" id="pdCeli" autocomplete="off" placeholder="Ex. 51 500"></label><label>Déjà cotisé au départ ($)<input inputmode="decimal" id="pgCeli" autocomplete="off"></label></fieldset>
+          <fieldset><legend>REER</legend><label>Total des droits ($)<input inputmode="decimal" id="pdReer" autocomplete="off"></label><label>Déjà cotisé au départ ($)<input inputmode="decimal" id="pgReer" autocomplete="off"></label></fieldset>
+          <fieldset><legend>CELIAPP</legend><label>Total des droits ($)<input inputmode="decimal" id="pdCapp" autocomplete="off" placeholder="Ex. 16 000"></label><label>Déjà cotisé au départ ($)<input inputmode="decimal" id="pgCapp" autocomplete="off"></label></fieldset>
           <div class="acts"><button class="btn" id="pdOk">Enregistrer les droits</button></div>
         </div>
       </details>
@@ -1238,6 +1241,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.29.1 · 24 décembre 2026</h3>
+    <ul><li>Placements : la barre et le montant restant comptent maintenant tout ce qui est déjà cotisé, pas seulement cette année. Exemple : 10 000 $ cotisés sur 16 000 $, reste 6 000 $.</li><li>Au début de chaque année, Horizon propose les nouveaux droits de chaque personne ; touche « Ajouter au total » pour les additionner.</li></ul>
     <h3>Version 1.29.0 · 24 décembre 2026</h3>
     <ul><li>Placements : dans un budget à plusieurs, choisis le titulaire de chaque compte. Les cotisations et ce qu'il reste à cotiser au CELI, au REER et au CELIAPP s'affichent pour chaque personne.</li><li>Chaque personne a ses propres droits de cotisation. Un placement que vous avez ensemble reste « Commun », sans titulaire.</li><li>Le nom du titulaire apparaît aussi dans Comptes et dans la section « Pour tes impôts » des rapports.</li><li>Plafonds de 2027 ajoutés : 7 500 $ pour le CELI et 35 390 $ pour le REER.</li></ul>
     <h3>Version 1.28.0 · 24 décembre 2026</h3>
@@ -1619,10 +1624,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Enregistrer et recalculer":"Save and recalculate",
 "Comptes enregistrés":"Registered accounts",
 "er":"st",
-"CELI ($)":"TFSA ($)",
 "Ex. 7 000":"E.g. 7,000",
-"REER ($)":"RRSP ($)",
-"CELIAPP ($)":"FHSA ($)",
 "Reste à rembourser":"Left to repay",
 "Payé cette année":"Paid this year",
 "Intérêts cette année":"Interest this year",
@@ -1782,6 +1784,25 @@ body.lot .fab,body.lot .fab2{display:none}
 "Restaurer une sauvegarde":"Restore a backup",
 "Restaurer":"Restore",
 "Ce que chaque version de Horizon apporte, la plus récente en premier.":"What each version of Horizon brings, newest first.",
+"Version 1.29.1 · 24 décembre 2026":"Version 1.29.1 · December 24, 2026",
+"Placements : la barre et le montant restant comptent maintenant tout ce qui est déjà cotisé, pas seulement cette année. Exemple : 10 000 $ cotisés sur 16 000 $, reste 6 000 $.":"Investments: the bar and the remaining amount now count everything already contributed, not just this year. Example: $10,000 contributed out of $16,000, $6,000 left.",
+"Au début de chaque année, Horizon propose les nouveaux droits de chaque personne ; touche « Ajouter au total » pour les additionner.":"At the start of each year, Horizon suggests each person’s new room; tap “Add to total” to add it.",
+"Entre le total des droits accumulés jusqu'à cette année, y compris ce qui est déjà cotisé. Horizon en soustrait tout ce qui est cotisé. Au début de chaque année, tu ajoutes les nouveaux droits au total.":"Enter the total room accumulated up to this year, including what has already been contributed. Horizon subtracts everything contributed. At the start of each year, you add the new room to the total.",
+"« Déjà cotisé au départ » : laisse vide pour utiliser le solde de départ des comptes. Si ce solde contient des gains, entre plutôt le montant réellement cotisé. REER : entre le montant de l'avis de cotisation, il tient déjà compte des anciennes cotisations.":"“Already contributed at the start”: leave blank to use the accounts’ starting balance. If that balance includes gains, enter the amount actually contributed instead. RRSP: enter the amount from the notice of assessment, it already takes past contributions into account.",
+"Total des droits ($)":"Total room ($)",
+"Déjà cotisé au départ ($)":"Already contributed at the start ($)",
+"Ex. 51 500":"E.g. 51,500",
+"Ex. 16 000":"E.g. 16,000",
+"Droit de cotisation (total en {0}) : ":"Contribution room (total in {0}): ",
+"Déjà cotisé : ":"Already contributed: ",
+" ({0} %){1}":" ({0}%){1}",
+"Reste {0} à cotiser":"{0} left to contribute",
+"Nouveaux droits de {0} ($)":"New room for {0} ($)",
+"Ajouter au total":"Add to total",
+"Modifier ses droits":"Edit their room",
+"Entre un montant valide, ou 0 s'il n'y a rien à ajouter.":"Enter a valid amount, or 0 if there is nothing to add.",
+"{0} ajoutés aux droits {1}.":"{0} added to {1} room.",
+"Entre aussi le total des droits.":"Enter the total room too.",
 "Version 1.29.0 · 24 décembre 2026":"Version 1.29.0 · December 24, 2026",
 "Placements : dans un budget à plusieurs, choisis le titulaire de chaque compte. Les cotisations et ce qu'il reste à cotiser au CELI, au REER et au CELIAPP s'affichent pour chaque personne.":"Investments: in a shared budget, choose the holder of each account. TFSA, RRSP and FHSA contributions and remaining room are shown for each person.",
 "Chaque personne a ses propres droits de cotisation. Un placement que vous avez ensemble reste « Commun », sans titulaire.":"Each person has their own contribution room. An investment you hold together stays “Shared”, with no holder.",
@@ -1797,17 +1818,13 @@ body.lot .fab,body.lot .fab2{display:none}
 "À qui sont ces comptes ?":"Whose accounts are these?",
 "Dans un budget à plusieurs, chaque personne a ses propres droits. Ajoute les personnes, puis choisis le titulaire de chaque compte. Un CELI, un REER ou un CELIAPP est toujours au nom d'une seule personne ; laisse « Commun » pour un placement que vous avez ensemble.":"In a shared budget, each person has their own room. Add the people, then choose the holder of each account. A TFSA, RRSP or FHSA is always in one person’s name; leave “Shared” for an investment you hold together.",
 "Entrer les droits de cotisation":"Enter contribution room",
-"Les droits au 1":"Room as of January 1",
-"janvier sont sur l'avis de cotisation ou dans Mon dossier de l'ARC. Laisse vide si tu ne les connais pas : Horizon compare alors les cotisations au plafond de l'année.":"is on the notice of assessment or in CRA My Account. Leave it blank if you don’t know it: Horizon then compares contributions with the limit for the year.",
 "Enregistrer les droits":"Save contribution room",
 "{0} de nouveaux droits en {1} (plus les droits inutilisés des années passées).":"{0} of new room in {1} (plus unused room from past years).",
 "18 % du revenu gagné de l'an dernier, au plus {0} pour {1}. Les cotisations des 60 premiers jours de l'année suivante comptent aussi.":"18% of last year’s earned income, up to {0} for {1}. Contributions made in the first 60 days of the following year count too.",
 "{0} par année, plus jusqu'à 8 000 $ de droits inutilisés reportés, au plus 40 000 $ à vie, pour l'achat d'une première propriété.":"{0} per year, plus up to $8,000 of unused room carried forward, up to $40,000 over a lifetime, to buy a first home.",
-" (droits inscrits)":" (recorded room)",
 "Dépassement de {0} : vérifie les droits, l'ARC impose une pénalité de 1 % par mois.":"Over by {0}: check the room, the CRA charges a penalty of 1% per month.",
 "Reste {0}.":"{0} left.",
 ". Choisis le titulaire pour voir ce qu'il reste à cotiser.":". Choose the holder to see the remaining room.",
-"Droits inscrits pour {0} : à mettre à jour pour {1}.":"Room recorded for {0}: update it for {1}.",
 "Entrer ses droits":"Enter their room",
 "Choisir le titulaire":"Choose the holder",
 "Personnes":"People",
@@ -3040,7 +3057,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.29.0';
+const VERSION='1.29.1';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -4998,15 +5015,40 @@ const REG={
   celi:{nom:tr('CELI'),an:{2026:700000,2027:750000},txt:(p,an)=>tr`${$$(p)} de nouveaux droits en ${an} (plus les droits inutilisés des années passées).`},
   reer:{nom:tr('REER'),an:{2026:3381000,2027:3539000},txt:(p,an)=>tr`18 % du revenu gagné de l'an dernier, au plus ${$$(p)} pour ${an}. Les cotisations des 60 premiers jours de l'année suivante comptent aussi.`},
   celiapp:{nom:tr('CELIAPP'),an:{2026:800000,2027:800000},txt:p=>tr`${$$(p)} par année, plus jusqu'à 8 000 $ de droits inutilisés reportés, au plus 40 000 $ à vie, pour l'achat d'une première propriété.`}};
-const droitsDe=(p,an)=>p?(p.droits?.an===an?p.droits:{}):(st.plc?.an===an&&st.plc.droits||{});
-/* un groupe par personne qui a ce type de compte ou des droits inscrits, puis les comptes sans titulaire. Sans personne dans le budget : un seul groupe, comparé au plafond */
+/* droits d'une personne (ou du budget sans personne) pour un régime : tot = total des droits jusqu'à l'année an comprise, fait = déjà cotisé avant le suivi (absent : solde de départ des comptes).
+   Avant la 1.29.1 : droits:{an,celi…}. Ceux du budget étaient ce qu'il restait au 1er janvier, donc fait = 0 */
+function cotDe(p,ty){
+  const o=p||st.plc||{};if(o.cot&&ty in o.cot)return o.cot[ty]||null;
+  const tot=o.droits?.[ty];return tot==null?null:p?{tot,an:o.droits.an}:{tot,an:o.an,fait:0};
+}
+/* le solde d'un REER ne dit rien des droits de l'avis de cotisation, qui comptent déjà les anciennes cotisations */
+const faitDepart=(cs,ty)=>ty==='reer'?0:cs.reduce((s,c)=>s+Math.abs(Math.round(+ajustsDe(c)[0]?.montant||0)),0);
+/* tout ce qui est cotisé jusqu'à la fin de l'année an, et la part de cette année. Un virement entre deux comptes de la personne ne compte pas ; un retrait du CELI redonne ses droits l'année suivante */
+function cumulReg(cs,ty,an,fait){
+  const ids=new Map(cs.map(c=>[c.id,ajustsDe(c)[0]]));let tot=fait??faitDepart(cs,ty),annee=0;
+  const apres=(t,a)=>!a||t.date>a.date||t.date===a.date&&!(a.ts&&(t.cree||'')<=a.ts);
+  for(const [,t] of txComptes()){
+    if(typeof t.date!=='string')continue;const y=+t.date.slice(0,4),m=Math.round(+t.montant||0),vers=(t.type==='epa'||t.type==='vir')&&ids.has(t.vers);
+    if(y>an||vers&&ids.has(t.compte))continue;
+    if(vers){if(apres(t,ids.get(t.vers))){tot+=m;if(y===an)annee+=m}}
+    else if(ty==='celi'&&y<an&&t.type!=='rev'&&ids.has(t.compte)&&apres(t,ids.get(t.compte)))tot-=m;
+  }
+  return {tot,annee};
+}
+/* un groupe par personne qui a ce type de compte ou des droits inscrits, puis les comptes sans titulaire. Sans droits inscrits, l'année est comparée au plafond */
 function groupesReg(ty,an){
   const P=personnes();
   return [...P,null].map(p=>{
-    const cs=st.cpts.filter(c=>typeDe(c)===ty&&titulaire(c)===p),{c,r}=cotisations(cs.map(x=>x.id),an),droit=droitsDe(p,an)[ty]??null;
-    const plaf=droit??(p||!P.length?REG[ty].an[an]??null:null);
-    return {p,cs,c,r,droit,plaf,reste:plaf!=null?plaf-c:null,solde:cs.reduce((s,x)=>s+(soldeAu(x,auj())||0),0)};
-  }).filter(g=>g.cs.length||(g.p?g.droit!=null:!P.length));
+    const cs=st.cpts.filter(c=>typeDe(c)===ty&&titulaire(c)===p),{c,r}=cotisations(cs.map(x=>x.id),an),cot=cotDe(p,ty),k=cot&&cumulReg(cs,ty,an,cot.fait);
+    const plaf=cot?cot.tot:(p||!P.length?REG[ty].an[an]??null:null),fait=k?k.tot:c;
+    return {p,cs,c:k?k.annee:c,r,cot,fait,plaf,reste:plaf!=null?plaf-fait:null,solde:cs.reduce((s,x)=>s+(soldeAu(x,auj())||0),0)};
+  }).filter(g=>g.cs.length||(g.p?g.cot:!P.length));
+}
+/* nouveaux droits proposés pour l'année y. CELIAPP : 8 000 $ de plus, mais au plus 8 000 $ de droits inutilisés reportés et 40 000 $ à vie */
+function nouveauxDroits(ty,y,cs,cot){
+  const n=REG[ty].an[y];if(ty==='reer'||n==null)return null;if(ty!=='celiapp')return n;
+  const fait=cumulReg(cs,ty,y-1,cot.fait).tot,reste=cot.tot-fait;
+  return Math.max(0,Math.min(n+Math.min(800000,reste),4000000-fait)-reste);
 }
 let pHz=10;try{pHz=+localStorage.getItem('boussole-phz')||10}catch(e){}
 function cotisations(ids,an){let c=0,r=0;const p=an+'-';for(const [,t] of txComptes()){if(typeof t.date!=='string'||!t.date.startsWith(p))continue;const m=Math.round(+t.montant||0);if(ids.includes(t.vers)&&(t.type==='epa'||t.type==='vir'))c+=m;else if(ids.includes(t.compte)&&t.type!=='rev')r+=m}return {c,r}}
@@ -5028,7 +5070,7 @@ function rendrePlacements(){
   // comptes enregistrés
   $('pAn').textContent=an;
   const seul=!personnes().length;
-  $('pReg').innerHTML=Object.entries(REG).map(([ty,R])=>{
+  if(!document.querySelector('#pReg input:focus'))$('pReg').innerHTML=Object.entries(REG).map(([ty,R])=>{
     const G=groupesReg(ty,an),cs=G.flatMap(g=>g.cs),plafAn=R.an[an];
     return `<div class="regc"><h3><span>${R.nom}</span><span class="amt">${cs.length?$$(cs.reduce((s,c)=>s+(soldeAu(c,auj())||0),0)):''}</span></h3>
       ${cs.length?'':tr`<div class="cap" style="margin-top:2px">Aucun compte ${R.nom}. <a href="#comptes" style="color:var(--ink)">Ajoute-le dans Comptes</a> pour suivre tes cotisations.</div>`}
@@ -5037,15 +5079,30 @@ function rendrePlacements(){
   rendreTit();
   if(document.activeElement?.closest?.('#pDroitsD')==null)remplirDroits();
 }
-function htmlGroupeReg({p,cs,c,r,droit,plaf,reste,solde},ty,an,seul){
-  const vieux=p?p.droits:st.plc?.droits&&{...st.plc.droits,an:st.plc.an},noms=cs.map(x=>esc(x.nom)).join(', ');
+function htmlGroupeReg({p,cs,c,r,cot,fait,plaf,reste,solde},ty,an,seul){
+  const noms=cs.map(x=>esc(x.nom)).join(', '),pc=plaf?Math.max(0,Math.round(fait/plaf*100)):0;
   let h=seul?(noms?`<div class="cap" style="margin-top:2px">${noms}</div>`:''):`<div class="regp"><div class="regh"><b>${p?esc(p.nom):tr('Sans titulaire')}</b><span class="amt">${cs.length?$$(solde):''}</span></div>${noms?`<div class="cap" style="margin-top:0">${noms}</div>`:''}`;
-  if(plaf!=null)h+=tr`<div class="jauge"><i class="${reste<0?'o':''}" style="width:${plaf?Math.min(100,c/plaf*100):0}%"></i></div>
-      <div class="cap" style="margin-top:0">Cotisé en ${an} : <b>${$$(c)}</b> sur ${$$(plaf)}${droit!=null?tr(' (droits inscrits)'):tr(' (plafond de l\'année)')}. ${reste<0?tr`<b style="color:var(--redink)">Dépassement de ${$$(-reste)} : vérifie les droits, l'ARC impose une pénalité de 1 % par mois.</b>`:p?tr`<b>Reste ${$$(reste)}.</b>`:tr`Il te reste ${$$(reste)}.`}${r&&ty==='celi'?tr` Retraits cette année : ${$$(r)} (ils redonnent des droits l'an prochain).`:''}</div>`;
+  const trop=tr`<b style="color:var(--redink)">Dépassement de ${$$(-reste)} : vérifie les droits, l'ARC impose une pénalité de 1 % par mois.</b>`,ret=r&&ty==='celi'?tr` Retraits cette année : ${$$(r)} (ils redonnent des droits l'an prochain).`:'';
+  if(plaf!=null)h+=`<div class="jauge"><i class="${reste<0?'o':''}" style="width:${Math.min(100,pc)}%"></i></div>`;
+  if(cot)h+=tr`<div class="cap" style="margin-top:0">Droit de cotisation (total en ${cot.an}) : <b>${$$(plaf)}</b><br>Déjà cotisé : <b>${$$(fait)}</b> (${pc} %)${ret&&'.'+ret}</div><div class="regr">${reste<0?trop:tr`Reste ${$$(reste)} à cotiser`}</div>`;
+  else if(plaf!=null)h+=tr`<div class="cap" style="margin-top:0">Cotisé en ${an} : <b>${$$(c)}</b> sur ${$$(plaf)}${tr(' (plafond de l\'année)')}. ${reste<0?trop:p?tr`<b>Reste ${$$(reste)}.</b>`:tr`Il te reste ${$$(reste)}.`}${ret}</div>`;
   else if(!seul)h+=tr`<div class="cap" style="margin-top:0">Cotisé en ${an} : <b>${$$(c)}</b>. Choisis le titulaire pour voir ce qu'il reste à cotiser.</div>`;
-  if(droit==null&&vieux?.[ty]!=null&&vieux.an<an)h+=tr`<div class="cap">Droits inscrits pour ${vieux.an} : à mettre à jour pour ${an}.</div>`;
-  if(!seul)h+=(p?droit==null?tr`<button class="mini" data-pdr="${esc(p.id)}">Entrer ses droits</button>`:'':tr('<button class="mini" data-ptit>Choisir le titulaire</button>'))+'</div>';
-  return h;
+  if(cot&&cot.an<an){const y=cot.an+1,n=nouveauxDroits(ty,y,cs,cot),id=`nd-${ty}-${esc(p?.id||'')}`;
+    h+=tr`<div class="regn"><label for="${id}">Nouveaux droits de ${y} ($)</label><div class="titl"><input inputmode="decimal" id="${id}" autocomplete="off" value="${n!=null?String(n/100).replace('.',VIR):''}"><button class="btn2" data-ndr="${ty}" data-np="${esc(p?.id||'')}" data-ny="${y}">Ajouter au total</button></div></div>`}
+  if(p)h+=`<button class="mini" data-pdr="${esc(p.id)}">${cot?tr('Modifier ses droits'):tr('Entrer ses droits')}</button>`;
+  else if(!seul)h+=tr('<button class="mini" data-ptit>Choisir le titulaire</button>');
+  return h+(seul?'':'</div>');
+}
+/* remplace les droits d'une personne (ou du budget si qui est vide) pour les régimes donnés, sans toucher aux autres */
+function sauverCot(qui,n){
+  return sauverPlc(qui?{...st.plc,personnes:personnes().map(p=>p.id===qui?{...p,cot:{...p.cot,...n}}:p)}:{...(st.plc||{}),cot:{...st.plc?.cot,...n}});
+}
+async function ajouterDroits(b){
+  const ty=b.dataset.ndr,qui=b.dataset.np,y=+b.dataset.ny,i=b.parentElement.querySelector('input'),m=cents(i.value),avant=cotDe(personnes().find(p=>p.id===qui)||null,ty);
+  if(isNaN(m)){toast(tr('Entre un montant valide, ou 0 s\'il n\'y a rien à ajouter.'));i.focus();return}
+  if(!avant||avant.an>=y)return;b.disabled=true;
+  try{await sauverCot(qui,{[ty]:{...avant,tot:avant.tot+m,an:y}});remplirDroits();
+    toast(tr`${$$(m)} ajoutés aux droits ${REG[ty].nom}.`,async()=>{try{await sauverCot(qui,{[ty]:avant});remplirDroits()}catch(err){echecPlc(err)}})}catch(err){b.disabled=false;echecPlc(err)}
 }
 /* personnes du budget et titulaire de chaque compte ; force = après un ajout ou un retrait */
 function rendreTit(force){
@@ -5078,18 +5135,23 @@ $('pTit').addEventListener('change',async e=>{
   }catch(err){echecPlc(err)}
 });
 $('pReg').addEventListener('click',e=>{
+  const nd=e.target.closest('[data-ndr]');if(nd){ajouterDroits(nd);return}
   const d=e.target.closest('[data-pdr]'),t=e.target.closest('[data-ptit]');if(!d&&!t)return;const b=$(d?'pDroitsD':'pTitD');b.open=true;
   if(d){$('pdQui').value=d.dataset.pdr;remplirDroits()}
   b.scrollIntoView({block:'start'});b.querySelector(d?'#pdCeli':'select,input')?.focus({preventScroll:true});
 });
 /* formulaire des droits : ceux de la personne choisie, ou du budget s'il n'y a personne */
+const CHDR=[['celi','pdCeli','pgCeli'],['reer','pdReer','pgReer'],['celiapp','pdCapp','pgCapp']];
 function remplirDroits(){
-  const an=+auj().slice(0,4),P=personnes(),s=$('pdQui'),v=s.value,sans=Object.keys(droitsDe(null,an)).length;
+  const P=personnes(),s=$('pdQui'),v=s.value,sans=CHDR.some(([ty])=>cotDe(null,ty));
   $('pdQuiL').hidden=!P.length;
   s.innerHTML=P.map(p=>`<option value="${esc(p.id)}">${esc(p.nom)}</option>`).join('')+(sans?tr('<option value="">Sans titulaire</option>'):'');
   s.value=[...s.options].some(o=>o.value===v)&&v?v:P[0]?.id||'';valeursDroits();
 }
-function valeursDroits(){const dr=droitsDe(personnes().find(p=>p.id===$('pdQui').value)||null,+auj().slice(0,4));for(const [i,k] of [['pdCeli','celi'],['pdReer','reer'],['pdCapp','celiapp']])$(i).value=dr[k]!=null?String(dr[k]/100).replace('.',VIR):''}
+function valeursDroits(){
+  const p=personnes().find(p=>p.id===$('pdQui').value)||null,ec=c=>c!=null?String(c/100).replace('.',VIR):'';
+  for(const [ty,t,g] of CHDR){const cot=cotDe(p,ty);$(t).value=ec(cot?.tot);$(g).value=ec(cot?.fait);$(g).placeholder=ec(faitDepart(st.cpts.filter(c=>typeDe(c)===ty&&titulaire(c)===p),ty))}
+}
 $('pdQui').addEventListener('change',valeursDroits);
 function dessinerProj(rows){
   const el=$('pChart');const W=Math.max(260,el.clientWidth||400),H=200,l=8,r=8,tp=22,b=22,ih=H-tp-b,iw=W-l-r,n=rows.length;
@@ -5109,11 +5171,15 @@ $('pfOk').onclick=async()=>{
 };
 $('pdOk').onclick=async()=>{
   const lire=i=>{const v=$(i).value.trim();if(!v)return null;const c=cents(v.replace(/\s/g,''));return isNaN(c)?NaN:c};
-  const d={celi:lire('pdCeli'),reer:lire('pdReer'),celiapp:lire('pdCapp')};
-  if(Object.values(d).some(v=>Number.isNaN(v))){toast(tr('Entre des montants valides, par exemple 7000.'));return}
-  const droits={};for(const [k,v] of Object.entries(d))if(v!=null)droits[k]=v;
-  const an=+auj().slice(0,4),qui=$('pdQui').value;
-  try{await sauverPlc(qui?{...st.plc,personnes:personnes().map(p=>p.id===qui?{...p,droits:{an,...droits}}:p)}:{...(st.plc||{}),droits,an});$('pDroitsD').open=false;toast(tr('Droits de cotisation enregistrés.'))}catch(err){if(err?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
+  const an=+auj().slice(0,4),qui=$('pdQui').value,p=personnes().find(x=>x.id===qui)||null,n={};
+  for(const [ty,t,g] of CHDR){
+    const tot=lire(t),fait=lire(g),av=cotDe(p,ty);
+    if(Number.isNaN(tot)||Number.isNaN(fait)){toast(tr('Entre des montants valides, par exemple 7000.'));return}
+    if(tot==null&&fait!=null){toast(tr('Entre aussi le total des droits.'));$(t).focus();return}
+    // un total inchangé garde son année : les droits d'une nouvelle année restent à ajouter
+    n[ty]=tot==null?null:{tot,an:av&&av.tot===tot?av.an:an,...(fait!=null?{fait}:{})};
+  }
+  try{await sauverCot(qui,n);$('pDroitsD').open=false;toast(tr('Droits de cotisation enregistrés.'))}catch(err){if(err?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 };
 
 
@@ -5302,7 +5368,7 @@ const AITOOLS=[
  {name:'comptes_et_objectifs',description:'Soldes des comptes, valeur nette, objectifs d\'épargne et cotisations CELI, REER, CELIAPP de l\'année.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),v=valeurA(moisCour());return {valeur_nette:d$(v.v),actifs:d$(v.a),dettes:d$(v.d),comptes:st.cpts.map(c=>({nom:c.nom,type:TYPCPT[typeDe(c)]?.[0],solde:soldeAu(c,a)==null?null:d$(soldeAu(c,a))})),
     objectifs:st.objs.map(o=>({nom:o.nom,cible:d$(o.cible),epargne:d$(epargneObj(o)),date_visee:o.date||null})),
-    cotisations:['celi','reer','celiapp'].flatMap(ty=>groupesReg(ty,+a.slice(0,4)).map(g=>({compte:ty.toUpperCase(),titulaire:g.p?.nom||null,cotise_cette_annee:d$(g.c),reste_a_cotiser:g.reste==null?null:d$(g.reste),limite:g.droit!=null?'droits inscrits':g.plaf!=null?'plafond de l\'année':null})))}}}
+    cotisations:['celi','reer','celiapp'].flatMap(ty=>groupesReg(ty,+a.slice(0,4)).map(g=>({compte:ty.toUpperCase(),titulaire:g.p?.nom||null,cotise_cette_annee:d$(g.c),reste_a_cotiser:g.reste==null?null:d$(g.reste),total_cotise:g.cot?d$(g.fait):null,total_des_droits:g.cot?d$(g.plaf):null,limite:g.cot?'total des droits inscrits':g.plaf!=null?'plafond de l\'année':null})))}}}
 ];
 const AIINSTR=`Tu es l'assistant budgétaire d'Horizon, une appli personnelle de budget et d'épargne au Québec. Réponds en ${EN?'anglais simple':'français québécois simple, en tutoyant'}, de façon brève et concrète : quelques phrases ou une courte liste à puces, avec les montants importants en **gras**.
 Consulte toujours les outils avant de donner un chiffre ; n'invente jamais de montant. Montants en dollars canadiens, au format ${EN?'$1,234.56':'1 234,56 $'}.

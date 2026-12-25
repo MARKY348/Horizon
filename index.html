@@ -441,7 +441,18 @@ header h1{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .obje input{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px}
 @media(max-width:620px){.obje{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.obje input[data-f=nom]{grid-column:1/-1}.obje input[data-f=date]{grid-column:2/4}.obje input[data-f=depart]{grid-column:1/3}.obje.lab{display:none}}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
-#fObjL select{width:100%;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px;margin-top:4px}
+.rep{margin-top:12px}.formc .rep{grid-column:1/-1;margin-top:0}
+.rep h3{margin:0 0 2px;font-size:15px;font-weight:600}.rep .repg+.repg{margin-top:14px}
+.repl{display:grid;grid-template-columns:minmax(0,1fr) 7em auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.repl .txt{display:flex;flex-direction:column;min-width:0}.repl b{font-weight:500;overflow-wrap:anywhere}.repl em{font-style:normal;font-size:13px;color:var(--mute)}
+.repl input{width:100%;min-width:0;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:44px;text-align:right}
+.repl .mini{min-height:44px}
+.rep .reste{font-size:13px;color:var(--mute);margin-top:6px}.rep .reste.neg{color:var(--redink)}
+.olie{display:flex;flex-direction:column;gap:4px;margin-top:12px;font-size:13px;color:var(--mute)}
+.olie select{width:100%;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
+#objCptes:not(:empty){margin-bottom:16px}
+.ocl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.ocl .txt{flex:1;min-width:11em;display:flex;flex-direction:column}.ocl em{font-style:normal;font-size:13px;color:var(--mute)}
 @media(max-width:760px){.hero,.cols{grid-template-columns:minmax(0,1fr)}.cols{gap:8px}header h1{font-size:20px}.per b{min-width:0;flex:1}}
 @media(max-width:420px){.trio{grid-template-columns:minmax(0,1fr)}.trio div{display:flex;justify-content:space-between;align-items:baseline}.mois{grid-template-columns:3.4em minmax(0,1fr) 6.5em}.cat{grid-template-columns:minmax(0,1fr) 7em 44px}}
 @media(prefers-reduced-motion:no-preference){.meter i,.row .bar i,.mois .bars i{transition:width .3s}}
@@ -666,7 +677,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.29.1</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.30.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -890,7 +901,7 @@ body.lot .fab,body.lot .fab2{display:none}
       <label id="rcDebL">À partir de<select id="rcDeb"></select></label>
       <label id="rcCptL"><span id="rcCptT">Compte</span><select id="rcCpt"></select></label>
       <label id="rcVersL">Vers<select id="rcVers"></select></label>
-      <label id="rcObjL">Pour l'objectif<select id="rcObj"></select></label>
+      <div class="rep" id="rcRep" hidden></div>
       <p class="cap" id="rcNoteE" style="grid-column:1/-1;margin:0">Les opérations déjà inscrites ne changent pas.</p>
       <p id="rcErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
       <div class="acts"><button class="btn" id="rcOk"></button><button type="button" class="btn2" id="rcAnn">Annuler</button></div>
@@ -957,9 +968,17 @@ body.lot .fab,body.lot .fab2{display:none}
   </div></div>
   <div class="wrap" style="padding-block:24px">
     <h2>Tes objectifs</h2>
+    <p class="cap" id="objAide" hidden></p>
+    <div id="objCptes"></div>
+    <form id="orForm" class="formc" hidden novalidate style="margin-bottom:16px">
+      <h3 id="orT" tabindex="-1" style="grid-column:1/-1;margin:0;font-size:18px"></h3>
+      <div class="rep" id="orRep"></div>
+      <p id="orErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
+      <div class="acts"><button class="btn" id="orOk">Enregistrer</button><button type="button" class="btn2" id="orAnn">Annuler</button></div>
+    </form>
     <div id="objCards" class="objs"></div>
     <details class="grp" id="objGerer" style="margin-top:20px"><summary class="lien" style="display:inline-block">Ajouter ou modifier des objectifs</summary>
-      <p class="cap">Donne un nom, un montant cible, une date et ce que tu as déjà de côté. Ensuite, choisis l'objectif quand tu inscris une épargne avec le bouton +.</p>
+      <p class="cap">Donne un nom, un montant cible, une date et ce que tu as déjà de côté. Ensuite, choisis le compte où se trouve l'argent sous chaque objectif : tu pourras y répartir ce que tu transfères dans ce compte.</p>
       <div id="objEdit"></div>
       <div class="acts"><button class="lien" id="objAdd">+ Ajouter un objectif</button></div>
       <div class="acts"><button class="btn" id="objSave">Enregistrer les objectifs</button><button class="btn2" id="objReset">Annuler les changements</button></div>
@@ -1241,6 +1260,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.30.0 · 25 décembre 2026</h3>
+    <ul><li>Épargne : choisis le compte lié à chaque objectif. Quand tu mets de l'argent dans ce compte, par un virement ou une épargne, tu dis dans quel objectif il va, ou tu le divises entre plusieurs.</li><li>L'argent déjà dans le compte s'affiche comme « à répartir » : place-le dans tes objectifs quand tu veux.</li><li>Quand tu retires de l'argent du compte, tu peux dire de quel objectif il sort. Tes récurrentes gardent aussi leur répartition.</li></ul>
     <h3>Version 1.29.1 · 24 décembre 2026</h3>
     <ul><li>Placements : la barre et le montant restant comptent maintenant tout ce qui est déjà cotisé, pas seulement cette année. Exemple : 10 000 $ cotisés sur 16 000 $, reste 6 000 $.</li><li>Au début de chaque année, Horizon propose les nouveaux droits de chaque personne ; touche « Ajouter au total » pour les additionner.</li></ul>
     <h3>Version 1.29.0 · 24 décembre 2026</h3>
@@ -1398,7 +1419,7 @@ body.lot .fab,body.lot .fab2{display:none}
     </div>
     <div id="fPrvL" hidden style="margin-top:8px"><label class="lab" for="fPrv">Paie une dépense prévue ?</label><select id="fPrv" style="width:100%"></select></div>
     <p class="cap" id="fEmpCap" aria-live="polite" style="margin:8px 0 0" hidden></p>
-    <div id="fObjL" hidden style="margin-top:8px"><label class="lab" for="fObj">Pour l'objectif (facultatif)</label><select id="fObj"></select></div>
+    <div class="rep" id="fRep" hidden></div>
     <label class="chk" id="fRecL"><input type="checkbox" id="fRec"> Répéter chaque mois</label>
     <p id="err" role="alert"></p>
     <div class="acts">
@@ -1433,6 +1454,45 @@ body.lot .fab,body.lot .fab2{display:none}
 
 <script type="application/json" id="en">
 {
+"Facultatif.":"Optional.",
+"Version 1.30.0 · 25 décembre 2026":"Version 1.30.0 · December 25, 2026",
+"Épargne : choisis le compte lié à chaque objectif. Quand tu mets de l'argent dans ce compte, par un virement ou une épargne, tu dis dans quel objectif il va, ou tu le divises entre plusieurs.":"Savings: choose the account linked to each goal. When you put money in that account, with a transfer or savings, you say which goal it goes to, or split it between several.",
+"L'argent déjà dans le compte s'affiche comme « à répartir » : place-le dans tes objectifs quand tu veux.":"Money already in the account shows as “to assign”: put it toward your goals whenever you like.",
+"Quand tu retires de l'argent du compte, tu peux dire de quel objectif il sort. Tes récurrentes gardent aussi leur répartition.":"When you take money out of the account, you can say which goal it comes from. Your recurring items also keep their split.",
+"Donne un nom, un montant cible, une date et ce que tu as déjà de côté. Ensuite, choisis le compte où se trouve l'argent sous chaque objectif : tu pourras y répartir ce que tu transfères dans ce compte.":"Give it a name, a target amount, a date and what you’ve already set aside. Then choose the account that holds the money under each goal: you’ll be able to split what you transfer into that account.",
+"Retiré de tes objectifs : {0}":"Taken from your goals: {0}",
+"Facultatif. Sans choix, tes objectifs ne baissent pas.":"Optional. If you leave this blank, your goals don’t go down.",
+"L'argent ira dans « {0} ».":"The money will go into “{0}”.",
+"Dans quel objectif ?":"Which goal?",
+"Retirer de quel objectif ?":"Take from which goal?",
+"{0} sur {1}":"{0} of {1}",
+"Montant pour {0}":"Amount for {0}",
+"Le reste":"The rest",
+"Tout":"All",
+"Parts égales":"Equal shares",
+"Vérifie les montants de tes objectifs, par exemple 42,50.":"Check your goal amounts, for example 42.50.",
+"La part de tes objectifs dépasse le montant de {0}.":"Your goals’ share exceeds the amount by {0}.",
+"Il reste {0} à répartir dans la page Épargne.":"{0} left to assign on the Savings page.",
+"« {0} » est lié à « {1} ».":"“{0}” is linked to “{1}”.",
+"« {0} » n'est plus lié à un compte.":"“{0}” is no longer linked to an account.",
+"{0} à répartir.":"{0} to assign.",
+"Répartir {0} de « {1} »":"Assign {0} from “{1}”",
+"Réduire tes objectifs de {0}":"Reduce your goals by {0}",
+"Entre un montant pour au moins un objectif.":"Enter an amount for at least one goal.",
+"Objectifs mis à jour.":"Goals updated.",
+"Compte lié":"Linked account",
+"Choisis le compte lié à chaque objectif. Ensuite, quand tu mets de l'argent dans ce compte, Horizon te demande dans quel objectif le placer.":"Choose the account linked to each goal. Then, when you put money in that account, Horizon asks which goal it’s for.",
+"Ajoute ton compte épargne dans la page":"Add your savings account on the",
+"pour le lier à tes objectifs.":"page to link it to your goals.",
+"Solde {0} · {1} dans tes objectifs":"Balance {0} · {1} in your goals",
+"à répartir":"to assign",
+"Tes objectifs dépassent le solde de":"Your goals exceed the balance by",
+"Répartir":"Assign",
+"Corriger":"Fix",
+"✓ Tout est réparti":"✓ Everything is assigned",
+"Objectifs liés":"Linked goals",
+"À répartir":"To assign",
+"En trop dans tes objectifs":"Excess in your goals",
 "Horizon":"Horizon",
 "(dette)":"(debt)",
 "Article":"Item",
@@ -1580,7 +1640,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "1 à 31":"1 to 31",
 "À partir de":"Starting from",
 "Vers":"To",
-"Pour l'objectif":"For the goal",
 "Les opérations déjà inscrites ne changent pas.":"Transactions already recorded do not change.",
 "Une fois par année":"Once a year",
 "Les dépenses qui arrivent une fois par année (assurances, immatriculation, cadeaux…). Horizon calcule combien mettre de côté chaque mois pour ne pas être pris de court.":"Expenses that come up once a year (insurance, registration, gifts…). Horizon works out how much to set aside each month so you’re not caught short.",
@@ -1600,7 +1659,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "Par mois":"Per month",
 "Tes objectifs":"Your goals",
 "Ajouter ou modifier des objectifs":"Add or edit goals",
-"Donne un nom, un montant cible, une date et ce que tu as déjà de côté. Ensuite, choisis l'objectif quand tu inscris une épargne avec le bouton +.":"Give it a name, a target amount, a date and what you’ve already set aside. Then choose the goal when you record savings with the + button.",
 "+ Ajouter un objectif":"+ Add a goal",
 "Enregistrer les objectifs":"Save goals",
 "Valeur nette":"Net worth",
@@ -2147,7 +2205,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "Étiquettes (facultatif)":"Tags (optional)",
 "Ex. voyage, rénos":"E.g. trip, renos",
 "Vers le compte":"To account",
-"Pour l'objectif (facultatif)":"For the goal (optional)",
 "Répéter chaque mois":"Repeat every month",
 "Dupliquer":"Duplicate",
 "Supprimer":"Delete",
@@ -2643,7 +2700,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Dépense de {0} répartie en {1} catégories{2}.":"Expense of {0} split into {1} categories{2}.",
 "Opération modifiée.":"Transaction updated.",
 ", répétée chaque mois":", repeated every month",
-"{0} de {1} ajoutée{2}{3}.":"{0} of {1} added{2}{3}.",
+"{0} de {1} ajoutée{2}{3}.{4}":"{0} of {1} added{2}{3}.{4}",
 "Espace plein : exporte puis supprime de vieilles opérations.":"Storage full: export, then delete old transactions.",
 "Copie de l'opération":"Copy of the transaction",
 "Opération supprimée.":"Transaction deleted.",
@@ -3057,7 +3114,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.29.1';
+const VERSION='1.30.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -3738,7 +3795,7 @@ function rendreMois(){
     const sg=x.type==='rev'?'+ ':x.type==='epa'?'→ ':x.type==='vir'?'⇄ ':'− ';
     const cp=empDe(x.emp)?esc(versTxt(x)):x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers))+(x.note?' · '+esc(x.note):''):x.compte?esc(x.note||TYPES[x.type]||'')+' · '+esc(nomCpt(x.compte)):'';
     const [db,fn]=lot.actif?[`<label class="op lot"><input type="checkbox" data-sel="${esc(x.id)}" data-g="${gi}"${lot.sel.has(x.id)?' checked':''}>`,'label']:[`<button class="op" data-id="${esc(x.id)}">`,'button'];
-    html+=`${db}${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${x.type==='vir'?tr('Virement'):esc(nomCat(x.cat))}</b><em>${parJour?'':jourCourt(x.date)+' · '}${cp||esc(x.note||TYPES[x.type]||'')}${x.groupe?tr(' · fractionnée'):''}${horsBudget(x)?tr(' · hors budget'):''}${(x.tags||[]).map(g=>' #'+esc(g)).join('')}${espace!=='perso'&&x.par?tr(' · inscrit par ')+esc(nomDe(x.par)):''}</em></span><span class="amt ${x.type==='rev'?'plus':''}">${sg}${$$(Math.round(+x.montant||0))}</span></${fn}>`;
+    html+=`${db}${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${x.type==='vir'?tr('Virement'):esc(nomCat(x.cat))}</b><em>${parJour?'':jourCourt(x.date)+' · '}${cp||esc(x.note||TYPES[x.type]||'')}${x.groupe?tr(' · fractionnée'):''}${horsBudget(x)?tr(' · hors budget'):''}${nomsObjs(x)?' · '+esc(nomsObjs(x)):''}${(x.tags||[]).map(g=>' #'+esc(g)).join('')}${espace!=='perso'&&x.par?tr(' · inscrit par ')+esc(nomDe(x.par)):''}</em></span><span class="amt ${x.type==='rev'?'plus':''}">${sg}${$$(Math.round(+x.montant||0))}</span></${fn}>`;
    }
   });
   $('ops').innerHTML=html||(filtre?tr('<p class="vide">Aucune opération ne correspond.</p>'):'')||tr('<p class="vide">Rien encore. Chaque opération que tu ajoutes s\'affiche ici, et tu peux la toucher pour la corriger.</p>');
@@ -3779,7 +3836,7 @@ function ciblesLot(){
   for(const id of lot.sel){const t=st.tx.get(id);if(!t)continue;
     if(ch==='emp'){if(empDe(val)&&(t.type==='dep'||t.type==='vir')&&t.emp!==val)out.push([id,{}])}
     else if(ch==='cat'){if(c&&t.type===c.type&&t.cat!==val)out.push([id,{cat:val}])}
-    else if(ch==='compte'){if(cptDe(val)&&(t.type==='dep'||t.type==='rev')&&t.compte!==val)out.push([id,{compte:val,cpt:1}])}
+    else if(ch==='compte'){if(cptDe(val)&&(t.type==='dep'||t.type==='rev')&&t.compte!==val)out.push([id,{compte:val,cpt:1,objs:undefined}])}
     else if(!(t.tags||[]).includes(val)&&(t.tags||[]).length<5)out.push([id,{tags:[...(t.tags||[]),val]}])}
   return out;
 }
@@ -3819,7 +3876,7 @@ $('lotChamp').onchange=()=>{$('lotVal').value='';majLot()};$('lotVal').onchange=
 $('lotGo').onclick=async()=>{
   if(lot.enCours)return;const ou=espace,ch=$('lotChamp').value,val=ch==='tag'?'#'+lireTags($('lotTag').value)[0]:$('lotVal').selectedOptions[0]?.textContent;
   const cib=ciblesLot(),liens=ch==='emp'?planLien(empDe($('lotVal').value),cib.map(([id])=>[id,st.tx.get(id)])):[];
-  const l=ch==='emp'?liens.map(x=>[x.id,x.n,x.t,['type','cat','emp','empd','vers','obj','compte','cpt']]):cib.map(([id,c])=>{const t=st.tx.get(id);return [id,{...t,...c},t,Object.keys(c)]});if(!l.length)return;
+  const l=ch==='emp'?liens.map(x=>[x.id,x.n,x.t,['type','cat','emp','empd','vers','obj','objs','compte','cpt']]):cib.map(([id,c])=>{const t=st.tx.get(id);return [id,{...t,...c},t,Object.keys(c)]});if(!l.length)return;
   const cles=l[0][3],ok=await ecrireLot(l),rate=l.length-ok.length,faitsL=new Set(ok.map(x=>x[0])),sup=[];
   for(const x of liens)if(x.sup&&faitsL.has(x.id))try{await supprTx(x.sup[0]);sup.push(x.sup)}catch(e){toast(tr('Un versement remplacé n\'a pas pu être retiré. Vérifie les doublons de cet emprunt.'))}
   for(const [id] of ok)lot.sel.delete(id);
@@ -4199,7 +4256,72 @@ function rendreResume(l,t,parC,parMois,avant){
 
 /* ---------- objectifs ---------- */
 function epaTx(){return st.mode==='nuage'?[...st.epa.values()]:[...st.tx.values()].filter(t=>t.type==='epa')}
-function epargneObj(o){return Math.round(+o.depart||0)+epaTx().filter(t=>t.obj===o.id).reduce((a,t)=>a+Math.round(+t.montant||0),0)}
+/* Un objectif peut être lié à un compte (o.cpt). Une opération dit quelle part va dans chaque objectif : objs:[{o,m}] en cents,
+   m négatif quand l'argent sort d'un objectif. Avant la 1.30.0 : obj = un seul objectif, pour tout le montant */
+function partsObj(t){return Array.isArray(t?.objs)?t.objs.filter(x=>x&&x.o&&Math.round(+x.m||0)).map(x=>({o:x.o,m:Math.round(+x.m)})):t?.obj?[{o:t.obj,m:Math.round(+t.montant||0)}]:[]}
+const cptObj=o=>cptDe(o?.cpt)?o.cpt:'';
+const objsDe=id=>st.objs.filter(o=>cptObj(o)===id);
+function txObjs(){return st.mode==='nuage'?[...new Map([...st.epa,...(st.ctx||[])]).values()]:[...st.tx.values()]}
+/* comme les soldes des comptes, une opération datée plus tard ne compte pas encore */
+function epargneObj(o){const a=auj();let v=Math.round(+o.depart||0);for(const t of txObjs())if(!(t.date>a))for(const x of partsObj(t))if(x.o===o.id)v+=x.m;return v}
+/* argent du compte qui n'est dans aucun objectif ; négatif si les objectifs dépassent le solde */
+const libreCpt=id=>(soldeAu(cptDe(id),auj())||0)-objsDe(id).reduce((a,o)=>a+epargneObj(o),0);
+const nomsObjs=t=>partsObj(t).map(x=>st.objs.find(o=>o.id===x.o)?.nom).filter(Boolean).join(' + ');
+/* partage une répartition entre les parties d'une dépense fractionnée, sans la compter deux fois */
+function couperObjs(objs,montants){const l=(objs||[]).map(x=>({...x}));return montants.map(m=>{const out=[];for(const x of l){const k=Math.min(m,Math.abs(x.m));if(k>0){const q=x.m<0?-k:k;out.push({o:x.o,m:q});x.m-=q;m-=k}}return out})}
+/* objectifs touchés par une opération : s=1 l'argent y entre, s=-1 il en sort. Le compte chèque sert à tout,
+   alors ses dépenses et ses revenus ne posent pas la question ; ses virements, oui */
+function groupesObj(type,compte,vers,garder){
+  const deux=type==='epa'||type==='vir',courant=c=>!c||c.genre==='dette'||['cheque','comptant'].includes(typeDe(c));
+  const D=deux?(cptDe(vers)?vers:''):type==='rev'&&!courant(cptDe(compte))?compte:'',S=type!=='rev'&&cptDe(compte)&&(deux||!courant(cptDe(compte)))?compte:'';
+  const g=(s,id,f)=>({s,cpt:id,l:st.objs.filter(o=>f(o)||(garder||[]).includes((s>0?'+':'-')+o.id))});
+  const out=D&&D===S?[]:[g(1,D,o=>D&&cptObj(o)===D||type==='epa'&&(!D||!cptObj(o))),g(-1,S,o=>S&&cptObj(o)===S)];
+  return out.filter(x=>x.l.length);
+}
+/* seul objectif lié au compte de destination : tout le montant y va, sauf avis contraire */
+const seulObj=g=>{const l=g&&g.s>0&&g.cpt?g.l.filter(o=>cptObj(o)===g.cpt):[];return l.length===1?l[0]:null};
+/* bloc de saisie de la répartition. ctx() renvoie {m, type, compte, vers} ou {m, groupes} */
+function blocRep(id,ctx){
+  const B=$(id);let v={},auto='',base='',garder=[],G=[],cle='';
+  const txt=c=>String(c/100).replace('.',VIR),k=(g,o)=>(g.s>0?'+':'-')+o.id,val=x=>String(v[x]||'').trim()?cents(v[x]):0;
+  const cleDe=c=>c.groupes?'':[c.type,c.compte||'',c.vers||''].join('|');
+  const somme=(g,sauf)=>g.l.reduce((a,o)=>a+(k(g,o)===sauf?0:val(k(g,o))||0),0);
+  const montrer=()=>{for(const i of B.querySelectorAll('[data-rk]'))if(i!==document.activeElement&&i.value!==(v[i.dataset.rk]||''))i.value=v[i.dataset.rk]||''};
+  /* compte où ira l'argent quand l'opération n'en précise pas : celui des objectifs choisis */
+  const versAuto=c=>{if(c.groupes||c.type!=='epa'||cptDe(c.vers)||c.edite)return '';const g=G.find(x=>x.s>0),l=g?[...new Set(g.l.filter(o=>val(k(g,o))>0).map(cptObj))]:[];return l.length===1&&l[0]!==c.compte?l[0]:''};
+  function maj(){
+    const c=ctx();if(auto)v[auto]=c.m>0?txt(c.m):'';montrer();
+    for(const [i,g] of G.entries()){const r=B.querySelector(`[data-rr="${i}"]`);if(!r)continue;const som=somme(g),va=g.s>0?versAuto(c):'';
+      r.textContent=(som>c.m&&c.m>0?tr`Dépasse le total de ${$$(som-c.m)}`:!(c.m>0)?tr('Entre d\'abord le montant total.'):som===c.m?tr('Tout est réparti.'):g.s>0&&!som&&!c.groupes&&!g.l.some(cptObj)?tr('Facultatif.'):g.s<0&&!c.groupes?(som?tr`Retiré de tes objectifs : ${$$(som)}`:tr('Facultatif. Sans choix, tes objectifs ne baissent pas.')):tr`Reste à répartir : ${$$(c.m-som)}`)+(va?tr` L'argent ira dans « ${nomCpt(va)} ».`:'');
+      r.classList.toggle('neg',c.m>0&&som>c.m)}
+  }
+  function rendre(){
+    const c=ctx(),n=cleDe(c);G=c.groupes||groupesObj(c.type,c.compte,c.vers,n===base?garder:[]);
+    if(!c.groupes&&n!==cle){ // compte ou type changé : on ne garde que ce qui est encore offert
+      cle=n;const vus=G.flatMap(g=>g.l.map(o=>k(g,o)));for(const x in v)if(!vus.includes(x))delete v[x];if(auto&&!vus.includes(auto))auto='';
+      const g=G.find(x=>x.s>0),o=seulObj(g);if(n!==base&&o&&!somme(g)&&!auto)auto=k(g,o)}
+    B.hidden=!G.length;
+    B.innerHTML=G.map((g,i)=>`<div class="repg" role="group" aria-label="${g.s>0?tr('Dans quel objectif ?'):tr('Retirer de quel objectif ?')}"><h3>${g.s>0?tr('Dans quel objectif ?'):tr('Retirer de quel objectif ?')}</h3>${g.l.map(o=>tr`<div class="repl"><span class="txt"><b>${esc(o.nom)}</b><em>${$$(epargneObj(o))} sur ${$$(Math.round(+o.cible||0))}</em></span><input inputmode="decimal" autocomplete="off" placeholder="0" data-rk="${esc(k(g,o))}" value="${esc(v[k(g,o)]||'')}" aria-label="Montant pour ${esc(o.nom)}"><button type="button" class="mini" data-rt="${esc(k(g,o))}">${g.l.length>1?tr('Le reste'):tr('Tout')}</button></div>`).join('')}${g.l.length>1&&g.s>0?tr('<button type="button" class="lien" data-req="1" style="padding-left:0">Parts égales</button>'):''}<div class="reste" data-rr="${i}" aria-live="polite"></div></div>`).join('');
+    maj();
+  }
+  B.addEventListener('input',e=>{const x=e.target.dataset.rk;if(!x)return;if(auto===x)auto='';v[x]=e.target.value;maj()});
+  B.addEventListener('click',e=>{
+    const t=e.target.closest('[data-rt]'),q=e.target.closest('[data-req]');if(!t&&!q)return;const m=ctx().m;if(!(m>0)){maj();return}
+    if(t){const x=t.dataset.rt,g=G.find(g=>g.l.some(o=>k(g,o)===x)),r=Math.max(0,m-somme(g,x));if(auto===x)auto='';v[x]=r?txt(r):''}
+    else{const g=G.find(g=>g.s>0),n=g.l.length,p=Math.floor(m/n);auto='';g.l.forEach((o,i)=>{const y=p+(i<m-p*n?1:0);v[k(g,o)]=y?txt(y):''})}
+    maj()});
+  return {rendre,maj,
+    /* x : opération ou récurrente déjà enregistrée, dont le choix est respecté ; copie : on repart de ses parts */
+    init(x,copie){v={};auto='';base='';garder=[];cle='';if(!x)return;const l=partsObj(x);for(const p of l)v[(p.m<0?'-':'+')+p.o]=txt(Math.abs(p.m));
+      const n=cleDe({type:x.emp&&empDe(x.emp)?'vir':x.type,compte:x.compte,vers:x.emp&&empDe(x.emp)?x.emp:x.vers});if(!copie){base=cle=n;garder=Object.keys(v)}
+      if(l.length===1&&l[0].m===Math.round(+x.montant||0))auto='+'+l[0].o},
+    lire(){const c=ctx(),objs=[];let err='',reste=0;
+      for(const g of G){const som=somme(g);if(g.l.some(o=>isNaN(val(k(g,o)))))err=tr('Vérifie les montants de tes objectifs, par exemple 42,50.');else if(som>c.m)err=tr`La part de tes objectifs dépasse le montant de ${$$(som-c.m)}.`;
+        for(const o of g.l){const m=val(k(g,o));if(m>0)objs.push({o:o.id,m:g.s*m})}
+        if(g.s>0&&g.l.some(o=>cptObj(o)&&cptObj(o)===g.cpt))reste=c.m-som}
+      return {err,objs,reste,lie:G.some(g=>g.s>0&&g.cpt&&g.l.some(o=>cptObj(o)===g.cpt)),vers:versAuto(c)}}};
+}
+const txtReste=m=>m>0?tr` Il reste ${$$(m)} à répartir dans la page Épargne.`:'';
 function infoObj(o){
   const ep=epargneObj(o),cible=Math.round(+o.cible||0),reste=Math.max(0,cible-ep);
   const a=auj(),cur=+a.slice(0,4)*12+ +a.slice(5,7);let mois=0,mens=0;
@@ -4207,17 +4329,49 @@ function infoObj(o){
   return {ep,cible,reste,mois,mens,pct:cible?Math.min(100,Math.round(ep/cible*100)):0};
 }
 const moisAn=d=>d&&/^\d{4}-\d{2}$/.test(d)?MOIS[+d.slice(5,7)-1]+' '+d.slice(0,4):'';
+/* change des objectifs enregistrés, et leur brouillon s'il est ouvert */
+async function changerObjs(f){await sauverObjs(st.objs.map(f));if(st.objsDraft){st.objsDraft=st.objsDraft.map(f);rendreObjEdit()}}
+$('objCards').addEventListener('change',async e=>{
+  const id=e.target.dataset.olie;if(!id)return;const o=st.objs.find(x=>x.id===id),nv=e.target.value,av=o?.cpt||'',esp=espace;if(!o)return;
+  const lier=c=>changerObjs(x=>{if(x.id!==id)return x;const {cpt,...y}=x;return c?{...y,cpt:c}:y});
+  try{await lier(nv);const l=nv?libreCpt(nv):0;
+    toast((nv?tr`« ${o.nom} » est lié à « ${nomCpt(nv)} ».`:tr`« ${o.nom} » n'est plus lié à un compte.`)+(l>0?tr` ${$$(l)} à répartir.`:''),async()=>{if(espace===esp)await lier(av)})}
+  catch(err){rendre();if(err?.message!=='pas pret')toast(tr('Échec de l\'enregistrement. Réessaie.'))}
+});
+/* répartir l'argent déjà dans un compte lié (s=1), ou réduire des objectifs qui dépassent son solde (s=-1) */
+let orEd=null; // {id: compte, s, esp}
+const repO=blocRep('orRep',()=>({m:orEd?Math.max(0,libreCpt(orEd.id)*orEd.s):0,groupes:orEd?[{s:orEd.s,cpt:orEd.id,l:objsDe(orEd.id)}]:[]}));
+function fermerOr(){orEd=null;$('orForm').hidden=true}
+$('orAnn').onclick=fermerOr;
+$('objCptes').addEventListener('click',e=>{const b=e.target.closest('[data-orep]');if(!b)return;const id=b.dataset.orep,l=libreCpt(id);if(!l)return;
+  orEd={id,s:l>0?1:-1,esp:espace};$('orErr').textContent='';$('orT').textContent=l>0?tr`Répartir ${$$(l)} de « ${nomCpt(id)} »`:tr`Réduire tes objectifs de ${$$(-l)}`;
+  $('orForm').hidden=false;repO.init();repO.rendre();$('orForm').scrollIntoView({block:'nearest'});$('orT').focus({preventScroll:true})});
+$('orForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!orEd)return;const x=repO.lire(),esp=espace;if(x.err||!x.objs.length){$('orErr').textContent=x.err||tr('Entre un montant pour au moins un objectif.');return}
+  const d=new Map(x.objs.map(y=>[y.o,y.m])),ajouter=k=>changerObjs(o=>d.has(o.id)?{...o,depart:Math.round(+o.depart||0)+k*d.get(o.id)}:o),ed=orEd;
+  $('orOk').disabled=true;fermerOr();
+  try{await ajouter(1);toast(tr('Objectifs mis à jour.'),async()=>{if(espace===esp)await ajouter(-1)})}
+  catch(err){orEd=ed;$('orForm').hidden=false;$('orErr').textContent=tr('Échec de l\'enregistrement. Réessaie.')}
+  $('orOk').disabled=false;
+});
 function rendreEpargne(){
   const infos=st.objs.map(o=>({o,...infoObj(o)}));
   const tot=infos.reduce((a,x)=>a+x.ep,0),cib=infos.reduce((a,x)=>a+x.cible,0),mens=infos.reduce((a,x)=>a+(x.reste?x.mens:0),0);
   $('oTot').textContent=$$(tot);$('oNb').textContent=st.objs.length;$('oCible').textContent=$$(cib);$('oMens').textContent=$$(mens);
   $('oMeter').innerHTML=cib?`<i class="d" style="width:${Math.min(100,tot/cib*100)}%"></i>`:'';
   $('oCap').textContent=!st.objs.length?tr('Crée ton premier objectif : fonds d\'urgence, voyage, mise de fonds…'):cib?tr`${Math.round(Math.min(1,tot/cib)*100)} % de tes objectifs atteints. Mets ${$$(mens)} par mois pour tous les atteindre à temps.`:'';
+  const offerts=st.cpts.filter(c=>c.genre!=='dette'&&typeDe(c)!=='bien');
   $('objCards').innerHTML=infos.length?infos.map(x=>{
     const fait=x.cible&&x.ep>=x.cible;
     const msg=fait?tr('Objectif atteint. Bravo !'):!x.o.date?tr`Il reste ${$$(x.reste)}. Ajoute une date pour savoir combien mettre de côté chaque mois.`:x.mois<=0?tr`Échéance passée (${moisAn(x.o.date)}). Il manque ${$$(x.reste)}.`:tr`Mets ${$$(x.mens)} par mois pour l'atteindre en ${moisAn(x.o.date)}.`;
-    return tr`<div class="obj${fait?' fait':''}"><h3>${esc(x.o.nom)}</h3><div class="num">${$$(x.ep)} <span class="lab">sur ${$$(x.cible)}</span></div><div class="bar"><i style="width:${x.pct}%"></i></div><div class="cap">${x.pct} % · ${esc(msg)}</div></div>`}).join('')
+    return tr`<div class="obj${fait?' fait':''}"><h3>${esc(x.o.nom)}</h3><div class="num">${$$(x.ep)} <span class="lab">sur ${$$(x.cible)}</span></div><div class="bar"><i style="width:${x.pct}%"></i></div><div class="cap">${x.pct} % · ${esc(msg)}</div>${offerts.length?tr`<label class="olie">Compte lié<select data-olie="${esc(x.o.id)}"><option value="">Aucun compte</option>${offerts.concat(st.cpts.filter(c=>c.id===x.o.cpt&&!offerts.includes(c))).map(c=>`<option value="${esc(c.id)}"${c.id===x.o.cpt?' selected':''}>${esc(c.nom)}</option>`).join('')}</select></label>`:''}</div>`}).join('')
     :tr('<p class="vide">Aucun objectif pour l\'instant. Ouvre « Ajouter ou modifier des objectifs » juste en dessous.</p>');
+  const lies=st.cpts.filter(c=>objsDe(c.id).length),aide=$('objAide');
+  aide.hidden=!st.objs.length||lies.length>0;
+  if(!aide.hidden)aide.innerHTML=offerts.length?tr('Choisis le compte lié à chaque objectif. Ensuite, quand tu mets de l\'argent dans ce compte, Horizon te demande dans quel objectif le placer.'):tr('Ajoute ton compte épargne dans la page <a href="#comptes">Comptes</a> pour le lier à tes objectifs.');
+  $('objCptes').innerHTML=lies.map(c=>{const s=soldeAu(c,auj())||0,l=libreCpt(c.id);
+    return tr`<div class="ocl"><span class="txt"><b>${esc(c.nom)}</b><em>Solde ${$$(s)} · ${$$(s-l)} dans tes objectifs</em></span>${l?tr`<span class="${l<0?'neg':''}">${l>0?tr`<b>${$$(l)}</b> à répartir`:tr`Tes objectifs dépassent le solde de <b>${$$(-l)}</b>`}</span><button type="button" class="mini" data-orep="${esc(c.id)}">${l>0?tr('Répartir'):tr('Corriger')}</button>`:tr('<span class="cap">✓ Tout est réparti</span>')}</div>`}).join('');
+  if(orEd&&(orEd.esp!==espace||!cptDe(orEd.id)||libreCpt(orEd.id)*orEd.s<=0))fermerOr();else if(orEd)repO.maj();
   if(!st.objs.length)$('objGerer').open=true;
   if(!st.objsDraft)rendreObjEdit();
   rendreValeur();
@@ -4280,8 +4434,8 @@ function majCptSaisie(){
   if(vers){$('fVersLab').textContent=ty==='vir'?(emp?tr('Vers'):tr('Vers le compte')):tr('Placé dans (facultatif)');$('fVers').innerHTML=optCpts(null,null,ty==='vir'?tr('Choisir…'):tr('Aucun compte'))+(emp?optEmps():'');$('fVers').value=cptDe(d.vers)||emp&&empDe(d.vers)?d.vers:'';d.vers=$('fVers').value}else d.vers='';
   majEmpSaisie();
 }
-$('fCpt').addEventListener('change',e=>{if(st.draft)st.draft.compte=e.target.value});
-$('fVers').addEventListener('change',e=>{if(!st.draft)return;st.draft.vers=e.target.value;$('err').textContent='';majEmpSaisie()});
+$('fCpt').addEventListener('change',e=>{if(st.draft){st.draft.compte=e.target.value;majObjSelect()}});
+$('fVers').addEventListener('change',e=>{if(!st.draft)return;st.draft.vers=e.target.value;$('err').textContent='';majEmpSaisie();majObjSelect()});
 for(const i of ['montant','fDate'])$(i).addEventListener('input',()=>{if(st.draft?.type==='vir')majEmpSaisie()});
 $('cfType').innerHTML=FAMCPT.map(f=>`<optgroup label="${f.nom}">${f.types.map(k=>`<option value="${k}">${TYPCPT[k][0]}</option>`).join('')}</optgroup>`).join('');
 const majCfLab=()=>{$('cfSoldeLab').textContent=TYPCPT[$('cfType').value][1]==='dette'?tr('Montant dû au départ ($)'):tr('Solde de départ ($)')};
@@ -4360,11 +4514,13 @@ function rendreCompte(c){
     <div class="acts"><button class="btn2" data-ca="ajust">Ajuster le solde</button><button class="btn2" data-ca="modif">Modifier</button><button class="btn2" data-ca="defaut">${cptDefaut()===c.id?tr('✓ Compte par défaut'):tr('Utiliser par défaut')}</button></div>`;
   if(cEdit==='ajust')h+=tr`<div class="formc"><label>${dette?tr('Montant dû'):tr('Solde')} selon ta banque ($)<input inputmode="decimal" id="caVal" value="${v!=null?String(Math.abs(v)/100).replace('.',VIR):''}" autocomplete="off"></label><label>En date du<input type="date" id="caDate" value="${auj()}" max="${auj()}"></label><div class="acts"><button class="btn" data-ca="ajustOk">Enregistrer le solde</button><button class="btn2" data-ca="fermer">Annuler</button></div></div>`;
   if(cEdit==='modif')h+=tr`<div class="formc"><label>Nom<input type="text" id="caNom" maxlength="40" value="${esc(c.nom)}"></label><label>Type<select id="caType">${$('cfType').innerHTML}</select></label><label id="caTitL">Titulaire<select id="caTit">${optTitForm(titulaire(c)?.id||'')}</select></label><label id="caTitNL" hidden>Nom de la personne<input type="text" id="caTitN" maxlength="30" autocomplete="off"></label><label>${dette?tr('Montant dû au départ'):tr('Solde de départ')} ($)<input inputmode="decimal" id="caDep" value="${aj0?String(Math.abs(aj0.montant)/100).replace('.',VIR):'0'}" autocomplete="off"></label><label>En date du<input type="date" id="caDepD" value="${aj0?aj0.date:auj()}" max="${auj()}"></label><div class="acts"><button class="btn" data-ca="modifOk">Enregistrer</button><button class="btn2" data-ca="fermer">Annuler</button><button class="btn2" data-ca="suppr" style="color:var(--redink)">Supprimer le compte</button></div></div>`;
+  const lob=objsDe(c.id),lib=lob.length?libreCpt(c.id):0;
+  if(lob.length)h+=tr`<h2 style="margin-top:24px">Objectifs liés</h2>${lob.map(o=>tr`<div class="ocl"><span class="txt"><b>${esc(o.nom)}</b></span><span>${$$(epargneObj(o))} sur ${$$(Math.round(+o.cible||0))}</span></div>`).join('')}<div class="ocl"><span class="txt">${lib>0?tr('À répartir'):lib<0?tr('En trop dans tes objectifs'):tr('Tout est réparti.')}</span>${lib?`<b class="${lib<0?'neg':''}">${$$(Math.abs(lib))}</b>`:''}<a href="#epargne">Voir l'épargne</a></div>`;
   h+=tr`<h2 style="margin-top:24px">Opérations du compte</h2><div id="cOps">`;
   let jour='';for(const x of ops.slice(0,150)){
     if(x.date!==jour){jour=x.date;h+=`<h3>${esc(dateLongue(x.date))}</h3>`}
     const dl=deltaTx(x,c),lab=x.type==='vir'?tr('Virement'):esc(nomCat(x.cat)),sous=empDe(x.emp)?esc(versTxt(x)):x.type==='vir'||(x.type==='epa'&&x.vers)?esc(nomCpt(x.compte))+' → '+esc(nomCpt(x.vers)):esc(x.note||TYPES[x.type]||'');
-    h+=`<button class="op" data-id="${esc(x.id)}">${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${lab}</b><em>${sous}</em></span><span class="amt ${(dette?-dl:dl)>0?'plus':''}">${dl>0?'+ ':'− '}${$$(Math.abs(dl))}</span></button>`}
+    h+=`<button class="op" data-id="${esc(x.id)}">${x.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(x.cat)}<span class="txt"><b style="font-weight:500">${lab}</b><em>${sous}${nomsObjs(x)?' · '+esc(nomsObjs(x)):''}</em></span><span class="amt ${(dette?-dl:dl)>0?'plus':''}">${dl>0?'+ ':'− '}${$$(Math.abs(dl))}</span></button>`}
   h+=ops.length?(ops.length>150?tr`<p class="cap">Les 150 plus récentes sont affichées.</p>`:''):tr('<p class="vide">Aucune opération rattachée à ce compte. Choisis-le dans la saisie (bouton +) pour suivre son solde.</p>');
   h+='</div></div>';
   $('cDetail').innerHTML=h;
@@ -4437,12 +4593,8 @@ $('objSave').onclick=async()=>{
   try{await sauverObjs(l);st.objsDraft=null;rendreObjEdit();rendre();toast(tr('Objectifs enregistrés.'))}catch(e){toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 };
 $('objReset').onclick=()=>{st.objsDraft=null;rendreObjEdit()};
-function majObjSelect(){
-  const show=st.draft?.type==='epa'&&st.objs.length;
-  $('fObjL').hidden=!show;
-  if(show){$('fObj').innerHTML=tr('<option value="">Aucun</option>')+st.objs.map(o=>`<option value="${esc(o.id)}">${esc(o.nom)}</option>`).join('');$('fObj').value=st.objs.some(o=>o.id===st.draft.obj)?st.draft.obj:''}
-}
-$('fObj').addEventListener('change',e=>{if(st.draft)st.draft.obj=e.target.value});
+const repF=blocRep('fRep',()=>({m:cents($('montant').value)||0,type:st.draft?.type,compte:st.draft?.compte,vers:st.draft?.vers,edite:!!edit}));
+function majObjSelect(){if(st.draft)repF.rendre()}
 
 /* ---------- budget et annuelles ---------- */
 function depParMois(){const m=new Map();for(const t of st.tx.values()){if(t.type!=='dep'||horsBudget(t)||typeof t.date!=='string'||!t.date.startsWith(st.an+'-'))continue;const k=+t.date.slice(5,7);if(!m.has(k))m.set(k,new Map());const c=m.get(k);c.set(t.cat,(c.get(t.cat)||0)+Math.round(+t.montant||0))}return m}
@@ -4699,13 +4851,21 @@ function rendreRecBox(){
 async function ajouterRec(r){
   if(r.emp){const e=empDe(r.emp);if(e)await ecrireTx(idVers(e,r.empd),opVers(e,{date:r.empd,pay:r.montant}));return}
   const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-  await ecrireTx(id,{...(uid?{par:uid}:{}),type:r.type,montant:r.montant,cat:r.cat,date:dateRec(r),note:r.note||'',rec:r.id,...(r.obj?{obj:r.obj}:{}),...(r.compte&&cptDe(r.compte)?{compte:r.compte,cpt:1}:{}),...(r.vers&&cptDe(r.vers)?{vers:r.vers,cpt:1}:{}),cree:new Date().toISOString()});
+  const {objs,reste}=partsRec(r);
+  await ecrireTx(id,{...(uid?{par:uid}:{}),type:r.type,montant:r.montant,cat:r.cat,date:dateRec(r),note:r.note||'',rec:r.id,...(objs.length?{objs}:{}),...(r.compte&&cptDe(r.compte)?{compte:r.compte,cpt:1}:{}),...(r.vers&&cptDe(r.vers)?{vers:r.vers,cpt:1}:{}),cree:new Date().toISOString()});
+  return reste;
+}
+/* répartition d'une récurrente ; sans choix enregistré, tout va dans l'objectif lié s'il n'y en a qu'un */
+function partsRec(r){
+  const g=groupesObj(r.type,r.compte,r.vers).find(x=>x.s>0),u=seulObj(g),neuf=!Array.isArray(r.objs)&&!r.obj;
+  const objs=neuf&&u?[{o:u.id,m:r.montant}]:partsObj(r).filter(x=>st.objs.some(o=>o.id===x.o));
+  return {objs,reste:g?.cpt&&g.l.some(o=>cptObj(o)===g.cpt)?Math.max(0,r.montant-objs.reduce((a,x)=>a+Math.max(0,x.m),0)):0};
 }
 $('recBox').addEventListener('click',async e=>{
   const ok=e.target.closest('[data-ok]'),sk=e.target.closest('[data-skip]'),tout=e.target.closest('[data-tout]');
   try{
-    if(ok){const r=recDe(ok.dataset.ok);if(r){ok.disabled=true;await ajouterRec(r);rendre();toast(tr`${nomCat(r.cat)} ajouté pour ${MOIS[st.mo-1]}.`)}}
-    if(tout){const l=aConfirmer();tout.disabled=true;for(const r of l)await ajouterRec(r);rendre();toast(tr`${l.length} opérations ajoutées.`)}
+    if(ok){const r=recDe(ok.dataset.ok);if(r){ok.disabled=true;const k=await ajouterRec(r);rendre();toast(tr`${nomCat(r.cat)} ajouté pour ${MOIS[st.mo-1]}.`+txtReste(k))}}
+    if(tout){const l=aConfirmer();tout.disabled=true;let k=0;for(const r of l)k+=await ajouterRec(r)||0;rendre();toast(tr`${l.length} opérations ajoutées.`+txtReste(k))}
     if(sk?.dataset.skip.startsWith('emp|')){const [,id,d]=sk.dataset.skip.split('|');await sauverEmps(st.emps.map(x=>x.id===id?{...x,ignores:[...(x.ignores||[]),d]}:x))}
     else if(sk){const k=moisCle();await sauverRecs(st.recs.map(x=>x.id===sk.dataset.skip?{...x,ignores:[...(x.ignores||[]).filter(m=>m>=String(st.an-1)),k]}:x))}
   }catch(err){toast(tr('Échec de l\'enregistrement. Réessaie.'))}
@@ -4728,6 +4888,7 @@ $('recEdit').addEventListener('click',async e=>{
   catch(err){b.disabled=false;toast(tr('Échec. Réessaie.'))}
 });
 /* ajout et modification directe d'une récurrente */
+const repR=blocRep('rcRep',()=>{const type=$('rcType').value;return {m:cents($('rcM').value)||0,type,compte:$('rcCpt').value,vers:type==='epa'||type==='vir'?$('rcVers').value:'',edite:!!rcEd?.id}});
 let rcEd=null; // {id ou null, esp}
 function fermerRec(){rcEd=null;$('rcForm').hidden=true;$('rcNouv').hidden=false}
 function ouvrirRec(r){
@@ -4739,8 +4900,8 @@ function ouvrirRec(r){
   const m=moisCour();$('rcDeb').innerHTML=[0,1,2,3].map(i=>moisDecal(m,i)).map(k=>`<option value="${k}">${MOIS[+k.slice(5,7)-1]} ${k.slice(0,4)}</option>`).join('');
   $('rcDebL').hidden=!!r;$('rcNoteE').hidden=!r;
   const o=vide=>`<option value="">${vide}</option>`+st.cpts.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
-  $('rcCpt').innerHTML=o(tr('Aucun compte'));$('rcVers').innerHTML=o(tr('Aucun compte'));$('rcObj').innerHTML=tr('<option value="">Aucun</option>')+st.objs.map(x=>`<option value="${esc(x.id)}">${esc(x.nom)}</option>`).join('');
-  $('rcCpt').value=r?(cptDe(r.compte)?r.compte:''):cptDefaut()||'';$('rcVers').value=cptDe(r?.vers)?r.vers:'';$('rcObj').value=st.objs.some(x=>x.id===r?.obj)?r.obj:'';
+  $('rcCpt').innerHTML=o(tr('Aucun compte'));$('rcVers').innerHTML=o(tr('Aucun compte'));
+  $('rcCpt').value=r?(cptDe(r.compte)?r.compte:''):cptDefaut()||'';$('rcVers').value=cptDe(r?.vers)?r.vers:'';repR.init(r&&(Array.isArray(r.objs)||r.obj)?r:null);
   majRecType(r?.cat);$('rcForm').scrollIntoView({block:'nearest'});if(!tactile)$('rcM').focus();
 }
 function majRecType(cat){
@@ -4748,21 +4909,24 @@ function majRecType(cat){
   $('rcCatL').hidden=ty==='vir';$('rcCat').innerHTML=(l.length>1?tr('<option value="">Choisir…</option>'):'')+l.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
   if(l.some(c=>c.id===cat))$('rcCat').value=cat;
   $('rcCptL').hidden=!st.cpts.length;$('rcCptT').textContent=ty==='rev'?tr('Déposé dans'):ty==='dep'?tr('Payé avec'):tr('Du compte');
-  $('rcVersL').hidden=!st.cpts.length||(ty!=='vir'&&ty!=='epa');$('rcObjL').hidden=ty!=='epa'||!st.objs.length;
+  $('rcVersL').hidden=!st.cpts.length||(ty!=='vir'&&ty!=='epa');repR.rendre();
 }
+for(const i of ['rcCpt','rcVers'])$(i).addEventListener('change',()=>repR.rendre());
+$('rcM').addEventListener('input',()=>repR.maj());
 $('rcType').onchange=()=>majRecType($('rcCat').value);
 $('rcNouv').onclick=()=>ouvrirRec();$('rcAnn').onclick=fermerRec;
 $('rcForm').addEventListener('submit',async e=>{
   e.preventDefault();if(!rcEd)return;const err=(t,id)=>{$('rcErr').textContent=t;$(id)?.focus()};err('');
-  const type=$('rcType').value,montant=cents($('rcM').value),jour=/^\d{1,2}$/.test($('rcJour').value.trim())?+$('rcJour').value:0,cat=type==='vir'?'virement':$('rcCat').value,compte=$('rcCpt').value,vers=type==='vir'||type==='epa'?$('rcVers').value:'',obj=type==='epa'?$('rcObj').value:'';
+  const type=$('rcType').value,montant=cents($('rcM').value),jour=/^\d{1,2}$/.test($('rcJour').value.trim())?+$('rcJour').value:0,cat=type==='vir'?'virement':$('rcCat').value,compte=$('rcCpt').value,rep=repR.lire(),vers=type==='vir'||type==='epa'?$('rcVers').value||rep.vers:'';
   if(!(montant>0))return err(tr('Entre un montant, par exemple 42,50.'),'rcM');
   if(!cat)return err(tr('Choisis une catégorie.'),'rcCat');
   if(jour<1||jour>31)return err(tr('Entre le jour du mois, de 1 à 31.'),'rcJour');
   if(type==='vir'&&(!compte||!vers))return err(tr('Choisis d\'où part l\'argent et où il va.'),compte?'rcVers':'rcCpt');
   if(vers&&vers===compte)return err(tr('Choisis deux comptes différents.'),'rcVers');
+  if(rep.err)return err(rep.err);
   const id=rcEd.id,ancien=id?st.recs.find(x=>x.id===id):null;if(id&&!ancien){fermerRec();toast(tr('Cette récurrente a déjà été arrêtée.'));return}
   const n={...(ancien||{id:'r'+Date.now().toString(36),debut:$('rcDeb').value,ignores:[]}),type,montant,cat,note:$('rcNote').value.trim().slice(0,120),jour};
-  for(const [k,x] of [['compte',compte],['vers',vers],['obj',obj]])if(x)n[k]=x;else delete n[k];
+  delete n.obj;for(const [k,x] of [['compte',compte],['vers',vers],['objs',rep.objs.length||rep.lie?rep.objs:null]])if(x)n[k]=x;else delete n[k];
   $('rcOk').disabled=true;
   try{await sauverRecs(ancien?st.recs.map(x=>x.id===id?n:x):[...st.recs,n]);fermerRec();toast(ancien?tr('Récurrente modifiée.'):tr('Récurrente ajoutée.'))}
   catch(e2){$('rcErr').textContent=tr('Échec de l\'enregistrement. Réessaie.')}
@@ -4808,7 +4972,7 @@ function ouvrir(id,brouillon){
   $('toast').classList.remove('on');
   edit=id||null;
   const t=id?getTx(id):null;
-  const d=brouillon||(t?{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',VIR),cat:t.cat,date:t.date,note:t.note||'',obj:t.obj||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||'',tags:(t.tags||[]).join(', '),groupe:t.groupe||'',prv:t.prv?t.prv+'|'+(t.prvDe||''):''}:{type:'dep',montant:'',cat:null,date:defDate(),note:'',compte:cptDefaut(),vers:'',tags:''});
+  const d=brouillon||(t?{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',VIR),cat:t.cat,date:t.date,note:t.note||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||'',tags:(t.tags||[]).join(', '),groupe:t.groupe||'',prv:t.prv?t.prv+'|'+(t.prvDe||''):''}:{type:'dep',montant:'',cat:null,date:defDate(),note:'',compte:cptDefaut(),vers:'',tags:''});
   if(!brouillon)d.recu=t?.articles?.length?{articles:t.articles.map(a=>({nom:a.n,m:a.m,cat:a.c})),total:t.montant}:null;
   st.draft=d;$('recuCap').textContent=RECU_TXT;
   $('fTitre').textContent=id?tr('Modifier l\'opération'):tr('Nouvelle opération');
@@ -4816,6 +4980,7 @@ function ouvrir(id,brouillon){
   $('montant').value=d.montant;$('fDate').value=d.date;$('fNote').value=d.note;$('err').textContent='';
   $('fTags').value=d.tags||'';$('tagsL').innerHTML=tousTags().map(x=>`<option value="${esc(x)}">`).join('');
   d.parts=null;$('fSplit').hidden=true;$('fSplitB').textContent=tr('Répartir entre plusieurs catégories');
+  if(t)repF.init(t);else repF.init(d.objs?.length?{...d,montant:cents(d.montant)}:null,1);
   setType(d.type,d.cat);rendreRecu();
   $('voile').classList.add('ouvert');$('voile').setAttribute('aria-hidden','false');
   if(!tactile)setTimeout(()=>$('montant').focus(),30);
@@ -4825,7 +4990,7 @@ function fermer(){$('voile').classList.remove('ouvert');$('voile').setAttribute(
 function setType(ty,cat){
   if(ty==='vir'&&!virPossible())ty='dep';
   st.draft.type=ty;
-  setTimeout(majObjSelect);majCptSaisie();majPrvSaisie();
+  majCptSaisie();majObjSelect();majPrvSaisie();
   $('fSplitL').hidden=!(ty==='dep'&&!edit);if(ty!=='dep'&&st.draft.parts){st.draft.parts=null;$('fSplit').hidden=true;$('fSplitB').textContent=tr('Répartir entre plusieurs catégories')}
   $('fCats').hidden=ty==='vir'||!!st.draft.parts;
   if(ty==='vir'){for(const b of $('fType').children)b.setAttribute('aria-pressed',b.dataset.t===ty);st.draft.cat='virement';$('fCats').innerHTML='';return}
@@ -4850,10 +5015,12 @@ $('feuille').addEventListener('submit',async e=>{
   const ancien=edit?getTx(edit):null;
   const versE=st.draft.type==='vir'?empDe(st.draft.vers):null;
   if(st.draft.type==='vir'&&!versE){if(!st.draft.compte||!st.draft.vers){$('err').textContent=tr('Choisis d\'où part l\'argent et où il va.');return}if(st.draft.compte===st.draft.vers){$('err').textContent=tr('Choisis deux comptes différents.');return}}
+  const rep=repF.lire();if(rep.err){$('err').textContent=rep.err;return}
   const id=edit||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const obj={...(uid?{par:ancien?.par||uid}:{}),type:st.draft.type,montant:c,cat:st.draft.cat,date,note:$('fNote').value.trim().slice(0,120),cree:ancien?.cree||new Date().toISOString()};
   const etaitEdit=!!edit,repete=!etaitEdit&&!versE&&$('fRec').checked;
-  if(obj.type==='epa'&&st.draft.obj&&st.objs.some(o=>o.id===st.draft.obj))obj.obj=st.draft.obj;
+  if(rep.objs.length)obj.objs=rep.objs;
+  if(rep.vers)st.draft.vers=rep.vers;
   if(st.draft.compte&&cptDe(st.draft.compte))obj.compte=st.draft.compte;
   if((obj.type==='epa'||obj.type==='vir')&&st.draft.vers&&cptDe(st.draft.vers)&&st.draft.vers!==obj.compte)obj.vers=st.draft.vers;
   if(obj.compte||obj.vers)obj.cpt=1;
@@ -4873,24 +5040,24 @@ $('feuille').addEventListener('submit',async e=>{
     try{await enregistrerLiens([x]);const ou=suivreMois(+date.slice(0,4),+date.slice(5,7));rendre();
       toast(tr`Versement de ${$$(c)} sur « ${versE.nom} » ${etaitEdit?tr('enregistré'):tr('ajouté')}${ou}.${x.sup?tr(' Il remplace celui que Horizon avait inscrit.'):''}`,async()=>{if(ancien)await ecrireTx(id,ancien);else await supprTx(id);if(x.sup)await ecrireTx(...x.sup);rendre()})}
     catch(err){toast(tr('Échec de l\'enregistrement. Réessaie.'))}return}
-  if(parts){const g='g'+Date.now().toString(36);try{let i=0;for(const x of parts){const ar=arts.filter(a=>a.c===x.cat),o2={...obj,cat:x.cat,montant:x.m,groupe:g};if(ar.length)o2.articles=ar;else delete o2.articles;await ecrireTx(id+(i?'-'+i:''),o2);i++}
+  if(parts){const g='g'+Date.now().toString(36),po=couperObjs(obj.objs,parts.map(x=>x.m));try{let i=0;for(const x of parts){const ar=arts.filter(a=>a.c===x.cat),o2={...obj,cat:x.cat,montant:x.m,groupe:g};if(ar.length)o2.articles=ar;else delete o2.articles;if(po[i].length)o2.objs=po[i];else delete o2.objs;await ecrireTx(id+(i?'-'+i:''),o2);i++}
       const [a,m]=[+date.slice(0,4),+date.slice(5,7)];const ou=suivreMois(a,m);rendre();
       toast(tr`Dépense de ${$$(c)} répartie en ${parts.length} catégories${ou}.`,async()=>{for(let j=0;j<parts.length;j++)await supprTx(id+(j?'-'+j:''));rendre()})}
     catch(err){toast(tr('Échec de l\'enregistrement. Réessaie.'))}return}
   try{
     await ecrireTx(id,obj);
-    if(repete)await sauverRecs([...st.recs,{id:obj.rec,type:obj.type,montant:c,cat:obj.cat,note:obj.note,...(obj.obj?{obj:obj.obj}:{}),...(obj.compte?{compte:obj.compte}:{}),...(obj.vers?{vers:obj.vers}:{}),jour:+date.slice(8,10),debut:date.slice(0,7),ignores:[]}]);
+    if(repete)await sauverRecs([...st.recs,{id:obj.rec,type:obj.type,montant:c,cat:obj.cat,note:obj.note,...(rep.objs.length||rep.lie?{objs:rep.objs}:{}),...(obj.compte?{compte:obj.compte}:{}),...(obj.vers?{vers:obj.vers}:{}),jour:+date.slice(8,10),debut:date.slice(0,7),ignores:[]}]);
     const [a,m]=[+date.slice(0,4),+date.slice(5,7)];
     const ou=suivreMois(a,m);
     rendre();
-    toast(etaitEdit?tr('Opération modifiée.'):tr`${TYPES[obj.type]} de ${$$(c)} ajoutée${ou}${repete?tr(', répétée chaque mois'):''}.`,etaitEdit?null:async()=>{await supprTx(id);rendre()});
+    toast(etaitEdit?tr('Opération modifiée.'):tr`${TYPES[obj.type]} de ${$$(c)} ajoutée${ou}${repete?tr(', répétée chaque mois'):''}.${txtReste(rep.reste)}`,etaitEdit?null:async()=>{await supprTx(id);rendre()});
   }catch(err){toast(err?.code==='quota_exceeded'?tr('Espace plein : exporte puis supprime de vieilles opérations.'):tr('Échec de l\'enregistrement. Réessaie.'))}
 });
 $('fAnnul').onclick=fermer;
 $('voile').addEventListener('click',e=>{if(e.target===$('voile'))fermer()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('voile').classList.contains('ouvert'))fermer()});
 $('fRec').addEventListener('change',e=>{if(st.draft)st.draft.rec=e.target.checked});
-$('fDup').onclick=()=>{const t=getTx(edit);if(!t)return;fermer();ouvrir(null,{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',VIR),cat:t.cat,date:defDate(),note:t.note||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||''});$('fTitre').textContent=tr('Copie de l\'opération')};
+$('fDup').onclick=()=>{const t=getTx(edit);if(!t)return;fermer();ouvrir(null,{type:empDe(t.emp)?'vir':t.type,montant:String(t.montant/100).replace('.',VIR),cat:t.cat,date:defDate(),note:t.note||'',compte:t.compte||'',vers:empDe(t.emp)?t.emp:t.vers||'',objs:partsObj(t)});$('fTitre').textContent=tr('Copie de l\'opération')};
 $('fSuppr').onclick=async()=>{
   const id=edit,t=getTx(id);fermer();
   try{await supprTx(id);rendre();toast(tr('Opération supprimée.'),async()=>{await ecrireTx(id,t);rendre()})}catch(e){toast(tr('Échec de la suppression.'))}
@@ -5320,9 +5487,9 @@ $('recuArt').addEventListener('click',async e=>{
     $('fSplit').hidden=false;$('fCats').hidden=true;$('fRecL').hidden=true;$('fRec').checked=false;$('fSplitB').textContent=tr('Annuler la répartition');rendreSplit();
     $('recuCap').textContent=tr('Répartition prête. Touche Enregistrer pour l\'inscrire.');return}
   const id=edit,t=getTx(id);if(!t)return;const rp=repartition(rc,Math.round(+t.montant||0));if(rp.length<2)return;
-  const g='g'+Date.now().toString(36),ids=rp.map((_,i)=>i?id+'-r'+i:id),arts=rc.articles.map(x=>({n:x.nom,m:x.m,c:x.cat}));
+  const g='g'+Date.now().toString(36),ids=rp.map((_,i)=>i?id+'-r'+i:id),arts=rc.articles.map(x=>({n:x.nom,m:x.m,c:x.cat})),po=couperObjs(t.objs,rp.map(x=>x.m));
   fermer();
-  try{for(let i=0;i<rp.length;i++){const o={...t,cat:rp[i].cat,montant:rp[i].m,groupe:g};const ar=arts.filter(a=>a.c===rp[i].cat);if(ar.length)o.articles=ar;else delete o.articles;await ecrireTx(ids[i],o)}
+  try{for(let i=0;i<rp.length;i++){const o={...t,cat:rp[i].cat,montant:rp[i].m,groupe:g};const ar=arts.filter(a=>a.c===rp[i].cat);if(ar.length)o.articles=ar;else delete o.articles;if(po[i].length)o.objs=po[i];else delete o.objs;await ecrireTx(ids[i],o)}
     rendre();toast(tr`Dépense répartie en ${rp.length} catégories selon le reçu.`,async()=>{await ecrireTx(id,t);for(const x of ids.slice(1))await supprTx(x);rendre()})}
   catch(err){toast(tr('Échec de la répartition. Réessaie.'))}
 });
@@ -5367,7 +5534,7 @@ const AITOOLS=[
   execute:()=>st.emps.map(e=>{const x=infoEmp(e);return {nom:e.nom,type:TYPEMP[e.type]?.[0],emprunte:d$(x.s.m||0),taux_annuel:e.taux??x.s.taux??null,versement:d$(x.s.p||0),frequence:FREMP[e.freq][0],versements_faits:x.nb,versements_total:x.nbTot,paiements_en_plus:x.nbPlus,solde:d$(x.sol),paye_cette_annee:d$(x.an),interets_total:d$(x.intTot),fin:x.dernier?.date||null,termine:x.fini}})},
  {name:'comptes_et_objectifs',description:'Soldes des comptes, valeur nette, objectifs d\'épargne et cotisations CELI, REER, CELIAPP de l\'année.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),v=valeurA(moisCour());return {valeur_nette:d$(v.v),actifs:d$(v.a),dettes:d$(v.d),comptes:st.cpts.map(c=>({nom:c.nom,type:TYPCPT[typeDe(c)]?.[0],solde:soldeAu(c,a)==null?null:d$(soldeAu(c,a))})),
-    objectifs:st.objs.map(o=>({nom:o.nom,cible:d$(o.cible),epargne:d$(epargneObj(o)),date_visee:o.date||null})),
+    objectifs:st.objs.map(o=>({nom:o.nom,cible:d$(o.cible),epargne:d$(epargneObj(o)),date_visee:o.date||null,compte_lie:cptDe(o.cpt)?.nom||null})),
     cotisations:['celi','reer','celiapp'].flatMap(ty=>groupesReg(ty,+a.slice(0,4)).map(g=>({compte:ty.toUpperCase(),titulaire:g.p?.nom||null,cotise_cette_annee:d$(g.c),reste_a_cotiser:g.reste==null?null:d$(g.reste),total_cotise:g.cot?d$(g.fait):null,total_des_droits:g.cot?d$(g.plaf):null,limite:g.cot?'total des droits inscrits':g.plaf!=null?'plafond de l\'année':null})))}}}
 ];
 const AIINSTR=`Tu es l'assistant budgétaire d'Horizon, une appli personnelle de budget et d'épargne au Québec. Réponds en ${EN?'anglais simple':'français québécois simple, en tutoyant'}, de façon brève et concrète : quelques phrases ou une courte liste à puces, avec les montants importants en **gras**.
@@ -5501,7 +5668,7 @@ $('fSplit').addEventListener('change',e=>{const i=e.target.dataset.si;if(i!=null
 $('fSplit').addEventListener('input',e=>{const i=e.target.dataset.sm;if(i!=null){st.draft.parts[+i].montant=e.target.value;majReste()}});
 $('fSplit').addEventListener('click',e=>{const d=e.target.closest('[data-sd]');if(d){if(st.draft.parts.length>2)st.draft.parts.splice(+d.dataset.sd,1);rendreSplit();return}
   if(e.target.closest('[data-sa]')){const tot=cents($('montant').value)||0,som=st.draft.parts.reduce((a,x)=>a+(cents(x.montant)||0),0);st.draft.parts.push({cat:'',montant:tot>som?String((tot-som)/100).replace('.',VIR):''});rendreSplit()}});
-$('montant').addEventListener('input',majReste);$('pave').addEventListener('click',()=>setTimeout(majReste));
+$('montant').addEventListener('input',()=>{majReste();repF.maj()});$('pave').addEventListener('click',()=>setTimeout(()=>{majReste();repF.maj()}));
 /* ---------- étiquettes ---------- */
 function lireTags(v){return [...new Set(String(v||'').split(/[,#;]/).map(x=>norm(x).trim().replace(/\s+/g,'-').slice(0,24)).filter(Boolean))].slice(0,5)}
 function tousTags(){const m=new Map();for(const t of st.tx.values())for(const g of t.tags||[])m.set(g,(m.get(g)||0)+1);return [...m].sort((a,b)=>b[1]-a[1]).map(x=>x[0])}
@@ -5689,7 +5856,7 @@ function rattacher(e,date,montant,ops){
 function planLien(e,items){
   const ids=new Set(items.map(x=>x[0]));let ops=opsEmp(e).filter(([id])=>!ids.has(id));
   return [...items].sort((a,b)=>a[1].date.localeCompare(b[1].date)).map(([id,t])=>{
-    const n={...t,type:'dep',cat:t.emp===e.id&&catDe(t.cat)?.type==='dep'?t.cat:catEmp(e),emp:e.id};for(const k of ['vers','obj','empd','cpt'])delete n[k];if(n.compte)n.cpt=1;
+    const n={...t,type:'dep',cat:t.emp===e.id&&catDe(t.cat)?.type==='dep'?t.cat:catEmp(e),emp:e.id};n.objs=partsObj(t).filter(x=>x.m<0);if(!n.objs.length)delete n.objs;for(const k of ['vers','obj','empd','cpt'])delete n[k];if(n.compte)n.cpt=1;
     const x=rattacher(e,t.date,t.montant,ops);if(x.empd)n.empd=x.empd;
     if(x.remplace)ops=ops.filter(o=>o[0]!==x.remplace[0]);ops.push([id,n]);
     return {id,n,t,sup:x.remplace||null}});

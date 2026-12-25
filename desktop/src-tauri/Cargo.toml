@@ -1,6 +1,6 @@
 [package]
 name = "horizon"
-version = "1.29.1"
+version = "1.30.0"
 description = "Horizon, budget et épargne"
 edition = "2021"
 

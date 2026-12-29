@@ -65,6 +65,19 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
     v(await bud(p) === 36200 && await dispo(p) === 13800, l + ' : payée, même budget, 138 $ disponibles');
     const lire = () => p.evaluate(() => [...B.operations.values()].map(r => r.donnees).find(x => x.prv)); await p.click('#ops [data-id]:has-text("Immatriculation")'); await p.fill('#fNote', 'SAAQ'); await p.click('#feuille [type=submit]'); await p.waitForTimeout(150); const t = await lire(); v(t.note === 'SAAQ' && t.prvM === 36200, l + ' : modifier l\'opération garde le montant prévu');
   }, l);
+  // choisir le compte qui paie (1.32.2)
+  for (const l of [390, 1280]) cas.push(async () => {
+    const d = docs([{...A1, cat: 'transport'}]); d.comptes.items.push({...cpt, id: 'c2', nom: 'Conjoint', ajust: [{date: '2026-11-30', ts: '', montant: 10000}]});
+    const V = (ok, t) => v(ok, l + ' : ' + t), p = await ouvrir([paie], d, l), it = () => p.evaluate(() => B.documents.get('annuelles').donnees.items[0]);
+    await aller(p, 'recurrentes'); V(await p.inputValue('#ak-a1') === '', 'compte : rien de choisi au départ'); await p.selectOption('#ak-a1', 'c2'); await p.locator('#annEdit').scrollIntoViewIfNeeded(); V(await tient(p), 'compte : aucun débordement'); await photo(p, l + '-compte');
+    await p.click('#annSave'); await p.waitForTimeout(150); const a = await it(); V(a.compte === 'c2' && a.cat === 'transport' && a.mois === 12 && await p.inputValue('#ak-a1') === 'c2', 'compte enregistré, le reste intact');
+    await aller(p, 'mois'); V(/Attention : Conjoint passerait à -262/.test((await N(p, '#recBox')).replace(/[−–]/, '-')), 'avertit que ce compte va manquer d\'argent');
+    await p.click('#fab'); await p.waitForTimeout(150); await p.selectOption('#fPrv', {index: 1}); V(await p.inputValue('#fCpt') === 'c2', 'saisie : ce compte est proposé'); await p.click('#fAnnul');
+    await p.click('#recBox [data-paye]'); V(await p.inputValue('#pCpt') === 'c2', '« Payée » : ce compte est proposé'); await p.click('#pOk'); await p.waitForTimeout(150);
+    V(await E(p, () => soldeAu(st.cpts[1], auj())) === 10000 - 36200 && await E(p, () => soldeAu(st.cpts[0], auj())) === 150000, 'le montant sort de ce compte seulement');
+    await aller(p, 'recurrentes'); await p.selectOption('#ak-a1', ''); await p.click('#annSave'); await p.waitForTimeout(150); V((await it()).compte === '' && await p.inputValue('#ak-a1') === '', '« Je choisirai chaque fois » est respecté');
+    await p.context().close();
+  });
   await Promise.all(cas.map(f => f()));
   await b.close(); srv.close(); console.log(rates ? `${rates} échec(s)` : 'Tout passe'); process.exit(rates ? 1 : 0);
 })().catch(e => { console.error(e.message); process.exit(1); });

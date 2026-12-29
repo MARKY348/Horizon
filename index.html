@@ -390,7 +390,7 @@ select{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radi
 .pch{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-top:8px;min-height:52px;cursor:pointer}
 .pch:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .pch input{width:20px;height:20px;margin:0}.pch span{min-width:0;overflow-wrap:anywhere}.pch em{display:block;font-style:normal;font-size:13px;color:var(--mute)}.pch .amt{font-weight:600;font-variant-numeric:tabular-nums}
-.ann .catA{grid-column:1/-1}
+.ann .catA{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}.ann .catA label{font-size:14px;color:var(--mute)}.ann .catA select{color:var(--ink);margin-top:2px}
 .ann .etatA{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .split{display:flex;flex-direction:column;gap:6px;margin-top:6px}
 .split .sl{display:grid;grid-template-columns:minmax(0,1fr) 7.5em 44px;gap:6px}
@@ -678,7 +678,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.32.1</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.32.2</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -1264,6 +1264,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.32.2 · 29 décembre 2026</h3>
+    <ul><li>Dans Récurrentes, choisis le compte qui paie chaque dépense annuelle, à côté de sa catégorie. Il est proposé d'office quand tu touches « Payée », et Horizon t'avertit si ce compte risque de manquer d'argent ce mois-là.</li></ul>
     <h3>Version 1.32.1 · 29 décembre 2026</h3>
     <ul><li>Correction : une dépense prévue compte de nouveau dans les dépenses et le disponible du mois où tu la paies. Exemple : 500 $ de revenu et 362 $ d'immatriculation, il reste 138 $.</li><li>C'est le budget de sa catégorie qui s'ajuste, pour ce mois-là seulement : ton montant habituel plus le montant prévu. Si elle coûte plus cher que prévu, le surplus compte normalement.</li><li>Dans Récurrentes, choisis la catégorie de chaque dépense annuelle : le budget s'ajuste dès le début du mois prévu, avant même le paiement.</li></ul>
     <h3>Version 1.32.0 · 29 décembre 2026</h3>
@@ -1497,6 +1499,9 @@ body.lot .fab,body.lot .fab2{display:none}
 "le {0} du mois":"day {0} of the month",
 "{0} est maintenant suivie {1}.":"{0} is now tracked {1}.",
 "Facultatif.":"Optional.",
+"Version 1.32.2 · 29 décembre 2026":"Version 1.32.2 · December 29, 2026",
+"Dans Récurrentes, choisis le compte qui paie chaque dépense annuelle, à côté de sa catégorie. Il est proposé d'office quand tu touches « Payée », et Horizon t'avertit si ce compte risque de manquer d'argent ce mois-là.":"In Recurring, choose the account that pays each yearly expense, next to its category. It is filled in for you when you tap “Paid”, and Horizon warns you if that account may run short that month.",
+"Compte qui paie {0}":"Account that pays {0}",
 "Version 1.32.1 · 29 décembre 2026":"Version 1.32.1 · December 29, 2026",
 "Correction : une dépense prévue compte de nouveau dans les dépenses et le disponible du mois où tu la paies. Exemple : 500 $ de revenu et 362 $ d'immatriculation, il reste 138 $.":"Fix: a planned expense counts again in the expenses and available amount of the month you pay it. Example: $500 of income and $362 for registration leaves $138.",
 "C'est le budget de sa catégorie qui s'ajuste, pour ce mois-là seulement : ton montant habituel plus le montant prévu. Si elle coûte plus cher que prévu, le surplus compte normalement.":"It is its category’s budget that adjusts, for that month only: your usual amount plus the planned amount. If it costs more than planned, the extra counts as usual.",
@@ -3166,7 +3171,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.32.1';
+const VERSION='1.32.2';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -4687,17 +4692,17 @@ function rendreAnnBox(){
 }
 function rendreAnnEdit(){
   const l=st.annsDraft||annuelles();
-  $('annEdit').innerHTML=l.length?l.map((x,i)=>tr`<div class="ann"><input type="text" id="an-${esc(x.id)}" data-i="${i}" data-f="nom" value="${esc(x.nom)}" aria-label="Nom de la dépense annuelle"><input inputmode="decimal" id="am-${esc(x.id)}" data-i="${i}" data-f="montant" value="${x.montant?String(x.montant/100).replace('.',VIR):''}" placeholder="Montant" aria-label="Montant annuel de ${esc(x.nom)}"><select id="ao-${esc(x.id)}" data-i="${i}" data-f="mois" aria-label="Mois de l'échéance">${MOIS.map((m,j)=>`<option value="${j+1}"${+x.mois===j+1?' selected':''}>${m}</option>`).join('')}</select><button class="del" data-adel="${i}" aria-label="Retirer ${esc(x.nom)}">×</button><select class="catA" id="ac-${esc(x.id)}" data-i="${i}" data-f="cat" aria-label="Catégorie de ${esc(x.nom)}"><option value="">Catégorie à choisir</option>${st.cats.filter(c=>c.type==='dep').map(c=>`<option value="${esc(c.id)}"${catPrv(x)===c.id?' selected':''}>${esc(c.nom)}</option>`).join('')}</select>${st.annsDraft?'':etatAnn(x)}</div>`).join(''):tr('<p class="vide">Aucune pour l\'instant.</p>');
+  $('annEdit').innerHTML=l.length?l.map((x,i)=>tr`<div class="ann"><input type="text" id="an-${esc(x.id)}" data-i="${i}" data-f="nom" value="${esc(x.nom)}" aria-label="Nom de la dépense annuelle"><input inputmode="decimal" id="am-${esc(x.id)}" data-i="${i}" data-f="montant" value="${x.montant?String(x.montant/100).replace('.',VIR):''}" placeholder="Montant" aria-label="Montant annuel de ${esc(x.nom)}"><select id="ao-${esc(x.id)}" data-i="${i}" data-f="mois" aria-label="Mois de l'échéance">${MOIS.map((m,j)=>`<option value="${j+1}"${+x.mois===j+1?' selected':''}>${m}</option>`).join('')}</select><button class="del" data-adel="${i}" aria-label="Retirer ${esc(x.nom)}">×</button><div class="catA"><label>Catégorie<select id="ac-${esc(x.id)}" data-i="${i}" data-f="cat" aria-label="Catégorie de ${esc(x.nom)}"><option value="">Catégorie à choisir</option>${st.cats.filter(c=>c.type==='dep').map(c=>`<option value="${esc(c.id)}"${catPrv(x)===c.id?' selected':''}>${esc(c.nom)}</option>`).join('')}</select></label>${st.cpts.length?tr`<label>Payé avec<select id="ak-${esc(x.id)}" data-i="${i}" data-f="compte" aria-label="Compte qui paie ${esc(x.nom)}">${optCpts(null,null,tr('Je choisirai chaque fois')).replace(`value="${esc(cptPrv(x)||'-')}"`,'$& selected')}</select></label>`:''}</div>${st.annsDraft?'':etatAnn(x)}</div>`).join(''):tr('<p class="vide">Aucune pour l\'instant.</p>');
 }
 function annDraft(){if(!st.annsDraft)st.annsDraft=annuelles().map(x=>({...x}));return st.annsDraft}
-$('annEdit').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const x=annDraft()[+i],f=e.target.dataset.f;if(f==='nom')x.nom=e.target.value;else if(f==='montant')x.montant=Math.max(0,cents(e.target.value)||0);else if(f==='cat')x.cat=e.target.value;else x.mois=+e.target.value});
+$('annEdit').addEventListener('input',e=>{const i=e.target.dataset.i;if(i==null)return;const x=annDraft()[+i],f=e.target.dataset.f;if(f==='nom')x.nom=e.target.value;else if(f==='montant')x.montant=Math.max(0,cents(e.target.value)||0);else if(f==='cat')x.cat=e.target.value;else if(f==='compte')x.compte=e.target.value;else x.mois=+e.target.value});
 $('annEdit').addEventListener('change',e=>{if(e.target.dataset.f==='mois'){annDraft()[+e.target.dataset.i].mois=+e.target.value}});
 $('annEdit').addEventListener('click',e=>{const d=e.target.closest('[data-adel]');if(d){annDraft().splice(+d.dataset.adel,1);rendreAnnEdit()}});
 $('annAdd').onclick=()=>{annDraft().push({id:'a'+Date.now().toString(36),nom:'',montant:0,mois:st.mo});rendreAnnEdit();const ins=$('annEdit').querySelectorAll('input[data-f=nom]');ins[ins.length-1]?.focus()};
 $('annSave').onclick=async()=>{
   if(!st.annsDraft){toast(tr('Aucun changement à enregistrer.'));return}
   const l=st.annsDraft.filter(x=>x.nom.trim()||x.montant).map(x=>({...x,nom:x.nom.trim()||tr('Sans nom')}));
-  const tout=[...l.map(x=>{const v=st.anns.find(y=>y.id===x.id);return v?{...v,nom:x.nom,montant:x.montant,mois:x.mois,...(x.cat?{cat:x.cat}:{})}:x}),...variables()];
+  const tout=[...l.map(x=>{const v=st.anns.find(y=>y.id===x.id);return v?{...v,nom:x.nom,montant:x.montant,mois:x.mois,...(x.cat?{cat:x.cat}:{}),...(x.compte!==undefined?{compte:x.compte}:{})}:x}),...variables()];
   try{await sauverAnns(tout);st.annsDraft=null;rendreAnnEdit();toast(tr('Dépenses annuelles enregistrées.'))}catch(e){toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 };
 $('annReset').onclick=()=>{st.annsDraft=null;rendreAnnEdit()};
@@ -4734,6 +4739,8 @@ function derniere(a){
 }
 /* catégorie d'une prévue : la sienne, sinon celle du dernier paiement */
 const catPrv=a=>[a.cat,derniere(a)?.cat].find(c=>catDe(c)?.type==='dep')||null;
+/* compte qui paie une prévue : celui choisi ('' = chaque fois) ; une annuelle sans choix reprend celui du dernier paiement */
+const cptPrv=a=>{const c=estVar(a)||a.compte!==undefined?a.compte:derniere(a)?.compte;return cptDe(c)?c:''};
 const quandPrv=x=>x.de<moisCour()&&estVar(x.ann)?tr`en attente depuis ${moisAn(x.de)}`:estVar(x.ann)?tr('montant estimé'):tr('dépense annuelle');
 const btnPaye=x=>tr`<button type="button" class="mini ok" data-paye="${esc(x.ann.id)}|${x.de}" aria-label="Marquer ${esc(x.note)} comme payée">Payée</button>`;
 const btnsPrv=x=>btnPaye(x)+`<button type="button" class="mini" data-saute="${esc(x.ann.id)}|${x.de}">${estVar(x.ann)?tr('Pas cette fois'):tr('Pas cette année')}</button>`;
@@ -4785,7 +4792,7 @@ function majPaye(){
   for(const x of $('pFeuille').querySelectorAll('[data-neuf]'))x.hidden=!!paye.sel;
   const a=st.anns.find(x=>x.id===paye.id),t=paye.sel?st.tx.get(paye.sel):null,der=a&&derniere(a);
   // une dépense déjà inscrite sans compte : c'est à la personne de le préciser
-  if(!paye.touche)$('pCpt').value=(t?[t.compte,der?.compte,a?.compte]:[der?.compte,a?.compte,cptDefaut()]).find(x=>cptDe(x))||'';
+  if(!paye.touche)$('pCpt').value=(t?[t.compte,a?.compte,der?.compte]:[a?.compte,der?.compte,cptDefaut()]).find(x=>cptDe(x))||'';
 }
 function fermerPaye(){paye=null;$('pVoile').classList.remove('ouvert');$('pVoile').setAttribute('aria-hidden','true')}
 $('pListe').addEventListener('change',e=>{if(paye&&e.target.name==='pch'){paye.sel=e.target.value;$('pErr').textContent='';majPaye()}});
@@ -4846,6 +4853,7 @@ $('fPrv').addEventListener('change',e=>{
   if(!$('montant').value&&a.montant)$('montant').value=d.montant=String(a.montant/100).replace('.',VIR);
   if(!$('fNote').value)$('fNote').value=d.note=a.nom;
   if(!d.cat&&!d.parts){const c=[a.cat,derniere(a)?.cat].find(x=>catDe(x)?.type==='dep');if(c)setType('dep',c)}
+  if(!edit&&cptPrv(a)){$('fCpt').value=d.compte=cptPrv(a);majObjSelect()}
 });
 /* liste et formulaire des dépenses variables */
 const TOUS=[[0,tr('Je choisirai chaque fois')],[1,tr('Chaque mois')],[2,tr('Aux 2 mois')],[3,tr('Aux 3 mois')],[4,tr('Aux 4 mois')],[6,tr('Aux 6 mois')],[12,tr('Une fois par année')],[24,tr('Aux 2 ans')]];
@@ -4941,7 +4949,7 @@ function prevusMois(an,mo){
   const k=an+'-'+pad(mo),l=[];
   for(const r of st.recs)for(const x of lignesRec(r,k))l.push({rec:x,type:r.type,montant:+r.montant||0,cat:r.cat,note:r.note||'',compte:r.compte,vers:r.vers,date:x.le});
   for(const r of lignesEmp(an,mo))l.push({rec:r,type:r.type,montant:r.montant,cat:r.cat,note:r.note,compte:r.compte,date:r.empd});
-  for(const a of st.anns)for(const de of foisDuMois(a,k))l.push({ann:a,de,type:'dep',montant:+a.montant||0,cat:catPrv(a),note:a.nom,...(a.compte?{compte:a.compte}:{}),date:k+'-01'});
+  for(const a of st.anns)for(const de of foisDuMois(a,k))l.push({ann:a,de,type:'dep',montant:+a.montant||0,cat:catPrv(a),note:a.nom,...(cptPrv(a)?{compte:cptPrv(a)}:{}),date:k+'-01'});
   return l;
 }
 /* prévision de fin de mois */

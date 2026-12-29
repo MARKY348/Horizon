@@ -506,7 +506,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .cptL{display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:560px;padding:12px 0;border-bottom:1px solid var(--line)}
 .cptL>span{min-width:0;display:flex;flex-direction:column;gap:2px}.cptL b{font-weight:600;overflow-wrap:anywhere}.cptL .cap{margin:0}.cptL .cap[hidden]{display:none}.cptL .btn2{flex:none}
 #compteBox .formc{max-width:560px}#compteBox .formc input:not([type=checkbox]){font-size:16px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:44px}
-#rcForm{margin-bottom:8px}.formc>label[hidden],.formc>p[hidden]{display:none}
+#rcForm{margin-bottom:8px}.nu{display:grid;grid-template-columns:minmax(0,4.5em) minmax(0,1fr);gap:8px}.frq{display:none;margin-top:4px;grid-template-columns:repeat(2,minmax(0,1fr))}.frq select{padding-left:10px}#fRecL:not([hidden]):has(input:checked)+.frq{display:grid}.frq select,.frq input{width:100%}.frq [hidden]{display:none}.formc>label[hidden],.formc>p[hidden]{display:none}
 .recG{margin:18px 0 0;display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--line)}.recG span:last-child{font-variant-numeric:tabular-nums}
 /* onglets de Réglages 1.6 */
 .sousnav{flex-wrap:wrap;overflow:visible;gap:8px 8px;padding:4px 0 18px;margin-bottom:22px}
@@ -677,7 +677,7 @@ body.lot .fab,body.lot .fab2{display:none}
 <body>
 <header><div id="maj" role="status" hidden><span>Une nouvelle version d'Horizon est prête.</span><button id="majGo" type="button">Mettre à jour</button></div><div class="wrap">
   <button id="menuBtn" class="burger" aria-expanded="false" aria-controls="menu" aria-label="Ouvrir le menu"><i></i><i></i><i></i></button>
-  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.30.0</a></h1>
+  <h1>Horizon <a class="ver" href="#nouveautes" title="Nouveautés">v1.31.0</a></h1>
   <select id="espSel" class="espSel" aria-label="Budget affiché" hidden></select>
   <claude-share></claude-share>
   <p id="etat" role="status">Chargement de tes données…</p>
@@ -888,8 +888,8 @@ body.lot .fab,body.lot .fab2{display:none}
     <div class="cap" id="abCap"></div>
   </div></div>
   <div class="wrap" style="padding-block:22px;max-width:860px;margin-inline:0">
-    <h2>Chaque mois</h2>
-    <p class="cap">Horizon te les propose chaque mois sur l'accueil et dans le calendrier : tu confirmes d'un geste. <span id="rcEmp" hidden>Les versements de tes emprunts sont dans la page <a href="#emprunts">Emprunts</a>.</span></p>
+    <h2>À intervalle régulier</h2>
+    <p class="cap">Paies, factures, épargne et virements, à la fréquence de ton choix. Horizon te les propose sur l'accueil et dans le calendrier à chaque date prévue : tu confirmes d'un geste. <span id="rcEmp" hidden>Les versements de tes emprunts sont dans la page <a href="#emprunts">Emprunts</a>.</span></p>
     <button type="button" class="btn" id="rcNouv">+ Ajouter une récurrente</button>
     <form id="rcForm" class="formc" hidden novalidate>
       <h3 id="rcT" style="grid-column:1/-1;margin:0;font-size:18px"></h3>
@@ -897,10 +897,14 @@ body.lot .fab,body.lot .fab2{display:none}
       <label>Montant ($)<input inputmode="decimal" id="rcM" autocomplete="off" placeholder="Ex. 21,99"></label>
       <label>Description<input type="text" id="rcNote" maxlength="120" autocomplete="off" placeholder="Ex. Loyer, Netflix"></label>
       <label id="rcCatL">Catégorie<select id="rcCat"></select></label>
-      <label>Jour du mois<input inputmode="numeric" id="rcJour" maxlength="2" autocomplete="off" placeholder="1 à 31"></label>
+      <label>Fréquence<select id="rcFreq"></select></label>
+      <label id="rcTousL" hidden>Répéter aux<span class="nu"><input inputmode="numeric" id="rcN" maxlength="3" autocomplete="off" aria-label="Nombre"><select id="rcU" aria-label="Unité"></select></span></label>
+      <label id="rcDateL" hidden>Prochaine date<input type="date" id="rcDate"></label>
+      <label id="rcJourL">Jour du mois<input inputmode="numeric" id="rcJour" maxlength="2" autocomplete="off" placeholder="1 à 31"></label>
       <label id="rcDebL">À partir de<select id="rcDeb"></select></label>
       <label id="rcCptL"><span id="rcCptT">Compte</span><select id="rcCpt"></select></label>
       <label id="rcVersL">Vers<select id="rcVers"></select></label>
+      <p class="cap" id="rcSuite" aria-live="polite" style="grid-column:1/-1;margin:0" hidden></p>
       <div class="rep" id="rcRep" hidden></div>
       <p class="cap" id="rcNoteE" style="grid-column:1/-1;margin:0">Les opérations déjà inscrites ne changent pas.</p>
       <p id="rcErr" class="neg" role="alert" style="grid-column:1/-1;margin:0"></p>
@@ -935,7 +939,7 @@ body.lot .fab,body.lot .fab2{display:none}
     <p class="cap" id="abRep"></p>
     <div id="abListe"></div>
     <details id="abIgnD" hidden style="margin-top:14px"><summary class="lien" style="display:inline-block" id="abIgnT"></summary><div id="abIgn"></div></details>
-    <p class="cap" style="margin-top:18px">Horizon repère les dépenses qui reviennent au même commerce à intervalle régulier (chaque semaine, aux deux semaines, chaque mois, trimestre ou année), dans tes opérations de cette année et de l'an dernier. « Suivre » l'ajoute à ta liste « Chaque mois », avec ses rappels.</p>
+    <p class="cap" style="margin-top:18px">Horizon repère les dépenses qui reviennent au même commerce à intervalle régulier (chaque semaine, aux deux semaines, chaque mois, trimestre ou année), dans tes opérations de cette année et de l'an dernier. « Suivre » l'ajoute à ta liste « À intervalle régulier », avec ses rappels.</p>
   </div>
 </section>
 
@@ -1260,6 +1264,8 @@ body.lot .fab,body.lot .fab2{display:none}
   <div class="wrap nv" style="padding-block:24px;max-width:760px;margin-inline:0">
     <h2 style="font-size:26px">Nouveautés</h2>
     <p class="cap" style="margin-top:0">Ce que chaque version de Horizon apporte, la plus récente en premier.</p>
+    <h3>Version 1.31.0 · 29 décembre 2026</h3>
+    <ul><li>Récurrentes : choisis la fréquence de chaque revenu, dépense, épargne ou virement. Chaque semaine, aux 2 semaines, chaque mois, aux 3 mois, chaque année, ou l'intervalle de ton choix en jours, semaines, mois ou années.</li><li>Le même choix apparaît quand tu coches « Répéter » en inscrivant une opération. Le calendrier, les rappels et la prévision de fin de mois placent chaque date au bon jour.</li><li>Dans Récurrentes, tout est ramené à un montant par mois. « Suivre » fonctionne aussi pour les paiements repérés chaque semaine, aux 2 semaines ou chaque trimestre.</li></ul>
     <h3>Version 1.30.0 · 25 décembre 2026</h3>
     <ul><li>Épargne : choisis le compte lié à chaque objectif. Quand tu mets de l'argent dans ce compte, par un virement ou une épargne, tu dis dans quel objectif il va, ou tu le divises entre plusieurs.</li><li>L'argent déjà dans le compte s'affiche comme « à répartir » : place-le dans tes objectifs quand tu veux.</li><li>Quand tu retires de l'argent du compte, tu peux dire de quel objectif il sort. Tes récurrentes gardent aussi leur répartition.</li></ul>
     <h3>Version 1.29.1 · 24 décembre 2026</h3>
@@ -1420,7 +1426,11 @@ body.lot .fab,body.lot .fab2{display:none}
     <div id="fPrvL" hidden style="margin-top:8px"><label class="lab" for="fPrv">Paie une dépense prévue ?</label><select id="fPrv" style="width:100%"></select></div>
     <p class="cap" id="fEmpCap" aria-live="polite" style="margin:8px 0 0" hidden></p>
     <div class="rep" id="fRep" hidden></div>
-    <label class="chk" id="fRecL"><input type="checkbox" id="fRec"> Répéter chaque mois</label>
+    <label class="chk" id="fRecL"><input type="checkbox" id="fRec"> Répéter</label>
+    <div class="lig frq" id="fFreqL">
+      <div><label class="lab" for="fFreq">Fréquence</label><select id="fFreq"></select></div>
+      <div id="fTousL" hidden><label class="lab" for="fN">Répéter aux</label><span class="nu"><input inputmode="numeric" id="fN" maxlength="3" autocomplete="off"><select id="fU" aria-label="Unité"></select></span></div>
+    </div>
     <p id="err" role="alert"></p>
     <div class="acts">
       <button type="submit" class="btn" style="flex:1">Enregistrer</button>
@@ -1454,7 +1464,36 @@ body.lot .fab,body.lot .fab2{display:none}
 
 <script type="application/json" id="en">
 {
+"Récurrentes : choisis la fréquence de chaque revenu, dépense, épargne ou virement. Chaque semaine, aux 2 semaines, chaque mois, aux 3 mois, chaque année, ou l'intervalle de ton choix en jours, semaines, mois ou années.":"Recurring: choose how often each income, expense, savings or transfer comes back. Every week, every 2 weeks, every month, every 3 months, every year, or the interval you want in days, weeks, months or years.",
+"Le même choix apparaît quand tu coches « Répéter » en inscrivant une opération. Le calendrier, les rappels et la prévision de fin de mois placent chaque date au bon jour.":"The same choice appears when you check “Repeat” while recording a transaction. The calendar, reminders and end-of-month forecast put each date on the right day.",
+"Dans Récurrentes, tout est ramené à un montant par mois. « Suivre » fonctionne aussi pour les paiements repérés chaque semaine, aux 2 semaines ou chaque trimestre.":"In Recurring, everything is converted to an amount per month. “Track” also works for payments spotted every week, every 2 weeks or every quarter.",
+"À intervalle régulier":"At regular intervals",
+"Paies, factures, épargne et virements, à la fréquence de ton choix. Horizon te les propose sur l'accueil et dans le calendrier à chaque date prévue : tu confirmes d'un geste.":"Pay, bills, savings and transfers, as often as you choose. Horizon suggests them on the home page and in the calendar on each planned date, and you confirm with one tap.",
+"Répéter aux":"Repeat every",
+"Nombre":"Number",
+"Unité":"Unit",
+"Prochaine date":"Next date",
+"Répéter":"Repeat",
+"chaque jour":"every day",
+"aux {0} jours":"every {0} days",
+"aux {0} semaines":"every {0} weeks",
+"aux {0} mois":"every {0} months",
+"aux {0} ans":"every {0} years",
+"Chaque année":"Every year",
+"Autre intervalle…":"Other interval…",
+"jours":"days",
+"semaines":"weeks",
+"mois":"months",
+"ans":"years",
+"Entre un nombre, par exemple 3 pour « aux 3 semaines ».":"Enter a number, for example 3 for “every 3 weeks”.",
+"Choisis la prochaine date.":"Choose the next date.",
+"Ensuite : ":"Then: ",
+" · prochaine fois : ":" · next time: ",
+", répétée ":", repeated ",
+"le {0} du mois":"day {0} of the month",
+"{0} est maintenant suivie {1}.":"{0} is now tracked {1}.",
 "Facultatif.":"Optional.",
+"Version 1.31.0 · 29 décembre 2026":"Version 1.31.0 · December 29, 2026",
 "Version 1.30.0 · 25 décembre 2026":"Version 1.30.0 · December 25, 2026",
 "Épargne : choisis le compte lié à chaque objectif. Quand tu mets de l'argent dans ce compte, par un virement ou une épargne, tu dis dans quel objectif il va, ou tu le divises entre plusieurs.":"Savings: choose the account linked to each goal. When you put money in that account, with a transfer or savings, you say which goal it goes to, or split it between several.",
 "L'argent déjà dans le compte s'affiche comme « à répartir » : place-le dans tes objectifs quand tu veux.":"Money already in the account shows as “to assign”: put it toward your goals whenever you like.",
@@ -1628,7 +1667,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "Exporter l'année en CSV":"Export the year as CSV",
 "Tes dépenses récurrentes te coûtent":"Your recurring expenses cost you",
 "Chaque mois":"Every month",
-"Horizon te les propose chaque mois sur l'accueil et dans le calendrier : tu confirmes d'un geste.":"Horizon suggests them every month on the home page and in the calendar, and you confirm with one tap.",
 "Les versements de tes emprunts sont dans la page":"Your loan payments are on the page",
 "+ Ajouter une récurrente":"+ Add a recurring item",
 "Type":"Type",
@@ -1647,7 +1685,7 @@ body.lot .fab,body.lot .fab2{display:none}
 "Enregistrer les dépenses annuelles":"Save yearly expenses",
 "Annuler les changements":"Undo changes",
 "Repérées par Horizon":"Spotted by Horizon",
-"Horizon repère les dépenses qui reviennent au même commerce à intervalle régulier (chaque semaine, aux deux semaines, chaque mois, trimestre ou année), dans tes opérations de cette année et de l'an dernier. « Suivre » l'ajoute à ta liste « Chaque mois », avec ses rappels.":"Horizon spots expenses that come back at the same merchant at regular intervals (every week, two weeks, month, quarter or year), in your transactions from this year and last year. “Track” adds one to your “Every month” list, with its reminders.",
+"Horizon repère les dépenses qui reviennent au même commerce à intervalle régulier (chaque semaine, aux deux semaines, chaque mois, trimestre ou année), dans tes opérations de cette année et de l'an dernier. « Suivre » l'ajoute à ta liste « À intervalle régulier », avec ses rappels.":"Horizon spots expenses that come back at the same merchant at regular intervals (every week, two weeks, month, quarter or year), in your transactions from this year and last year. “Track” adds one to your “At regular intervals” list, with its reminders.",
 "Un bilan propre à garder, à imprimer ou à apporter pour préparer tes impôts.":"A clean summary to keep, print or bring along when preparing your taxes.",
 "Mensuel":"Monthly",
 "Annuel":"Yearly",
@@ -2205,7 +2243,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "Étiquettes (facultatif)":"Tags (optional)",
 "Ex. voyage, rénos":"E.g. trip, renos",
 "Vers le compte":"To account",
-"Répéter chaque mois":"Repeat every month",
 "Dupliquer":"Duplicate",
 "Supprimer":"Delete",
 "Logement":"Housing",
@@ -2656,7 +2693,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "{0} / mois":"{0} / month",
 " · à partir de ":" · starting ",
 "dernier paiement : {0}":"last payment: {0}",
-"{0}le {1} du mois{2}{3}{4}":"{0}day {1} of the month{2}{3}{4}",
 "Arrêter {0}":"Stop {0}",
 "Arrêter":"Stop",
 "Aucune pour l'instant. Ajoute ton loyer, ta paie ou un abonnement.":"None yet. Add your rent, your pay or a subscription.",
@@ -2699,7 +2735,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "Versement de {0} sur « {1} » {2}{3}.{4}":"Payment of {0} on “{1}” {2}{3}.{4}",
 "Dépense de {0} répartie en {1} catégories{2}.":"Expense of {0} split into {1} categories{2}.",
 "Opération modifiée.":"Transaction updated.",
-", répétée chaque mois":", repeated every month",
 "{0} de {1} ajoutée{2}{3}.{4}":"{0} of {1} added{2}{3}.{4}",
 "Espace plein : exporte puis supprime de vieilles opérations.":"Storage full: export, then delete old transactions.",
 "Copie de l'opération":"Copy of the transaction",
@@ -2860,7 +2895,6 @@ body.lot .fab,body.lot .fab2{display:none}
 "/ mois":"/ month",
 "{0} par année":"{0} per year",
 "Voir tout →":"See all →",
-"{0} est maintenant suivie chaque mois.":"{0} is now tracked every month.",
 "Catégorie de la partie {0}":"Category for part {0}",
 "Catégorie…":"Category…",
 "Montant de la partie {0}":"Amount for part {0}",
@@ -3114,7 +3148,7 @@ let subs=[],espace='perso',noms=new Map(),usr=null;
 let db=null,col=null,uid=null,unsubTx=null,anAbonne=null,timer=null,lastDel=null;
 
 /* ---------- Supabase : version web hors de Claude (1.11) ---------- */
-const VERSION='1.30.0';
+const VERSION='1.31.0';
 const DEJA_VENU=(()=>{try{return Object.keys(localStorage).some(k=>/^(boussole-(?!langue)|sb-|mon-budget)/.test(k))}catch(e){return false}})(); // lu avant que la page n'écrive ses propres clés
 const SB_URL='https://veqmzijevdzgeflwosfa.supabase.co',SB_KEY='sb_publishable_htskewfxRL2DCXcIHaDksA_dpaJkuop';
 const SB_DOCS=['reglages','comptes','objectifs','recurrents','annuelles','placements','emprunts'];
@@ -4243,7 +4277,7 @@ function rendreResume(l,t,parC,parMois,avant){
     if(moyTot&&t.dep){const d=Math.round((t.dep-moyTot)/moyTot*100);P.push(Math.abs(d)<5?tr('Tes dépenses sont proches de ta moyenne.'):d>0?tr`Tes dépenses sont ${d} % au-dessus de ta moyenne de ${$$(moyTot)}.`:tr`Tes dépenses sont ${-d} % sous ta moyenne de ${$$(moyTot)}. Beau travail.`)}
     for(const [id,v] of tops){const moy=Math.round(avant.reduce((a,m)=>a+(parMois.get(m).get(id)||0),0)/avant.length);if(moy&&v>moy*1.2&&v-moy>=2500&&vus.add(id))W.push(tr`${esc(nomCat(id))} : ${$$(v)}, soit ${$$(v-moy)} de plus que d'habitude.`)}
   }
-  const abosMois=parC.get('abos')||st.recs.filter(r=>r.cat==='abos'&&r.type==='dep'&&!horsBudget(r)).reduce((a,r)=>a+r.montant,0);
+  const abosMois=parC.get('abos')||st.recs.filter(r=>r.cat==='abos'&&r.type==='dep'&&!horsBudget(r)).reduce((a,r)=>a+parMoisRec(r),0);
   if(abosMois)W.push(tr`Tes abonnements coûtent ${$$(abosMois)} par mois, soit ${$$(abosMois*12)} par année. Revois ceux que tu utilises peu.`);
   const prec=[...st.tx.values()].filter(x=>x.type==='dep'&&typeof x.date==='string'&&x.date.startsWith(st.an+'-')&&+x.date.slice(5,7)<mo);
   for(const x of l.filter(x=>x.type==='dep')){
@@ -4593,6 +4627,7 @@ $('objSave').onclick=async()=>{
   try{await sauverObjs(l);st.objsDraft=null;rendreObjEdit();rendre();toast(tr('Objectifs enregistrés.'))}catch(e){toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 };
 $('objReset').onclick=()=>{st.objsDraft=null;rendreObjEdit()};
+const frF=blocFreq('f');
 const repF=blocRep('fRep',()=>({m:cents($('montant').value)||0,type:st.draft?.type,compte:st.draft?.compte,vers:st.draft?.vers,edite:!!edit}));
 function majObjSelect(){if(st.draft)repF.rendre()}
 
@@ -4812,17 +4847,51 @@ $('vrListe').addEventListener('click',async e=>{
 /* ---------- récurrentes ---------- */
 const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
 const moisCle=()=>st.an+'-'+pad(st.mo);
-function dateRec(r){const n=new Date(st.an,st.mo,0).getDate();return moisCle()+'-'+pad(Math.min(r.jour||1,n))}
+/* Fréquence d'une récurrente. Chaque mois : jour + debut (AAAA-MM), comme avant la 1.31.
+   Autres fréquences : tous (nombre) + unite (jour, sem, mois, an) + ech (première date) ; debut et jour viennent de ech.
+   L'opération inscrite garde sa date prévue dans recd, même si on change sa date ensuite. */
+const mensuelle=r=>!r.unite;
+const PAR_AN={jour:365,sem:52,mois:12,an:1};
+const parAnRec=r=>Math.round((+r.montant||0)*(mensuelle(r)?12:PAR_AN[r.unite]/Math.max(1,+r.tous||1)));
+const parMoisRec=r=>mensuelle(r)?+r.montant||0:Math.round(parAnRec(r)/12);
+function freqTxt(r){
+  const n=mensuelle(r)?1:Math.max(1,+r.tous||1),u=r.unite||'mois';
+  if(n===1)return {jour:tr('chaque jour'),sem:tr('chaque semaine'),mois:tr('chaque mois'),an:tr('chaque année')}[u];
+  return u==='jour'?tr`aux ${n} jours`:u==='sem'?tr`aux ${n} semaines`:u==='mois'?tr`aux ${n} mois`:tr`aux ${n} ans`;
+}
+/* dates prévues d'une récurrente entre deux jours, inclus */
+function datesRec(r,a,b){
+  const out=[],n=mensuelle(r)?1:Math.max(1,+r.tous||1);if(!r.debut)return out;
+  if(r.unite==='jour'||r.unite==='sem'){const p=n*(r.unite==='sem'?7:1);for(let i=Math.max(0,Math.ceil(jours(a,r.ech)/p));;i++){const d=dPlus(r.ech,i*p);if(!(d<=b))break;out.push(d)}return out}
+  const p=n*(r.unite==='an'?12:1),e=(+a.slice(0,4)-r.debut.slice(0,4))*12+(+a.slice(5,7)-r.debut.slice(5,7));
+  for(let i=Math.max(0,Math.ceil(e/p));;i++){const m=moisDecal(r.debut,i*p),d=m+'-'+pad(Math.min(r.jour||1,+finMois(m).slice(8)));if(!(d<=b))break;if(d>=a)out.push(d)}
+  return out;
+}
+/* première date prévue à partir d'un jour */
+function suivanteRec(r,d){const deb=mensuelle(r)?r.debut+'-01':r.ech;if(d<deb)d=deb;return datesRec(r,d,dPlus(d,{jour:1,sem:7,mois:31,an:366}[r.unite||'mois']*Math.max(1,+r.tous||1)+62))[0]}
+/* déjà inscrite, ou écartée par « Pas cette fois » ; une mensuelle compte une fois par mois, peu importe le jour */
+function regleeRec(r,d){
+  const k=d.slice(0,7);if((r.ignores||[]).includes(mensuelle(r)?k:d))return true;
+  const ok=mensuelle(r)?t=>t.rec===r.id&&t.date?.startsWith(k):t=>t.rec===r.id&&(t.recd||t.date)===d;
+  return [...st.tx.values()].some(ok)||(!mensuelle(r)&&(st.txPrev||[]).some(ok));
+}
+/* prochaine date qui reste à confirmer */
+function prochaineRec(r){let d=auj();for(let i=0;i<60;i++){const x=suivanteRec(r,d);if(!x)return '';if(!regleeRec(r,x))return x;d=dPlus(x,1)}return ''}
+/* une ligne par date prévue ; cle : ce qui la désigne dans les boutons */
+const ligneRec=(r,d)=>({...r,le:d,jour:+d.slice(8),cle:mensuelle(r)?r.id:r.id+'@'+d});
+const lignesRec=(r,k)=>datesRec(r,k+'-01',finMois(k)).filter(d=>!regleeRec(r,d)).map(d=>ligneRec(r,d));
 function aConfirmer(){
-  const k=moisCle(),now=auj().slice(0,7);
-  if(k>now)return [];
-  return st.recs.filter(r=>r.debut<=k&&!(r.ignores||[]).includes(k)&&![...st.tx.values()].some(t=>t.rec===r.id&&t.date?.startsWith(k))).concat(lignesEmp(st.an,st.mo));
+  const k=moisCle(),a=auj();
+  if(k>a.slice(0,7))return [];
+  return st.recs.flatMap(r=>{
+    const l=lignesRec(r,k);if(r.unite!=='jour'&&r.unite!=='sem')return l;
+    const i=l.findIndex(x=>x.le>a);return i<0?l:l.slice(0,i+1); // plusieurs fois par mois : ce qui est dû et la prochaine
+  }).concat(lignesEmp(st.an,st.mo));
 }
 /* opérations prévues d'un mois : récurrentes pas encore inscrites + dépenses annuelles et variables pas encore payées */
 function prevusMois(an,mo){
-  const k=an+'-'+pad(mo),n=new Date(an,mo,0).getDate(),l=[];
-  const deja=r=>[...st.tx.values()].some(t=>t.rec===r.id&&t.date?.startsWith(k));
-  for(const r of st.recs){if(!r.debut||r.debut>k||(r.ignores||[]).includes(k)||deja(r))continue;l.push({rec:r,type:r.type,montant:+r.montant||0,cat:r.cat,note:r.note||'',compte:r.compte,vers:r.vers,date:k+'-'+pad(Math.min(r.jour||1,n))})}
+  const k=an+'-'+pad(mo),l=[];
+  for(const r of st.recs)for(const x of lignesRec(r,k))l.push({rec:x,type:r.type,montant:+r.montant||0,cat:r.cat,note:r.note||'',compte:r.compte,vers:r.vers,date:x.le});
   for(const r of lignesEmp(an,mo))l.push({rec:r,type:r.type,montant:r.montant,cat:r.cat,note:r.note,compte:r.compte,date:r.empd});
   for(const a of st.anns)for(const de of foisDuMois(a,k))l.push({ann:a,de,type:'dep',montant:+a.montant||0,cat:catDe(a.cat)?a.cat:null,note:a.nom,...(a.compte?{compte:a.compte}:{}),date:k+'-01'});
   return l;
@@ -4845,14 +4914,14 @@ function alertesComptes(){
 }
 function rendreRecBox(){
   const l=aConfirmer(),al=alertesComptes(),av=moisCle()===moisCour()?prevusMois(st.an,st.mo).filter(x=>x.ann):[];
-  $('recBox').innerHTML=l.length||av.length?tr`<div class="rec"><h2>À confirmer pour ${MOIS[st.mo-1]}</h2>${l.map(r=>tr`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">le ${r.jour}</span></span><span class="amt">${r.type==='rev'?'+ ':r.type==='epa'?'→ ':'− '}${$$(r.montant)}</span><button class="ok" data-ok="${esc(r.id)}">Ajouter</button><button data-skip="${esc(r.id)}">${r.emp?tr('Pas cette fois'):tr('Pas ce mois-ci')}</button></div>`).join('')}${av.map(x=>tr`<div class="recl"><span><b style="font-weight:600">${esc(x.note)}</b> <span class="cap">${quandPrv(x)}</span></span><span class="amt">− ${$$(x.montant)}</span>${btnsPrv(x)}</div>`).join('')}${l.length>1?tr('<div class="acts" style="margin-top:8px"><button class="mini ok" data-tout="1" style="background:var(--btn);color:var(--btnink)">Tout ajouter</button></div>'):''}</div>`:'';
+  $('recBox').innerHTML=l.length||av.length?tr`<div class="rec"><h2>À confirmer pour ${MOIS[st.mo-1]}</h2>${l.map(r=>tr`<div class="recl"><span><b style="font-weight:600">${esc(nomCat(r.cat))}</b>${r.note?' · '+esc(r.note):''} <span class="cap">le ${r.jour}</span></span><span class="amt">${r.type==='rev'?'+ ':r.type==='epa'?'→ ':'− '}${$$(r.montant)}</span><button class="ok" data-ok="${esc(r.cle||r.id)}">Ajouter</button><button data-skip="${esc(r.cle||r.id)}">${r.emp||r.unite?tr('Pas cette fois'):tr('Pas ce mois-ci')}</button></div>`).join('')}${av.map(x=>tr`<div class="recl"><span><b style="font-weight:600">${esc(x.note)}</b> <span class="cap">${quandPrv(x)}</span></span><span class="amt">− ${$$(x.montant)}</span>${btnsPrv(x)}</div>`).join('')}${l.length>1?tr('<div class="acts" style="margin-top:8px"><button class="mini ok" data-tout="1" style="background:var(--btn);color:var(--btnink)">Tout ajouter</button></div>'):''}</div>`:'';
   if(al.length&&st.mo===+auj().slice(5,7))$('recBox').innerHTML+=al.map(x=>tr`<div class="boite" style="margin-top:12px"><p><b>Attention : ${esc(x.compte.nom)}</b> passerait à ${$$(x.solde)} le ${+x.date.slice(8,10)} ${MOIS[+x.date.slice(5,7)-1]} avec les opérations prévues.</p></div>`).join('');
 }
 async function ajouterRec(r){
   if(r.emp){const e=empDe(r.emp);if(e)await ecrireTx(idVers(e,r.empd),opVers(e,{date:r.empd,pay:r.montant}));return}
   const id='t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
   const {objs,reste}=partsRec(r);
-  await ecrireTx(id,{...(uid?{par:uid}:{}),type:r.type,montant:r.montant,cat:r.cat,date:dateRec(r),note:r.note||'',rec:r.id,...(objs.length?{objs}:{}),...(r.compte&&cptDe(r.compte)?{compte:r.compte,cpt:1}:{}),...(r.vers&&cptDe(r.vers)?{vers:r.vers,cpt:1}:{}),cree:new Date().toISOString()});
+  await ecrireTx(id,{...(uid?{par:uid}:{}),type:r.type,montant:r.montant,cat:r.cat,date:r.le,note:r.note||'',rec:r.id,...(mensuelle(r)?{}:{recd:r.le}),...(objs.length?{objs}:{}),...(r.compte&&cptDe(r.compte)?{compte:r.compte,cpt:1}:{}),...(r.vers&&cptDe(r.vers)?{vers:r.vers,cpt:1}:{}),cree:new Date().toISOString()});
   return reste;
 }
 /* répartition d'une récurrente ; sans choix enregistré, tout va dans l'objectif lié s'il n'y en a qu'un */
@@ -4867,7 +4936,7 @@ $('recBox').addEventListener('click',async e=>{
     if(ok){const r=recDe(ok.dataset.ok);if(r){ok.disabled=true;const k=await ajouterRec(r);rendre();toast(tr`${nomCat(r.cat)} ajouté pour ${MOIS[st.mo-1]}.`+txtReste(k))}}
     if(tout){const l=aConfirmer();tout.disabled=true;let k=0;for(const r of l)k+=await ajouterRec(r)||0;rendre();toast(tr`${l.length} opérations ajoutées.`+txtReste(k))}
     if(sk?.dataset.skip.startsWith('emp|')){const [,id,d]=sk.dataset.skip.split('|');await sauverEmps(st.emps.map(x=>x.id===id?{...x,ignores:[...(x.ignores||[]),d]}:x))}
-    else if(sk){const k=moisCle();await sauverRecs(st.recs.map(x=>x.id===sk.dataset.skip?{...x,ignores:[...(x.ignores||[]).filter(m=>m>=String(st.an-1)),k]}:x))}
+    else if(sk){const r=recDe(sk.dataset.skip);if(!r)return;const k=mensuelle(r)?moisCle():r.le;await sauverRecs(st.recs.map(x=>x.id===r.id?{...x,ignores:[...(x.ignores||[]).filter(m=>m>=String(st.an-1)),k]}:x))}
   }catch(err){toast(tr('Échec de l\'enregistrement. Réessaie.'))}
 });
 const RECG=[['dep',tr('Dépenses')],['rev',tr('Revenus')],['epa',tr('Épargne et placements')],['vir',tr('Virements entre comptes')]];
@@ -4877,9 +4946,9 @@ function rendreRecEdit(){
   const h=new Map(detecterRec().filter(x=>x.hausse).map(x=>[x.k,x]));
   $('recEdit').innerHTML=st.recs.length?RECG.map(([ty,nom])=>{
     const l=st.recs.filter(r=>r.type===ty).sort((a,b)=>(a.jour||1)-(b.jour||1));if(!l.length)return '';
-    return tr`<div class="recG"><span>${nom}</span><span>${$$(l.reduce((a,r)=>a+(+r.montant||0),0))} / mois</span></div>`+l.map(r=>{
+    return tr`<div class="recG"><span>${nom}</span><span>${$$(l.reduce((a,r)=>a+parMoisRec(r),0))} / mois</span></div>`+l.map(r=>{
       const x=ty==='dep'&&r.note?h.get(cleMarch(r.note)):null,de=cptDe(r.compte),vers=cptDe(r.vers),der=x&&x.montant!==r.montant?x.montant:0;
-      return tr`<div class="abl"><span class="ic" style="--c:${couleurCat(r.cat)}">${ic(r.cat)}</span><span class="txt"><b>${esc(r.note||nomCat(r.cat))}</b><em>${r.note&&ty!=='vir'?esc(nomCat(r.cat))+' · ':''}le ${(r.jour||1)===1?tr('1er'):r.jour} du mois${de||vers?' · '+esc([de?.nom,vers?.nom].filter(Boolean).join(' → ')):''}${r.debut>moisCour()?tr(' · à partir de ')+MOIS[+r.debut.slice(5,7)-1]+' '+r.debut.slice(0,4):''}${der?tr` · <span style="color:var(--redink)">dernier paiement : ${$$(der)}</span>`:''}</em></span><span class="amt">${$$(r.montant)}</span><div class="acts"><button type="button" data-rmod="${esc(r.id)}">Modifier</button><button type="button" data-rdel="${esc(r.id)}" aria-label="Arrêter ${esc(r.note||nomCat(r.cat))}">Arrêter</button></div></div>`}).join('')}).join(''):tr('<p class="vide">Aucune pour l\'instant. Ajoute ton loyer, ta paie ou un abonnement.</p>');
+      return tr`<div class="abl"><span class="ic" style="--c:${couleurCat(r.cat)}">${ic(r.cat)}</span><span class="txt"><b>${esc(r.note||nomCat(r.cat))}</b><em>${r.note&&ty!=='vir'?esc(nomCat(r.cat))+' · ':''}${mensuelle(r)?tr`le ${(r.jour||1)===1?tr('1er'):r.jour} du mois`:freqTxt(r)+((d=>d?tr(' · prochaine fois : ')+dAn(d):'')(prochaineRec(r)))}${de||vers?' · '+esc([de?.nom,vers?.nom].filter(Boolean).join(' → ')):''}${mensuelle(r)&&r.debut>moisCour()?tr(' · à partir de ')+MOIS[+r.debut.slice(5,7)-1]+' '+r.debut.slice(0,4):''}${der?tr` · <span style="color:var(--redink)">dernier paiement : ${$$(der)}</span>`:''}</em></span><span class="amt">${$$(r.montant)}${mensuelle(r)?'':tr`<small>${$$(parMoisRec(r))} / mois</small>`}</span><div class="acts"><button type="button" data-rmod="${esc(r.id)}">Modifier</button><button type="button" data-rdel="${esc(r.id)}" aria-label="Arrêter ${esc(r.note||nomCat(r.cat))}">Arrêter</button></div></div>`}).join('')}).join(''):tr('<p class="vide">Aucune pour l\'instant. Ajoute ton loyer, ta paie ou un abonnement.</p>');
 }
 $('recEdit').addEventListener('click',async e=>{
   const m=e.target.closest('[data-rmod]');if(m){ouvrirRec(st.recs.find(r=>r.id===m.dataset.rmod));return}
@@ -4887,7 +4956,31 @@ $('recEdit').addEventListener('click',async e=>{
   try{await sauverRecs(st.recs.filter(x=>x.id!==id));if(rcEd?.id===id)fermerRec();toast(tr('Opération récurrente arrêtée. Celles déjà inscrites restent.'),async()=>{if(col===col0&&!st.recs.some(x=>x.id===id))await sauverRecs([...st.recs,r])})}
   catch(err){b.disabled=false;toast(tr('Échec. Réessaie.'))}
 });
+const dAn=d=>dCourte(d)+(d.slice(0,4)===auj().slice(0,4)?'':(EN?', ':' ')+d.slice(0,4));
+/* choix de la fréquence, commun à la saisie et à la page Récurrentes ; lire() rend {tous,unite}, {} pour chaque mois, null si invalide */
+function blocFreq(p,change=()=>{}){
+  const f=$(p+'Freq'),n=$(p+'N'),u=$(p+'U');
+  f.innerHTML=[['1sem',tr('Chaque semaine')],['2sem',tr('Aux 2 semaines')],['1mois',tr('Chaque mois')],['3mois',tr('Aux 3 mois')],['1an',tr('Chaque année')],['autre',tr('Autre intervalle…')]].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+  u.innerHTML=[['jour',tr('jours')],['sem',tr('semaines')],['mois',tr('mois')],['an',tr('ans')]].map(([v,t])=>`<option value="${v}">${t}</option>`).join('');
+  const maj=()=>{$(p+'TousL').hidden=f.value!=='autre';change()};
+  f.addEventListener('change',()=>{maj();if(f.value==='autre'&&!tactile)n.focus()});n.addEventListener('input',change);u.addEventListener('change',change);
+  return {
+    mettre(r){const t=r&&!mensuelle(r)?+r.tous||1:1,x=r?.unite||'mois',v=t+x,preset=[...f.options].some(o=>o.value===v);f.value=preset?v:'autre';n.value=preset?'3':t;u.value=preset?'sem':x;maj()},
+    lire(){const [,t,x]=f.value==='autre'?[0,/^\d{1,3}$/.test(n.value.trim())?+n.value:0,u.value]:f.value.match(/^(\d+)(\w+)$/);return !(+t>0)?null:+t===1&&x==='mois'?{}:{tous:+t,unite:x}}
+  };
+}
+const ERRFREQ=tr('Entre un nombre, par exemple 3 pour « aux 3 semaines ».');
+/* champs à garder pour une récurrente qui commence à une date */
+const champsRec=(f,d)=>({debut:d.slice(0,7),jour:+d.slice(8,10),...(f.unite?{...f,ech:d}:{})});
 /* ajout et modification directe d'une récurrente */
+const frR=blocFreq('rc',()=>majRcFreq());
+function majRcFreq(){
+  const f=frR.lire(),mens=!!f&&!f.unite,d=$('rcDate').value,a=rcEd?.id&&st.recs.find(x=>x.id===rcEd.id);
+  $('rcErr').textContent='';$('rcJourL').hidden=!mens;$('rcDebL').hidden=!mens||!!(a&&mensuelle(a));$('rcDateL').hidden=mens;
+  let l=[];if(f&&!mens&&/^\d{4}-/.test(d)){const r=champsRec(f,d);let x=d;for(let i=0;i<3&&x;i++){x=suivanteRec(r,dPlus(x,1));if(x)l.push(dAn(x))}}
+  $('rcSuite').hidden=!l.length;$('rcSuite').textContent=l.length?tr('Ensuite : ')+l.join(', '):'';
+}
+$('rcDate').addEventListener('input',majRcFreq);
 const repR=blocRep('rcRep',()=>{const type=$('rcType').value;return {m:cents($('rcM').value)||0,type,compte:$('rcCpt').value,vers:type==='epa'||type==='vir'?$('rcVers').value:'',edite:!!rcEd?.id}});
 let rcEd=null; // {id ou null, esp}
 function fermerRec(){rcEd=null;$('rcForm').hidden=true;$('rcNouv').hidden=false}
@@ -4898,7 +4991,7 @@ function ouvrirRec(r){
   $('rcType').innerHTML=RECG.filter(([ty])=>ty!=='vir'||st.cpts.length>1||r?.type==='vir').map(([ty])=>`<option value="${ty}">${TYPES[ty]}</option>`).join('');
   $('rcType').value=r?.type||'dep';$('rcM').value=r?String(r.montant/100).replace('.',VIR):'';$('rcNote').value=r?.note||'';$('rcJour').value=r?.jour||'';
   const m=moisCour();$('rcDeb').innerHTML=[0,1,2,3].map(i=>moisDecal(m,i)).map(k=>`<option value="${k}">${MOIS[+k.slice(5,7)-1]} ${k.slice(0,4)}</option>`).join('');
-  $('rcDebL').hidden=!!r;$('rcNoteE').hidden=!r;
+  $('rcNoteE').hidden=!r;rcEd.date=$('rcDate').value=r?prochaineRec(r):'';frR.mettre(r);
   const o=vide=>`<option value="">${vide}</option>`+st.cpts.map(c=>`<option value="${esc(c.id)}">${esc(c.nom)}</option>`).join('');
   $('rcCpt').innerHTML=o(tr('Aucun compte'));$('rcVers').innerHTML=o(tr('Aucun compte'));
   $('rcCpt').value=r?(cptDe(r.compte)?r.compte:''):cptDefaut()||'';$('rcVers').value=cptDe(r?.vers)?r.vers:'';repR.init(r&&(Array.isArray(r.objs)||r.obj)?r:null);
@@ -4920,12 +5013,16 @@ $('rcForm').addEventListener('submit',async e=>{
   const type=$('rcType').value,montant=cents($('rcM').value),jour=/^\d{1,2}$/.test($('rcJour').value.trim())?+$('rcJour').value:0,cat=type==='vir'?'virement':$('rcCat').value,compte=$('rcCpt').value,rep=repR.lire(),vers=type==='vir'||type==='epa'?$('rcVers').value||rep.vers:'';
   if(!(montant>0))return err(tr('Entre un montant, par exemple 42,50.'),'rcM');
   if(!cat)return err(tr('Choisis une catégorie.'),'rcCat');
-  if(jour<1||jour>31)return err(tr('Entre le jour du mois, de 1 à 31.'),'rcJour');
+  const f=frR.lire(),date=$('rcDate').value;if(!f)return err(ERRFREQ,'rcN');
+  if(f.unite&&!/^\d{4}-\d\d-\d\d$/.test(date))return err(tr('Choisis la prochaine date.'),'rcDate');
+  if(!f.unite&&(jour<1||jour>31))return err(tr('Entre le jour du mois, de 1 à 31.'),'rcJour');
   if(type==='vir'&&(!compte||!vers))return err(tr('Choisis d\'où part l\'argent et où il va.'),compte?'rcVers':'rcCpt');
   if(vers&&vers===compte)return err(tr('Choisis deux comptes différents.'),'rcVers');
   if(rep.err)return err(rep.err);
   const id=rcEd.id,ancien=id?st.recs.find(x=>x.id===id):null;if(id&&!ancien){fermerRec();toast(tr('Cette récurrente a déjà été arrêtée.'));return}
-  const n={...(ancien||{id:'r'+Date.now().toString(36),debut:$('rcDeb').value,ignores:[]}),type,montant,cat,note:$('rcNote').value.trim().slice(0,120),jour};
+  const n={...(ancien||{id:'r'+Date.now().toString(36),ignores:[]}),type,montant,cat,note:$('rcNote').value.trim().slice(0,120)};
+  if(!f.unite){if(!ancien||!mensuelle(ancien))n.debut=$('rcDeb').value;n.jour=jour;for(const k of ['tous','unite','ech'])delete n[k]}
+  else if(!ancien||ancien.unite!==f.unite||ancien.tous!==f.tous||date!==rcEd.date)Object.assign(n,champsRec(f,date)); // rien de changé : les dates passées à confirmer restent
   delete n.obj;for(const [k,x] of [['compte',compte],['vers',vers],['objs',rep.objs.length||rep.lie?rep.objs:null]])if(x)n[k]=x;else delete n[k];
   $('rcOk').disabled=true;
   try{await sauverRecs(ancien?st.recs.map(x=>x.id===id?n:x):[...st.recs,n]);fermerRec();toast(ancien?tr('Récurrente modifiée.'):tr('Récurrente ajoutée.'))}
@@ -4976,7 +5073,7 @@ function ouvrir(id,brouillon){
   if(!brouillon)d.recu=t?.articles?.length?{articles:t.articles.map(a=>({nom:a.n,m:a.m,cat:a.c})),total:t.montant}:null;
   st.draft=d;$('recuCap').textContent=RECU_TXT;
   $('fTitre').textContent=id?tr('Modifier l\'opération'):tr('Nouvelle opération');
-  $('fSuppr').hidden=!id;$('fDup').hidden=!id;$('fRecL').hidden=!!id;$('fRec').checked=!!d.rec&&!id;
+  $('fSuppr').hidden=!id;$('fDup').hidden=!id;$('fRecL').hidden=!!id;$('fRec').checked=!!d.rec&&!id;frF.mettre(null);
   $('montant').value=d.montant;$('fDate').value=d.date;$('fNote').value=d.note;$('err').textContent='';
   $('fTags').value=d.tags||'';$('tagsL').innerHTML=tousTags().map(x=>`<option value="${esc(x)}">`).join('');
   d.parts=null;$('fSplit').hidden=true;$('fSplitB').textContent=tr('Répartir entre plusieurs catégories');
@@ -5018,7 +5115,8 @@ $('feuille').addEventListener('submit',async e=>{
   const rep=repF.lire();if(rep.err){$('err').textContent=rep.err;return}
   const id=edit||('t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   const obj={...(uid?{par:ancien?.par||uid}:{}),type:st.draft.type,montant:c,cat:st.draft.cat,date,note:$('fNote').value.trim().slice(0,120),cree:ancien?.cree||new Date().toISOString()};
-  const etaitEdit=!!edit,repete=!etaitEdit&&!versE&&$('fRec').checked;
+  const etaitEdit=!!edit,repete=!etaitEdit&&!versE&&$('fRec').checked,freq=repete?frF.lire():{};
+  if(!freq){$('err').textContent=ERRFREQ;$('fN').focus();return}
   if(rep.objs.length)obj.objs=rep.objs;
   if(rep.vers)st.draft.vers=rep.vers;
   if(st.draft.compte&&cptDe(st.draft.compte))obj.compte=st.draft.compte;
@@ -5029,8 +5127,8 @@ $('feuille').addEventListener('submit',async e=>{
   const arts=(st.draft.recu?.articles||[]).slice(0,40).map(x=>({n:String(x.nom||'').slice(0,60),m:Math.round(+x.m||0),c:x.cat}));if(arts.length)obj.articles=arts;
   if(obj.compte)garderCptDefaut(obj.compte);
   if(obj.type==='dep'&&st.draft.prv)[obj.prv,obj.prvDe]=st.draft.prv.split('|');
-  if(repete)obj.rec='r'+Date.now().toString(36);
-  else if(ancien?.rec)obj.rec=ancien.rec;
+  if(repete){obj.rec='r'+Date.now().toString(36);if(freq.unite)obj.recd=date}
+  else if(ancien?.rec){obj.rec=ancien.rec;if(ancien.recd)obj.recd=ancien.recd}
   if(ancien?.source&&(versE||ancien.source!=='emprunt'))obj.source=ancien.source;
   if(ancien?.emp&&!empDe(ancien.emp)){obj.emp=ancien.emp;if(ancien.empd)obj.empd=ancien.empd}
   fermer();
@@ -5046,11 +5144,11 @@ $('feuille').addEventListener('submit',async e=>{
     catch(err){toast(tr('Échec de l\'enregistrement. Réessaie.'))}return}
   try{
     await ecrireTx(id,obj);
-    if(repete)await sauverRecs([...st.recs,{id:obj.rec,type:obj.type,montant:c,cat:obj.cat,note:obj.note,...(rep.objs.length||rep.lie?{objs:rep.objs}:{}),...(obj.compte?{compte:obj.compte}:{}),...(obj.vers?{vers:obj.vers}:{}),jour:+date.slice(8,10),debut:date.slice(0,7),ignores:[]}]);
+    if(repete)await sauverRecs([...st.recs,{id:obj.rec,type:obj.type,montant:c,cat:obj.cat,note:obj.note,...(rep.objs.length||rep.lie?{objs:rep.objs}:{}),...(obj.compte?{compte:obj.compte}:{}),...(obj.vers?{vers:obj.vers}:{}),...champsRec(freq,date),ignores:[]}]);
     const [a,m]=[+date.slice(0,4),+date.slice(5,7)];
     const ou=suivreMois(a,m);
     rendre();
-    toast(etaitEdit?tr('Opération modifiée.'):tr`${TYPES[obj.type]} de ${$$(c)} ajoutée${ou}${repete?tr(', répétée chaque mois'):''}.${txtReste(rep.reste)}`,etaitEdit?null:async()=>{await supprTx(id);rendre()});
+    toast(etaitEdit?tr('Opération modifiée.'):tr`${TYPES[obj.type]} de ${$$(c)} ajoutée${ou}${repete?tr(', répétée ')+freqTxt(freq):''}.${txtReste(rep.reste)}`,etaitEdit?null:async()=>{await supprTx(id);rendre()});
   }catch(err){toast(err?.code==='quota_exceeded'?tr('Espace plein : exporte puis supprime de vieilles opérations.'):tr('Échec de l\'enregistrement. Réessaie.'))}
 });
 $('fAnnul').onclick=fermer;
@@ -5513,7 +5611,7 @@ function txAn(an){if(an===st.an)return txPeriode(an);if(an===st.an-1){const l=tx
 function resumeListe(tous){const l=dansBudget(tous),h=bilanHors(tous),t=totauxBudget(tous),pc=(ty)=>{const m=new Map();for(const x of l)if(x.type===ty)m.set(x.cat,(m.get(x.cat)||0)+Math.round(+x.montant||0));return [...m].sort((a,b)=>b[1]-a[1]).map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))};
   return {revenus:d$(t.rev),depenses:d$(t.dep),epargne:d$(t.epa),disponible:d$(t.dispo),nb_operations:tous.length,depenses_par_categorie:pc('dep'),revenus_par_categorie:pc('rev'),epargne_par_categorie:pc('epa'),...(h.parC.size?{hors_budget:{recu:d$(h.rev),depense:d$(h.dep),ecart:d$(h.ecart),par_categorie:[...h.parC].map(([c,v])=>({categorie:nomCat(c),montant:d$(v)}))}}:{})}}
 const AITOOLS=[
- {name:'abonnements_detectes',description:'Abonnements et dépenses récurrentes repérés automatiquement, avec leur fréquence, leur coût par mois et par année et les hausses de prix.',inputSchema:{type:'object',properties:{}},execute:()=>detecterRec().filter(aboActif).map(x=>({nom:x.nom,categorie:nomCat(x.cat),frequence:FREQ[x.freq][0],montant:d$(x.montant),par_mois:d$(x.parMois),par_annee:d$(x.parAn),dernier_paiement:x.dernier,hausse_recente:x.hausse?d$(x.hausse):0}))},
+ {name:'abonnements_detectes',description:'Abonnements et dépenses récurrentes repérés automatiquement, avec leur fréquence, leur coût par mois et par année et les hausses de prix.',inputSchema:{type:'object',properties:{}},execute:()=>detecterRec().filter(aboActif).map(x=>({nom:x.nom,categorie:nomCat(x.cat),frequence:x.txt||FREQ[x.freq][0],montant:d$(x.montant),par_mois:d$(x.parMois),par_annee:d$(x.parAn),dernier_paiement:x.dernier,hausse_recente:x.hausse?d$(x.hausse):0}))},
  {name:'resume_periode',description:'Totaux d\'un mois ou d\'une année : revenus, dépenses, épargne, disponible et montants par catégorie. Années accessibles : l\'année en cours et la précédente.',inputSchema:{type:'object',properties:{annee:{type:'integer'},mois:{type:'integer',minimum:1,maximum:12,description:'Laisser vide pour toute l\'année'}},required:['annee']},
   execute:({annee,mois})=>{const l=txAn(+annee);if(!l)throw new Error(+annee===st.an-1?tr('Données de l\'an dernier en chargement, réessaie.'):tr('Seules l\'année en cours et la précédente sont accessibles.'));const f=mois?l.filter(x=>x.date?.slice(5,7)===pad(mois)):l;
    const r=resumeListe(f);if(mois){const k=mois&&+annee===+auj().slice(0,4)?1:1;r.budgets=catsBudgetees().map(c=>({categorie:c.nom,budget_mensuel:d$(c.plafond)}))}return {periode:mois?MOIS[mois-1]+' '+annee:String(annee),...r}}},
@@ -5528,7 +5626,7 @@ const AITOOLS=[
  {name:'budget_et_prevus',description:'Mois en cours : budgets par catégorie et ce qui reste, opérations récurrentes et dépenses annuelles prévues, prévision de fin de mois.',inputSchema:{type:'object',properties:{}},
   execute:()=>{const a=auj(),an=+a.slice(0,4),mo=+a.slice(5,7);const l=an===st.an?txPeriode(an,mo):[];const dep=c=>l.filter(x=>x.type==='dep'&&x.cat===c).reduce((s,x)=>s+Math.round(+x.montant||0),0);
    const f=finMoisPrevue(an,mo);return {aujourdhui:a,budgets:catsBudgetees().map(c=>({categorie:c.nom,budget:d$(c.plafond),depense:d$(dep(c.id)),reste:d$(c.plafond-dep(c.id))})),
-    recurrents:st.recs.map(r=>({note:r.note||'',categorie:nomCat(r.cat),type:TYPES[r.type],montant:d$(r.montant),jour:r.jour})),depenses_annuelles:annuelles().map(x=>({nom:x.nom,montant:d$(x.montant),mois:MOIS[(+x.mois||1)-1],payee_cette_annee:regle(x,an+'-'+pad(+x.mois||1))})),depenses_variables:variables().map(x=>({nom:x.nom,montant_estime:d$(x.montant),prochaine_fois:prochaineFois(x)||'à choisir'})),
+    recurrents:st.recs.map(r=>({note:r.note||'',categorie:nomCat(r.cat),type:TYPES[r.type],montant:d$(r.montant),frequence:freqTxt(r),prochaine_date:prochaineRec(r)||null,par_mois:d$(parMoisRec(r))})),depenses_annuelles:annuelles().map(x=>({nom:x.nom,montant:d$(x.montant),mois:MOIS[(+x.mois||1)-1],payee_cette_annee:regle(x,an+'-'+pad(+x.mois||1))})),depenses_variables:variables().map(x=>({nom:x.nom,montant_estime:d$(x.montant),prochaine_fois:prochaineFois(x)||'à choisir'})),
     prevus_restants_ce_mois:prevusMois(an,mo).filter(x=>x.date>=a).map(x=>({date:x.date,note:x.ann?x.note:nomCat(x.cat)+(x.note?' · '+x.note:''),montant:d$(x.montant),type:TYPES[x.type]})),fin_de_mois_prevue:f?d$(f.fin):null}}},
  {name:'emprunts',description:'Emprunts (auto, prêts, achats financés) : solde estimé, taux, versement, versements faits, intérêts et date de fin.',inputSchema:{type:'object',properties:{}},
   execute:()=>st.emps.map(e=>{const x=infoEmp(e);return {nom:e.nom,type:TYPEMP[e.type]?.[0],emprunte:d$(x.s.m||0),taux_annuel:e.taux??x.s.taux??null,versement:d$(x.s.p||0),frequence:FREMP[e.freq][0],versements_faits:x.nb,versements_total:x.nbTot,paiements_en_plus:x.nbPlus,solde:d$(x.sol),paye_cette_annee:d$(x.an),interets_total:d$(x.intTot),fin:x.dernier?.date||null,termine:x.fini}})},
@@ -5622,13 +5720,13 @@ function detecterRec(){
     out.push({k,nom:last.note,cat:last.cat,freq,nb:n,montant:der,parAn:der*F,parMois:Math.round(der*F/12),dernier:last.date,prochain:dPlus(last.date,med),hausse:(()=>{let j=ms.length-2;while(j>=0&&ms[j]===der)j--;if(j<0)return 0;const ch=l[j+1].date;return der>ms[j]*1.03&&der-ms[j]>=50&&jours(a,ch)<=120?der-ms[j]:0})(),suivie:st.recs.some(r=>r.note&&cleMarch(r.note)===k),ign:ign.includes(k)});
   }
   for(const r of st.recs){if(r.type!=='dep'||!r.note&&!r.cat)continue;const k=r.note?cleMarch(r.note):'';if(k&&out.some(x=>x.k===k))continue;
-    out.push({k:'rec:'+r.id,nom:r.note||nomCat(r.cat),cat:r.cat,freq:'mensuel',nb:0,montant:Math.round(+r.montant||0),parAn:Math.round(+r.montant||0)*12,parMois:Math.round(+r.montant||0),dernier:null,prochain:null,hausse:0,suivie:true,inscrite:true,ign:ign.includes('rec:'+r.id)})}
+    out.push({k:'rec:'+r.id,nom:r.note||nomCat(r.cat),cat:r.cat,freq:mensuelle(r)?'mensuel':'autre',txt:freqTxt(r),nb:0,montant:Math.round(+r.montant||0),parAn:parAnRec(r),parMois:parMoisRec(r),dernier:null,prochain:null,hausse:0,suivie:true,inscrite:true,ign:ign.includes('rec:'+r.id)})}
   return out.sort((x,y)=>y.parAn-x.parAn);
 }
 const dCourte=d=>!d?'':EN?ABR[+d.slice(5,7)-1]+' '+(+d.slice(8,10)):(+d.slice(8,10))+' '+ABR[+d.slice(5,7)-1];
 function ligneAbo(x){
-  return `<div class="abl"><span class="ic" style="--c:${couleurCat(x.cat)}">${ic(x.cat)}</span><span class="txt"><b>${esc(x.nom)}${x.hausse?tr`<span class="badge up">Hausse de ${$$(x.hausse)}</span>`:''}${x.suivie?tr('<span class="badge ok">Suivie</span>'):''}</b><em>${esc(nomCat(x.cat))} · ${FREQ[x.freq][0]}${x.dernier?tr(' · dernier le ')+dCourte(x.dernier):''}${x.prochain&&x.prochain>=auj()?tr(' · prochain vers le ')+dCourte(x.prochain):''}${x.inscrite?tr(' · opération récurrente inscrite'):''}</em></span><span class="amt">${$$(x.montant)}<small>${x.freq==='mensuel'?$$(x.parAn)+tr(' / an'):$$(x.parMois)+tr(' / mois')}</small></span>
-    <div class="acts">${!x.suivie&&x.freq==='mensuel'?tr`<button type="button" data-abs="${esc(x.k)}">Suivre</button>`:''}<button type="button" data-abi="${esc(x.k)}">${x.ign?tr('Rétablir'):tr('Ignorer')}</button></div></div>`;
+  return `<div class="abl"><span class="ic" style="--c:${couleurCat(x.cat)}">${ic(x.cat)}</span><span class="txt"><b>${esc(x.nom)}${x.hausse?tr`<span class="badge up">Hausse de ${$$(x.hausse)}</span>`:''}${x.suivie?tr('<span class="badge ok">Suivie</span>'):''}</b><em>${esc(nomCat(x.cat))} · ${x.txt||FREQ[x.freq][0]}${x.dernier?tr(' · dernier le ')+dCourte(x.dernier):''}${x.prochain&&x.prochain>=auj()?tr(' · prochain vers le ')+dCourte(x.prochain):''}${x.inscrite?tr(' · opération récurrente inscrite'):''}</em></span><span class="amt">${$$(x.montant)}<small>${x.freq==='mensuel'?$$(x.parAn)+tr(' / an'):$$(x.parMois)+tr(' / mois')}</small></span>
+    <div class="acts">${!x.suivie&&x.freq!=='annuel'?tr`<button type="button" data-abs="${esc(x.k)}">Suivre</button>`:''}<button type="button" data-abi="${esc(x.k)}">${x.ign?tr('Rétablir'):tr('Ignorer')}</button></div></div>`;
 }
 const aboActif=x=>x.suivie||!x.ign; // une dépense suivie compte toujours
 function rendreAbos(){
@@ -5648,8 +5746,9 @@ document.addEventListener('click',async e=>{
   const i=e.target.closest('[data-abi]'),sv=e.target.closest('[data-abs]');if(!i&&!sv)return;
   if(i){const k=i.dataset.abi,l=lireIgn(),n=l.includes(k)?l.filter(x=>x!==k):[...l,k];try{localStorage.setItem('boussole-abo-ignores',JSON.stringify(n))}catch(err){}rendre();return}
   const x=detecterRec().find(y=>y.k===sv.dataset.abs);if(!x)return;sv.disabled=true;
-  const debut=x.dernier&&x.dernier.slice(0,7)>=moisCour()?moisDecal(moisCour(),1):moisCour();
-  try{await sauverRecs([...st.recs,{id:'r'+Date.now().toString(36),type:'dep',montant:x.montant,cat:x.cat,note:x.nom.slice(0,120),jour:+(x.dernier||auj()).slice(8,10),debut,ignores:[]}]);toast(tr`${x.nom} est maintenant suivie chaque mois.`)}
+  const f={hebdo:{tous:1,unite:'sem'},aux2sem:{tous:2,unite:'sem'},trim:{tous:3,unite:'mois'}}[x.freq]||{},der=x.dernier||auj();
+  const quand=f.unite?champsRec(f,suivanteRec(champsRec(f,der),dPlus(der,1)>auj()?dPlus(der,1):auj())):{jour:+der.slice(8,10),debut:der.slice(0,7)>=moisCour()?moisDecal(moisCour(),1):moisCour()};
+  try{await sauverRecs([...st.recs,{id:'r'+Date.now().toString(36),type:'dep',montant:x.montant,cat:x.cat,note:x.nom.slice(0,120),...quand,ignores:[]}]);toast(tr`${x.nom} est maintenant suivie ${freqTxt(f)}.`)}
   catch(err){sv.disabled=false;if(err?.message!=='pas pret')toast(tr('Échec de l\'ajout. Réessaie.'))}
 });
 
@@ -5725,7 +5824,7 @@ function rendreJour(x){
   let h='';
   for(const t of x.f.sort((a,b)=>(a.cree||'').localeCompare(b.cree||''))){const sg=t.type==='rev'?'+ ':t.type==='epa'?'→ ':t.type==='vir'?'⇄ ':'− ';
     h+=`<button class="op" data-id="${esc(t.id)}">${t.type==='vir'?'<span class="ic" aria-hidden="true" style="--c:var(--mute)"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></span>':ic(t.cat)}<span class="txt"><b style="font-weight:500">${t.type==='vir'?tr('Virement'):esc(nomCat(t.cat))}</b><em>${empDe(t.emp)?esc(versTxt(t)):esc(t.note||TYPES[t.type]||'')+(t.compte?' · '+esc(nomCpt(t.compte)):'')}</em></span><span class="amt ${t.type==='rev'?'plus':''}">${sg}${$$(Math.round(+t.montant||0))}</span></button>`}
-  for(const t of x.p){h+=`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${esc(nomCat(t.cat))}</b><em>${(t.rec?.emp?tr('Versement prévu'):tr('Prévue (récurrente)'))+(t.note?' · '+esc(t.note):'')}</em></span><span class="amt">${t.type==='rev'?'+ ':'− '}${$$(t.montant)}</span>${t.rec?tr`<button class="mini" data-krec="${esc(t.rec.id)}">Ajouter</button>`:'<span></span>'}</div>`}
+  for(const t of x.p){h+=`<div class="prevu">${t.cat?ic(t.cat):ic('autre')}<span class="txt"><b style="font-weight:500">${esc(nomCat(t.cat))}</b><em>${(t.rec?.emp?tr('Versement prévu'):tr('Prévue (récurrente)'))+(t.note?' · '+esc(t.note):'')}</em></span><span class="amt">${t.type==='rev'?'+ ':'− '}${$$(t.montant)}</span>${t.rec?tr`<button class="mini" data-krec="${esc(t.rec.cle||t.rec.id)}">Ajouter</button>`:'<span></span>'}</div>`}
   $('kJour').innerHTML=h||tr('<p class="vide">Rien ce jour-là.</p>');
 }
 $('kGrille').addEventListener('click',e=>{const b=e.target.closest('[data-j]');if(!b)return;kJour=b.dataset.j;for(const x of $('kGrille').querySelectorAll('[data-j]'))x.setAttribute('aria-pressed',x===b);rendreCal();if(matchMedia('(max-width:900px)').matches)$('kJourT').scrollIntoView({behavior:'smooth',block:'start'})});
@@ -5882,13 +5981,15 @@ function lignesEmp(an,mo){
     const faits=dejaInscrits(e,tous.filter(r=>r.date>=dPlus(k+'-01',-20)&&r.date<=dPlus(finMois(k),20)),[...st.tx]);
     for(const r of rows){
       const j=+r.date.slice(8,10);if(faits.has(r.date)||(e.ignores||[]).includes(r.date))continue;
-      if(st.recs.some(x=>x.type==='dep'&&x.debut<=k&&Math.abs(x.montant-r.pay)<=2&&Math.abs((x.jour||1)-j)<=4))continue; // déjà suivi comme opération récurrente
+      if(st.recs.some(x=>x.type==='dep'&&x.debut<=k&&Math.abs(x.montant-r.pay)<=2&&(mensuelle(x)?Math.abs((x.jour||1)-j)<=4:datesRec(x,dPlus(r.date,-4),dPlus(r.date,4)).length)))continue; // déjà suivi comme opération récurrente
       out.push({id:'emp|'+e.id+'|'+r.date,emp:e.id,empd:r.date,type:'dep',montant:r.pay,cat:catEmp(e),note:e.nom,jour:j,debut:k,compte:e.compte});
     }
   }
   return out;
 }
-const recDe=id=>st.recs.find(x=>x.id===id)||(String(id).startsWith('emp|')?lignesEmp(+id.split('|')[2].slice(0,4),+id.split('|')[2].slice(5,7)).find(x=>x.id===id):null);
+/* ligne à partir de sa clé ; une mensuelle est celle du mois affiché */
+function ligneDe(cle){const s=String(cle),i=s.lastIndexOf('@'),r=st.recs.find(x=>x.id===s);if(r)return ligneRec(r,moisCle()+'-'+pad(Math.min(r.jour||1,+finMois(moisCle()).slice(8))));const y=i>0&&st.recs.find(x=>x.id===s.slice(0,i));return y?ligneRec(y,s.slice(i+1)):null}
+const recDe=id=>ligneDe(id)||(String(id).startsWith('emp|')?lignesEmp(+id.split('|')[2].slice(0,4),+id.split('|')[2].slice(5,7)).find(x=>x.id===id):null);
 const catEmp=e=>catDe(e.cat)?e.cat:(catDe('autre')||st.cats.find(c=>c.type==='dep'))?.id;
 const idVers=(e,d)=>'t'+e.id+'-'+d.replace(/-/g,'');
 const opVers=(e,r)=>({...(uid?{par:uid}:{}),type:'dep',montant:r.pay,cat:catEmp(e),date:r.date,note:e.nom,emp:e.id,empd:r.date,source:'emprunt',...(e.compte&&cptDe(e.compte)?{compte:e.compte,cpt:1}:{}),cree:new Date().toISOString()});

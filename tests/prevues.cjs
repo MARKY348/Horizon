@@ -38,7 +38,7 @@ const v = (ok, t) => { console.log((ok ? 'OK    ' : 'ÉCHEC ') + t); if (!ok) ra
   await Promise.all([390, 1280].map(async l => {
     const p = await ouvrir(ops, docs, l), V = (ok, t) => v(ok, l + ' : ' + t);
     // Le cas de Marc : annuelle prévue et dépense déjà inscrite le même jour
-    V(/-784,44/.test(await fin(p)), 'avant : comptée deux fois dans la prévision');
+    V(await fin(p) === '' && /362,22 \$ de dépenses prévues ce mois-ci, dont 362,22 \$ à payer/.test(await N(p, '#accPrvT')), 'avant : prévue, à part, sans toucher la prévision');
     await aller(p, 'mois'); V(/Immatriculation/.test(await N(p, '#recBox')) && !/Assurance/.test(await N(p, '#recBox')), 'page Mois : l\'annuelle du mois est à confirmer');
     await aller(p, 'calendrier'); V(await p.isVisible('#kSans [data-paye]') && await tient(p), 'calendrier : listée sans jour précis, avec « Payée »'); await photo(p, l + '-calendrier');
     await p.click('#kSans [data-paye]'); await attendre(p);
